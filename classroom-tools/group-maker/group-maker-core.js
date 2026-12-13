@@ -1,4 +1,5 @@
 /* Claude, 2026-12-12: Group Maker logic (no page code): short names, saved-data cleanup, the grouping rules and the projector copy. */
+// Claude, 2026-12-13: group order and the order of names in a group no longer follow level (Bug Guy P2): slots filled in a random order, names shuffled, class copies A to Z.
 /* Group Maker core. Used by group-maker.js on the page (window.MAGroupCore) and by tests/group-maker-logic.test.js (require).
    - shortName(): a class-list name becomes first name + last initial ("Maya Johnson" -> "Maya J."). Nothing longer is ever kept.
    - normalize(): cleans saved data (ma:group-maker:v1) so a broken or old value can never break the page.
@@ -226,6 +227,9 @@
     }
     /* locked students whose group did not get a slot (fewer groups now): they move, with a note */
     order.slice(k).forEach(function (ci) { pinnedIn[ci].forEach(function (x) { warn(x + ' was locked in a group that is not there anymore, so ' + x + ' was moved.'); }); });
+    /* level must never show through ORDER (Bug Guy P2): the slots are filled in a random order, so which group on screen
+       (Group 1, the first color, the first card) gets the lowest or highest students is pure chance, shuffle after shuffle */
+    shuffle(slots, rng);
     var slotOf = {};
     slots.forEach(function (sl, i) { sl.pinned.forEach(function (x) { if (!placed[x]) { placed[x] = true; sl.members.push(x); slotOf[x] = i; } }); });
 
@@ -323,6 +327,8 @@
       if (!moved) break;
     }
     slots = slots.filter(function (sl) { return sl.members.length; });
+    /* and NEW groups are listed in a random order (the fill order above follows level); groups already on screen keep their place below */
+    shuffle(slots, rng);
 
     /* 7. tell the teacher about anything that could not be kept */
     var all = lockedOut.concat(slots);
@@ -332,7 +338,8 @@
     brokenRules(all, apart, together).forEach(function (r) { warn(ruleText(r)); });
     /* keep the order of the groups on screen */
     var pos = {}; current.forEach(function (g, i) { pos[g.id] = i; });
-    var out = all.map(function (g) { return { id: g.id, members: g.members.slice(), locked: !!g.locked }; });
+    /* ...and the names inside a group are in a random order too (a locked group keeps the order it already has) */
+    var out = all.map(function (g) { return { id: g.id, members: g.locked ? g.members.slice() : shuffle(g.members.slice(), rng), locked: !!g.locked }; });
     out.sort(function (a, b) { var pa = a.id && pos[a.id] != null ? pos[a.id] : 1e6, pb = b.id && pos[b.id] != null ? pos[b.id] : 1e6; return pa - pb; });
     return { groups: out, warnings: warnings, note: want.note, apart: apart, together: together };
   }
@@ -451,7 +458,10 @@
       var have = {}; names.forEach(function (n) { have[n] = true; });
       var inG = {}, groups = (opts.groups || []).map(function (g) { return g.members.filter(function (m) { if (!have[m] || inG[m]) return false; inG[m] = true; return true; }); }).filter(function (m) { return m.length; });
       var loose = names.filter(function (n) { return !inG[n]; });
-      if (loose.length) groups.push(loose);
+      /* which group sits at the front, and who sits where inside a group, is random: never the order of the groups or names
+         on screen, so a seat can never hint at a level, even for groups made before the shuffle fix (Bug Guy P2) */
+      shuffle(groups, rng); groups.forEach(function (g) { shuffle(g, rng); });
+      if (loose.length) groups.push(shuffle(loose, rng));
       /* a path through the desks: start at the front left, then always step to the nearest desk not used yet.
          Seating the groups one after another along this path keeps every group on desks that are next to each other. */
       var path = [], left = deskIds.slice();
@@ -508,11 +518,14 @@
   }
 
   /* ---------- the projector / class copy: names and colors ONLY ---------- */
+  /* names in a class copy are always A to Z, so their order never says anything about levels, even for groups saved before
+     the shuffle fix (Bug Guy P2) */
+  function byName(a, b) { var x = a.toLowerCase(), y = b.toLowerCase(); return x < y ? -1 : x > y ? 1 : a < b ? -1 : a > b ? 1 : 0; }
   function forProjector(set) {
     var groups = (set && Array.isArray(set.groups) ? set.groups : []).map(function (g, i) {
       var c = COLORS.filter(function (x) { return x.id === g.color; })[0] || COLORS[i % COLORS.length];
       return { name: str(g.name, LIMITS.groupName) || ('Group ' + (i + 1)), color: c.c, colorName: c.name,
-        members: (Array.isArray(g.members) ? g.members : []).map(function (m) { return str(m, 30); }).filter(Boolean) };
+        members: (Array.isArray(g.members) ? g.members : []).map(function (m) { return str(m, 30); }).filter(Boolean).sort(byName) };
     }).filter(function (g) { return g.members.length; });
     return { title: str(set && set.name, LIMITS.setName), groups: groups };
   }

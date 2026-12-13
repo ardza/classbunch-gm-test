@@ -1224,6 +1224,6 @@
     key: KEY, core: C,
     state: function () { return S; }, names: names, visibleGroups: visibleGroups, classCopy: classCopy, classMapCopy: classMapCopy,
     seats: seatsNow, seatLabel: seatLabel, deskLabels: deskLabels, setTab: setTab, everyone: everyone, away: awayList, undo: undo,
-    make: make, move: move, moveCheck: moveCheck, enterBoard: enterBoard, exitBoard: exitBoard, reload: function () { load(); paint(); }
+    make: make, autoSeatNow: autoSeatNow, themeNames: function (id) { return themeNames(THEMES.filter(function (t) { return t.id === id; })[0], work().groups); }, move: move, moveCheck: moveCheck, enterBoard: enterBoard, exitBoard: exitBoard, reload: function () { load(); paint(); }
   };
 })();
