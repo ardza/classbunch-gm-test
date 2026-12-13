@@ -1,0 +1,46 @@
+/* css/refresh.css
+   Author: Claude Code, 2026-12-13 (branch claude/vigilant-allen-i9jh5j). Site-wide style refresh, AREA 2:
+   header, nav, footer and the dashboard. Loads AFTER every other stylesheet on a page and only restyles;
+   css/site.css is unchanged. Delete this file (and its <link>) to go back to the old look.
+   Rules: every color comes from the theme variables, so all 8 themes follow. Text stays at 16px or more,
+   taps stay at 44px or more, no all-caps. Dashboard cards are paint-only (colors, corners, shadows, focus):
+   no padding, border width or font size changes there, so saved layouts and the fit-to-screen rows
+   measure exactly as before. Present mode, Lava Lamp and the hidden states are left alone. */
+
+/* ---------- Header ---------- */
+.site-header{box-shadow:0 .1rem .9rem color-mix(in srgb,var(--ink) 9%,transparent)}
+.brand{border-radius:.8rem;min-height:44px}
+
+/* Nav links become soft pills. The current page keeps its coral mark, now as an underline under the words. */
+.nav-links{gap:.35rem .25rem}
+.nav-links > li > a,.nav-dd-btn{padding:.35rem .8rem;border-bottom:0;border-radius:999px;transition:background-color .15s}
+.nav-links > li > a:hover,.nav-dd-btn:hover,.nav-dd-btn[aria-expanded=true]{background:color-mix(in srgb,var(--on-hdr) 11%,transparent)}
+.nav-links > li > a[aria-current=page],.nav-dd-btn[aria-current=page],.nav-dd-btn[aria-current=true]{
+  background:color-mix(in srgb,var(--on-hdr) 9%,transparent);
+  text-decoration:underline .2rem var(--coral);text-underline-offset:.4rem}
+.nav-links > li > a:focus-visible,.nav-dd-btn:focus-visible{outline:.2rem solid var(--on-hdr);outline-offset:.1rem;border-radius:999px}
+@media (max-width:480px){.nav-links > li > a,.nav-dd-btn{padding-left:.4rem;padding-right:.4rem}.nav-links{column-gap:0}}
+
+/* Tools menu: rounder card, items as rounded rows. */
+.nav-dd-menu{border-radius:1rem;padding:.4rem;border-width:.1rem;box-shadow:0 .9rem 2rem color-mix(in srgb,var(--ink) 18%,transparent)}
+.nav-links .nav-dd-menu a{border-radius:.65rem}
+.nav-links .nav-dd-menu a:focus-visible{outline-offset:-.15rem}
+
+/* ---------- Footer ---------- */
+.site-footer{padding-top:1.3rem;line-height:1.55;border-top-width:.08rem}
+.site-footer > p{max-width:64rem}
+.site-footer .legal-links{gap:.4rem .45rem;margin-top:.8rem}
+.site-footer .legal-links a{padding:.3rem .9rem;border-radius:999px;text-decoration:none;
+  border:.1rem solid color-mix(in srgb,var(--on-bg-link) 30%,transparent);
+  background:color-mix(in srgb,var(--on-bg-link) 7%,transparent)}   /* a tint of the link color itself, so contrast holds on dark themes (Winter) */
+.site-footer .legal-links a:hover{text-decoration:underline;text-underline-offset:.2rem;background:color-mix(in srgb,var(--on-bg-link) 14%,transparent)}
+
+/* ---------- Dashboard (paint only) ---------- */
+.grid > .card:not(.card-header){border-left-color:color-mix(in srgb,var(--line) 85%,transparent);border-right-color:color-mix(in srgb,var(--line) 85%,transparent);border-bottom-color:color-mix(in srgb,var(--line) 85%,transparent);transition:box-shadow .2s}   /* top color bar per widget kept */
+.grid > .card:not(.card-header):hover{box-shadow:var(--shadow),0 1rem 2rem color-mix(in srgb,var(--ink) 9%,transparent)}
+.grid > .card:not(.card-header):focus-within{box-shadow:var(--shadow),0 0 0 .2rem color-mix(in srgb,var(--teal) 30%,transparent)}
+.present .grid > .card:not(.card-header):hover{box-shadow:var(--shadow)}
+
+/* Edit bar and widget library: tinted panels so edit mode is easy to spot. */
+.editbar,.panel.library{background:color-mix(in srgb,var(--teal-l) 40%,var(--card))}
+.editbar .layouts{border-radius:.9rem}

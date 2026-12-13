@@ -1,3 +1,4 @@
+// Judge, 2026-12-13: Today's focus text size is a slider (saved as d.fp, 16-96px; Auto clears it), still shrinks to fit the box and Present; old Small/Medium/Large (d.fs) read as slider sizes
 // Judge, 2026-12-12: Edit dashboard option "Show noise meter in Present" (showNoiseInPresent in ma:dashboard:v2, default ON) and the Free-only ClassBunch™ badge (switch dashboard-brand-badge)
 // Judge, 2026-12-12: HOLD_H rows up to 1280px re-measured with inline weather (no weather card); saved layouts say so and change nothing when browser storage is full
 // Flex, 2026-12-12: renderSwitcher makes the #dashTop row itself (shared ensureDashTop), so layout chips show on pages without #dashTop
@@ -39,7 +40,7 @@
   /* c: 0 is the eraser (it paints the board color), 1-4 the pens */
   var SKETCH_COLORS = [{ name: 'Eraser', css: '#ffffff' }, { name: 'Black', css: '#1d2433' }, { name: 'Red', css: '#d23c3c' }, { name: 'Blue', css: '#2463c9' }, { name: 'Green', css: '#23874a' }];
   var SKETCH_PEN = 7, SKETCH_ERASER = 34;
-  var FOCUS_MAX = 200, FOCUS_SIZES = ['auto', 's', 'm', 'l'], FOCUS_SIZE_NAMES = { auto: 'Auto', s: 'Small', m: 'Medium', l: 'Large' };
+  var FOCUS_MAX = 200, FOCUS_FP_MIN = 16, FOCUS_FP_MAX = 96, FOCUS_OLD_SIZES = { s: 21, m: 29, l: 38 };   // slider range in px (Auto = no d.fp); FOCUS_OLD_SIZES: the old Small / Medium / Large buttons now read as slider sizes
   var TYPES = {
     header: { title: 'Date & clock', icon: '🕘', desc: 'Big live date, 12-hour clock and a greeting.', single: true, sizes: ['l'], size: 'l', editable: false, init: function () { return {}; } },
     focus: { title: "Today's focus", icon: '🎯', desc: 'One big sentence: what we are learning or doing today.', single: true, size: 'm', editable: true, init: function () { return { text: '' }; } },
@@ -144,7 +145,10 @@
     });
     if (type === 'timer') { out.mins = Math.max(1, Math.min(180, Math.round(out.mins) || 5)); if (out.rem > out.mins * 60000 || out.rem < 0) out.rem = out.mins * 60000; }
     if (type === 'notes') out.notes.forEach(function (n) { if (NOTE_COLORS.indexOf(n.color) < 0) n.color = 'yellow'; });
-    if (type === 'focus' && FOCUS_SIZES.indexOf(d.fs) > 0) out.fs = d.fs;   // text size: small / medium / large saved; auto (the default) is not stored
+    if (type === 'focus') {   // text size from the slider: d.fp (whole px, 16-96) is saved; Auto (the default) is not stored. An old d.fs of s / m / l becomes the matching d.fp
+      var fpv = typeof d.fp === 'number' && isFinite(d.fp) ? d.fp : FOCUS_OLD_SIZES[d.fs];
+      if (fpv) out.fp = Math.max(FOCUS_FP_MIN, Math.min(FOCUS_FP_MAX, Math.round(fpv)));
+    }
     return out;
   }
   /* Console switches (Premium / Off) for editing: a person who is locked out, or a switch that is Off, cannot change things.
@@ -658,33 +662,37 @@
   };
 
   /* Today's focus always fits, with no scrolling, in normal view and in Present mode: the text shrinks to fit its box (never below 16px) as
-     you type. Text size: Auto (the default, as big as fits) or Small / Medium / Large (that size, or smaller if it would not fit). Still too
-     long at 16px: the editor holds at most FOCUS_MAX characters and the view ends the last line that fits with "…" (full text in its title). */
+     you type. Text size: Auto (the default, as big as fits) or the slider (the size she picks, or smaller if it would not fit; in Present the
+     picked size is scaled up for the big screen). Still too long at 16px: the editor holds at most FOCUS_MAX characters and the view ends the
+     last line that fits with "…" (full text in its title). */
   BUILD.focus = function (it) {
-    var body = h('div', { class: 'body' }), fs = it.d.fs || 'auto';
+    var body = h('div', { class: 'body' }), fp = it.d.fp || 0;
     if (editing[it.id]) {
-      var t = ta("Today's focus or objective", it.d.text, function (v) { it.d.text = v; fitFocusEl(t, t, fs); }, 'edit-first big-text focus-input', 'What are we learning or doing today?');
-      t.setAttribute('maxlength', String(FOCUS_MAX)); t.setAttribute('data-fs', fs);
-      var grp = h('div', { class: 'focus-size', role: 'group', 'aria-label': 'Text size for Today\'s focus' }, h('span', { class: 'focus-size-label', 'aria-hidden': 'true', text: 'Text size' }));
-      FOCUS_SIZES.forEach(function (z) {
-        grp.appendChild(h('button', { type: 'button', class: 'focus-size-btn', 'data-fs': z, 'aria-pressed': z === fs ? 'true' : 'false', text: FOCUS_SIZE_NAMES[z], onclick: function () {
-          fs = z; if (z === 'auto') delete it.d.fs; else it.d.fs = z; save();
-          $$('.focus-size-btn', grp).forEach(function (bt) { bt.setAttribute('aria-pressed', bt.getAttribute('data-fs') === z ? 'true' : 'false'); });
-          t.setAttribute('data-fs', z); fitFocusEl(t, t, z); announce('Text size ' + FOCUS_SIZE_NAMES[z].toLowerCase());
-        } }));
-      });
+      var t = ta("Today's focus or objective", it.d.text, function (v) { it.d.text = v; fitFocusEl(t, t, fp); syncFocusRange(t); }, 'edit-first big-text focus-input', 'What are we learning or doing today?');
+      t.setAttribute('maxlength', String(FOCUS_MAX)); t.setAttribute('data-fp', fp || 'auto');
+      var grp = h('div', { class: 'focus-size', role: 'group', 'aria-label': 'Text size for Today\'s focus' }, h('label', { class: 'focus-size-label', for: 'focusRange-' + it.id, text: 'Text size' }));
+      var rg = h('input', { type: 'range', class: 'focus-range', id: 'focusRange-' + it.id, min: FOCUS_FP_MIN, max: FOCUS_FP_MAX, step: 1, value: fp || 32 });
+      var val = h('span', { class: 'focus-size-val', 'aria-hidden': 'true' });
+      var auto = h('button', { type: 'button', class: 'focus-size-btn', 'data-fp': 'auto', 'aria-pressed': fp ? 'false' : 'true', 'aria-label': 'Auto size: as big as fits', text: 'Auto' });
+      function showVal() { val.textContent = fp ? fp + ' px' : 'Auto'; rg.setAttribute('aria-valuetext', fp ? fp + ' pixels' : 'Auto: ' + rg.value + ' pixels, as big as fits'); auto.setAttribute('aria-pressed', fp ? 'false' : 'true'); t.setAttribute('data-fp', fp || 'auto'); }
+      rg.addEventListener('input', function () { fp = +rg.value; it.d.fp = fp; save(); showVal(); fitFocusEl(t, t, fp); });
+      rg.addEventListener('change', function () { announce('Text size ' + fp + ' pixels'); });
+      auto.addEventListener('click', function () { fp = 0; delete it.d.fp; save(); showVal(); fitFocusEl(t, t, 0); syncFocusRange(t); announce('Text size Auto'); });
+      grp.append(rg, val, auto); showVal();
       body.append(t, grp);
     } else if (it.d.text.trim()) {
-      body.appendChild(h('div', { class: 'focus-box', 'data-fs': fs }, h('p', { class: 'focus-text', text: it.d.text })));
+      body.appendChild(h('div', { class: 'focus-box', 'data-fp': fp || 'auto' }, h('p', { class: 'focus-text', text: it.d.text })));
     } else body.appendChild(empty("Press ✎ to write today's focus or objective."));
     return card(it, body);
   };
-  var FOCUS_CAP = { auto: 3.2, l: 2.4, m: 1.8, s: 1.3 }, FOCUS_CAP_PRESENT = { auto: 4.4, l: 3.2, m: 2.4, s: 1.6 };   // the biggest each size may be, in rem
-  /* el: the text (p or textarea); box: what must not overflow (its max-height / height is set in css/site.css) */
-  function fitFocusEl(el, box, fs) {
+  var FOCUS_AUTO_CAP = 3.2, FOCUS_AUTO_CAP_PRESENT = 4.4;   // Auto: the biggest it may be, in rem
+  function focusPresentScale() { return present ? FOCUS_AUTO_CAP_PRESENT / FOCUS_AUTO_CAP : 1; }
+  function focusFp(v) { return v && v !== 'auto' ? +v || 0 : 0; }
+  /* el: the text (p or textarea); box: what must not overflow (its max-height / height is set in css/site.css); fp: slider size in px, 0 = Auto */
+  function fitFocusEl(el, box, fp) {
     if (!el || !box || !el.isConnected) return;
-    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16, caps = present ? FOCUS_CAP_PRESENT : FOCUS_CAP;
-    var hi = Math.max(16, (caps[fs] || caps.auto) * rem), lo = 16;
+    var rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    var hi = Math.max(16, fp ? fp * focusPresentScale() : (present ? FOCUS_AUTO_CAP_PRESENT : FOCUS_AUTO_CAP) * rem), lo = 16;
     el.classList.remove('focus-clamped'); el.style.webkitLineClamp = ''; el.removeAttribute('title');
     function fits() { return box.scrollHeight <= box.clientHeight + 1 && box.scrollWidth <= box.clientWidth + 1; }
     function set(px) { el.style.fontSize = px.toFixed(1) + 'px'; }
@@ -699,10 +707,17 @@
     for (var i = 0; i < 9; i++) { var mid = (lo + hi) / 2; set(mid); if (fits()) lo = mid; else hi = mid; }
     set(lo);
   }
+  /* while the size is Auto the slider and its number follow the size that fits right now, so moving the slider starts from what she sees */
+  function syncFocusRange(t) {
+    var c = t.closest('.card-focus'), rg = c && $('.focus-range', c);
+    if (!rg || focusFp(t.getAttribute('data-fp'))) return;
+    var px = Math.max(FOCUS_FP_MIN, Math.min(FOCUS_FP_MAX, Math.round(parseFloat(t.style.fontSize) / focusPresentScale() || 32)));
+    rg.value = px; rg.setAttribute('aria-valuetext', 'Auto: ' + px + ' pixels, as big as fits');
+  }
   function fitFocusAll() {
     if (!grid) return;
-    $$('.card-focus .focus-box', grid).forEach(function (bx) { fitFocusEl($('.focus-text', bx), bx, bx.getAttribute('data-fs') || 'auto'); });
-    $$('.card-focus .focus-input', grid).forEach(function (t) { fitFocusEl(t, t, t.getAttribute('data-fs') || 'auto'); });
+    $$('.card-focus .focus-box', grid).forEach(function (bx) { fitFocusEl($('.focus-text', bx), bx, focusFp(bx.getAttribute('data-fp'))); });
+    $$('.card-focus .focus-input', grid).forEach(function (t) { fitFocusEl(t, t, focusFp(t.getAttribute('data-fp'))); syncFocusRange(t); });
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitFocusAll(); });
 

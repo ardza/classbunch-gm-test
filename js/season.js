@@ -1,8 +1,9 @@
-/* Seasonal page effects: winter snow, fall leaves, spring butterflies and bees, ocean waves with seagulls, bubbles and a crab, western tumbleweed and dust.
+/* Judge, 2026-12-13: the Ocean waves and Western dunes (and the crab and tumbleweed that ride on them) are anchored to the bottom of the PAGE, not the viewport, and the page keeps room under its last line (html.cb-band). */
+/* Seasonal page effects: winter snow, fall leaves, spring butterflies and bees, ocean waves with seagulls and a crab, western tumbleweed and dust.
    Runs only for the matching theme when Seasonal effects is on. */
 (function () {
   'use strict';
-  var gulls = [], bubbles = [], crab = null, tumble = null, motes = [];
+  var gulls = [], crab = null, tumble = null, motes = [];
   var cv, ctx, twCv, twCtx, raf = 0, flakes = [], leaves = [], critters = [], elapsed = 0, last = 0, looping = false, lastCaps = [];
   var MAX_FLAKES = 64, MAX_LEAVES = 40, CAP_MAX = 13, CAP_MS = 110000;
   var N_BUTTERFLIES = 3, N_BEES = 2;
@@ -70,6 +71,7 @@
     document.body.appendChild(cv);
     ctx = cv.getContext('2d', { alpha: true });
     size();
+    markBand();
   }
   function sizeCanvas(el, c) {
     if (!el || !c) return;
@@ -104,7 +106,7 @@
   }
   function paintTumbleweed() {
     clearCanvas(twCv, twCtx);
-    if (tumble && twCtx) drawTumbleweed(tumble, twCtx);
+    if (tumble && twCtx && bandShown()) drawTumbleweed(tumble, twCtx);
   }
   function removeTw() {
     if (twCv && twCv.parentNode) twCv.parentNode.removeChild(twCv);
@@ -115,7 +117,8 @@
     if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
     cv = ctx = null;
     removeTw();
-    flakes = []; leaves = []; critters = []; gulls = []; bubbles = []; crab = null; tumble = null; motes = []; elapsed = 0; last = 0; land = {}; lastCaps = [];
+    markBand();
+    flakes = []; leaves = []; critters = []; gulls = []; crab = null; tumble = null; motes = []; elapsed = 0; last = 0; land = {}; lastCaps = [];
   }
 
   function clipCapArea(c) {
@@ -352,6 +355,24 @@
 
   function vw() { return document.documentElement.clientWidth || innerWidth; }
   function vh() { return document.documentElement.clientHeight || innerHeight; }
+  /* Bottom band anchoring: the canvas is a fixed, viewport-sized overlay, so a band drawn at vh() hovered over the content of every page taller than the
+     screen. pageShift() is how far the bottom of the page is below the bottom of the viewport; the band is drawn at vh() + pageShift(), so it rests on the
+     page bottom (short pages: pageShift 0, the band is at the bottom of the screen) and is simply off-screen anywhere else. */
+  var BAND_SKIP = 120;
+  function pageShift() {
+    var d = document.documentElement, sy = window.pageYOffset || d.scrollTop || 0;
+    return Math.max(0, d.scrollHeight - sy - vh());
+  }
+  function baseY() { return vh() + pageShift(); }
+  function bandShown() { return pageShift() < BAND_SKIP; }
+  function bandTheme() { var t = theme(); return t === 'ocean' || t === 'western'; }
+  function markBand() { var r = document.documentElement; if (r && r.classList) r.classList.toggle('cb-band', !!cv && on() && bandTheme()); }
+  /* The drawing buffer must match the box the browser actually shows (toolbar collapse, scrollbars, zoom), or a stretched buffer puts the band partway up. */
+  function syncSize() {
+    if (!cv) return;
+    var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (r.width >= 2 && r.height >= 2 && (Math.abs(cv.width - Math.round(r.width * dpr)) > 1 || Math.abs(cv.height - Math.round(r.height * dpr)) > 1)) size();
+  }
 
   function pickTarget(c) {
     var w = vw(), h = vh();
@@ -557,7 +578,7 @@
     return list;
   }
 
-  /* ---------- Ocean: gentle waves along the bottom, seagulls, bubbles and a little crab ---------- */
+  /* ---------- Ocean: gentle waves along the bottom, seagulls and a little crab (no bubbles: Zach, 2026-12-13) ---------- */
   /* Wings can reach 1.2*s above the draw point, which also bobs by 8px. Keep every visible
      gull fully below the nav strip, and (at 1151px+) inside the hero, without flying across
      the greeting: the band is capped above #greeting, and a gull that cannot fit is hidden. */
@@ -593,17 +614,16 @@
     var w = vw(), h = vh(), i;
     gulls = []; for (i = 0; i < 3; i++) gulls.push({ x: w * (0.12 + 0.33 * i), y: 80 + i * 46, s: 13 + i * 2, v: 20 + i * 7, ph: i * 2.1, flap: 1.5 + i * 0.3, dir: i === 1 ? -1 : 1 });
     placeOceanGulls();
-    bubbles = []; for (i = 0; i < 9; i++) bubbles.push({ x: w * ((i * 0.618) % 1), y: h * ((i * 0.37 + 0.1) % 1), r: 3 + (i % 3) * 1.6, v: 14 + (i % 4) * 5, ph: i * 1.3 });
     crab = { x: w * 0.3, dir: 1, ph: 0 };
   }
   function stepOcean(dt) {
     var w = vw(), h = vh(), i;
     for (i = 0; i < gulls.length; i++) { var g = gulls[i]; g.x += g.dir * g.v * dt; if (g.x > w + 40) g.x = -40; else if (g.x < -40) g.x = w + 40; }
-    for (i = 0; i < bubbles.length; i++) { var b = bubbles[i]; b.y -= b.v * dt; b.x += Math.sin(elapsed / 1000 + b.ph) * 6 * dt; if (b.y < -12) { b.y = h + 12; b.x = Math.random() * w; } }
     if (crab) { crab.x += crab.dir * 16 * dt; crab.ph += dt * 7; if (crab.x < 40) crab.dir = 1; else if (crab.x > w - 40) crab.dir = -1; }
   }
   function drawWaves(tsec) {
-    var w = vw(), h = vh(), x, k;
+    if (!bandShown()) return;
+    var w = vw(), h = baseY(), x, k;
     var layers = [[26, 5, ['rgba(127,211,227,0.30)', 'rgba(43,155,195,0.34)'], 0.9, 0, 70], [15, 4, ['rgba(43,155,195,0.34)', 'rgba(10,104,128,0.40)'], 1.3, 2, 58]];
     for (k = 0; k < layers.length; k++) {
       var L = layers[k], top = h - L[0] - L[1] - 2, gr = ctx.createLinearGradient(0, top, 0, h);
@@ -645,7 +665,7 @@
     ctx.restore();
   }
   function drawCrab(c, tsec) {
-    var s = 11, bob = staticOnly() ? 0 : Math.abs(Math.sin(c.ph)) * 1.5, y = vh() - 30 - bob, side, j;
+    var s = 11, bob = staticOnly() ? 0 : Math.abs(Math.sin(c.ph)) * 1.5, y = baseY() - 30 - bob, side, j;
     ctx.save(); ctx.translate(c.x, y);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     /* legs: two-segment, gently wiggling */
@@ -697,20 +717,12 @@
     }
     ctx.restore();
   }
-  function drawBubble(b) {
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(190,238,248,0.32)'; ctx.fill();
-    ctx.strokeStyle = 'rgba(79,182,204,0.75)'; ctx.lineWidth = 1.1; ctx.stroke();
-    ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 0.62, Math.PI * 1.05, Math.PI * 1.45);
-    ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 1.2; ctx.lineCap = 'round'; ctx.stroke();
-  }
   function drawOcean(list) {
     var tsec = staticOnly() ? 0 : elapsed / 1000, i;
     placeOceanGulls();
     drawWaves(tsec);
-    for (i = 0; i < bubbles.length; i++) { var b = bubbles[i]; if (overInterior(list, b.x, b.y)) continue; drawBubble(b); }
     for (i = 0; i < gulls.length; i++) { var g = gulls[i]; if (g.hide || overInterior(list, g.x, g.y)) continue; drawGull(g, tsec); }
-    if (crab && !overInterior(list, crab.x, vh() - 30)) drawCrab(crab, tsec);
+    if (crab && bandShown() && !overInterior(list, crab.x, baseY() - 30)) drawCrab(crab, tsec);
   }
 
   /* ---------- Western: dunes along the bottom, a tumbleweed rolling by, drifting dust ---------- */
@@ -725,7 +737,8 @@
     for (i = 0; i < motes.length; i++) { var m = motes[i]; m.x += m.v * dt; m.y += Math.sin(elapsed / 1000 * 0.8 + m.ph) * 5 * dt; if (m.x > w + 10) m.x = -10; }
   }
   function drawDunes() {
-    var w = vw(), h = vh(), x, k;
+    if (!bandShown()) return;
+    var w = vw(), h = baseY(), x, k;
     var hills = [[26, 9, ['rgba(239,203,148,0.42)', 'rgba(226,170,98,0.40)'], 260, 0.7], [14, 6, ['rgba(214,160,92,0.40)', 'rgba(176,118,58,0.42)'], 190, 2.2]];
     for (k = 0; k < hills.length; k++) {
       var L = hills[k], gr = ctx.createLinearGradient(0, h - L[0] - L[1], 0, h);
@@ -788,7 +801,7 @@
   }
 
   function twGroundY() {
-    if (typeof vh === "function") return vh() - 36;
+    if (typeof vh === "function") return baseY() - 36;
     return 0;
   }
 
@@ -867,6 +880,7 @@
     if (last) elapsed += Math.min(48, now - last);
     last = now;
     if (!ctx) { looping = false; return; }
+    syncSize();
     ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.restore();
     var t = theme();
     var list = cards();
@@ -913,13 +927,14 @@
   function sync() {
     if (!on()) { remove(); return; }
     ensure();
+    markBand();
     var t = theme();
     cv.setAttribute('data-fx', modeName());
     cv.setAttribute('data-snow', t === 'winter' ? (staticOnly() ? 'static' : 'falling') : 'off');
     if (t !== 'winter') flakes = [];
     if (t !== 'fall') leaves = [];
     if (t !== 'spring') critters = [];
-    if (t !== 'ocean') { gulls = []; bubbles = []; crab = null; }
+    if (t !== 'ocean') { gulls = []; crab = null; }
     if (t !== 'western') { tumble = null; motes = []; removeTw(); } else { ensureTw(); }
     if (staticOnly()) {
       stopLoop();
@@ -949,17 +964,27 @@
     }
   }
 
+  function redrawStatic() {
+    if (!cv || !ctx) return;
+    syncSize();
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.restore();
+    var t = theme(), list = cards();
+    if (t === 'winter' || t === 'fall') drawCaps(list);
+    if (t === 'spring') drawCritters();
+    if (t === 'ocean') { if (!gulls.length) seedOcean(); drawOcean(list); }
+    if (t === 'western') { if (!tumble) seedWestern(); drawWestern(list); paintTumbleweed(); }
+  }
   function onResize() {
     if (!cv) return;
     size();
-    if (staticOnly() && ctx) {
-      ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.restore();
-      var t = theme(), list = cards();
-      if (t === 'winter' || t === 'fall') drawCaps(list);
-      if (t === 'spring') drawCritters();
-      if (t === 'ocean') { if (!gulls.length) seedOcean(); drawOcean(list); }
-      if (t === 'western') { if (!tumble) seedWestern(); drawWestern(list); paintTumbleweed(); }
-    }
+    if (staticOnly() && ctx) redrawStatic();
+  }
+  /* Reduced motion draws once, so scrolling or a page that grows or shrinks has to repaint the band where the page bottom now is (the animated loop already does every frame). */
+  var bandQueued = false;
+  function onBandMove() {
+    if (!cv || !staticOnly() || !bandTheme() || bandQueued) return;
+    bandQueued = true;
+    requestAnimationFrame(function () { bandQueued = false; redrawStatic(); });
   }
 
   document.addEventListener('ma:theme', sync);
@@ -968,6 +993,8 @@
     if (document.hidden) stopLoop(); else sync();
   });
   window.addEventListener('resize', onResize);
+  window.addEventListener('scroll', onBandMove, { passive: true });
+  if (window.ResizeObserver && document.documentElement) new ResizeObserver(onBandMove).observe(document.documentElement);
   if (window.visualViewport) visualViewport.addEventListener('resize', onResize);
   if (document.body) {
     new MutationObserver(function () { if (on()) sync(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
@@ -985,8 +1012,8 @@
     positions: function () {
       if (theme() === 'fall') return leaves.map(function (L) { return { x: L.x, y: L.y, r: L.s }; });
       if (theme() === 'spring') return critters.map(function (c) { return { x: c.x, y: c.y, kind: c.kind, state: c.state }; });
-      if (theme() === 'ocean') return gulls.filter(function (g) { return !g.hide; }).map(function (g) { return { x: g.x, y: g.y, s: g.s, kind: 'gull' }; }).concat(bubbles.map(function (b) { return { x: b.x, y: b.y, kind: 'bubble' }; }), crab ? [{ x: crab.x, y: vh() - 30, kind: 'crab' }] : []);
-      if (theme() === 'western') return (tumble ? [{ x: tumble.x, y: vh() - 36, kind: 'tumbleweed' }] : []).concat(motes.map(function (m) { return { x: m.x, y: m.y, kind: 'dust' }; }));
+      if (theme() === 'ocean') return gulls.filter(function (g) { return !g.hide; }).map(function (g) { return { x: g.x, y: g.y, s: g.s, kind: 'gull' }; }).concat(crab ? [{ x: crab.x, y: baseY() - 30, kind: 'crab' }] : []);
+      if (theme() === 'western') return (tumble ? [{ x: tumble.x, y: baseY() - 36, kind: 'tumbleweed' }] : []).concat(motes.map(function (m) { return { x: m.x, y: m.y, kind: 'dust' }; }));
       return flakes.map(function (f) { return { x: f.x, y: f.y, r: f.r }; });
     },
     /* Test/screenshot helper: place the tumbleweed (optionally freeze the roll) and paint the overlay. */
@@ -997,7 +1024,7 @@
       if (typeof x === 'number') tumble.x = x;
       if (freeze) stopLoop();
       paintTumbleweed();
-      return tumble ? { x: tumble.x, y: vh() - 36, kind: 'tumbleweed' } : null;
+      return tumble ? { x: tumble.x, y: baseY() - 36, kind: 'tumbleweed' } : null;
     },
     targets: function () { return cards().map(function (c) { return c.k; }); },
     mode: function () { return cv ? modeName() : 'off'; },

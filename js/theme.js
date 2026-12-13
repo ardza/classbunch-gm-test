@@ -1,16 +1,16 @@
-/* Site theme. Loaded in <head> (no defer) so the saved theme is on the page before anything is painted: no flash.
+/* Site theme. (Claude Code, 2026-12-13: theme blurbs updated for the new header strips; Zach.) Loaded in <head> (no defer) so the saved theme is on the page before anything is painted: no flash.
    The choice is saved in localStorage ("ma:settings:v1"). When you are signed in, it is saved to your account so it follows you. Themes are plain CSS variables in css/site.css. */
 (function (root) {
   'use strict';
   var KEY = 'ma:settings:v1';
   var THEMES = [
     { id: 'default', name: 'Default', blurb: 'The original warm cream and teal.', color: '#0E6F78' },
-    { id: 'fall', name: 'Fall', blurb: 'Pumpkin orange, maple red, a little pumpkin and falling leaves.', color: '#9A4A12' },
-    { id: 'winter', name: 'Winter', blurb: 'A dusky winter night, snowflakes and falling snow.', color: '#15233A' },
-    { id: 'spring', name: 'Spring', blurb: 'Fresh green, pink blossoms, butterflies and bees.', color: '#2C7A43' },
-    { id: 'summer', name: 'Summer', blurb: 'Sunny yellow and sky blue.', color: '#00708F' },
-    { id: 'ocean', name: 'Ocean', blurb: 'Sandy sun and sea blue, with waves, shells, starfish, seagulls and a little crab.', color: '#0A7C94' },
-    { id: 'western', name: 'Western', blurb: 'Leather, wood and desert tones under a dusty sunset, with hats, boots, horseshoes, stars and cacti.', color: '#8A4B1F' },
+    { id: 'fall', name: 'Fall', blurb: 'Pumpkin orange and maple red, with a row of autumn trees, a little pumpkin and falling leaves.', color: '#9A4A12' },
+    { id: 'winter', name: 'Winter', blurb: 'A dusky winter night, with snowy pine trees, a big snowflake and falling snow.', color: '#15233A' },
+    { id: 'spring', name: 'Spring', blurb: 'Fresh green, with tulips and daisies, butterflies and bees.', color: '#2C7A43' },
+    { id: 'summer', name: 'Summer', blurb: 'Sunny yellow and sky blue, with a beach, an umbrella and a lifeguard tower.', color: '#00708F' },
+    { id: 'ocean', name: 'Ocean', blurb: 'Sea blue and sandy sun, with rolling waves, little sailboats, seagulls and a little crab.', color: '#0A7C94' },
+    { id: 'western', name: 'Western', blurb: 'Leather, wood and desert tones under a dusty sunset, with mesas, a cowboy hat, a cactus and a rolling tumbleweed.', color: '#8A4B1F' },
     { id: 'lava', name: 'Lava Lamp', blurb: 'A bubbling lava-lamp background you can color and tune, with the same looks as the Quiet Time lamp.', color: '#5B2A7A' }
   ];
   function valid(id) { return THEMES.some(function (t) { return t.id === id; }); }

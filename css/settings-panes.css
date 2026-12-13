@@ -1,0 +1,78 @@
+/* css/settings-panes.css
+   Author: Claude Code, 2026-12-13 (style refresh AREA 1, concept 2 "Two-pane"). Settings page only; loads after
+   css/site.css and css/refresh.css. Everything sits under main.settings.sp-on, which js/settings-panes.js adds, so
+   without the script the page looks exactly as before. Colors come from the theme variables (all 8 themes).
+   Text 16px or more, rows 44px or more, no all-caps. */
+
+/* ---------- The settings list (both sizes) ---------- */
+.settings.sp-on .sp-nav{min-width:0}
+.settings.sp-on .sp-group{margin:.9rem 0 .35rem .2rem;font-weight:800;font-size:1rem;color:var(--on-bg-muted,var(--muted))}
+.settings.sp-on .sp-group:first-child{margin-top:0}
+/* Lava Lamp has a dark, moving background: the group names sit on the same light wash as the page title. */
+:root[data-theme=lava] .settings.sp-on .sp-group{width:fit-content;background:var(--hero-wash);box-shadow:var(--shadow);padding:.1rem .7rem;border-radius:999px;color:var(--on-bg)}
+.settings.sp-on .sp-list{list-style:none;margin:0;padding:0;background:var(--card);border:.1rem solid var(--line);border-radius:1rem;box-shadow:var(--shadow);overflow:hidden}
+.settings.sp-on .sp-list li + li{border-top:.08rem solid var(--line)}
+.settings.sp-on .sp-row{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.5rem 2.2rem .5rem 1rem;position:relative;
+  color:var(--ink);text-decoration:none;font-weight:800;line-height:1.3}
+.settings.sp-on .sp-row::after{content:"";position:absolute;right:1rem;top:50%;width:.5rem;height:.5rem;margin-top:-.25rem;
+  border-right:.14rem solid currentColor;border-bottom:.14rem solid currentColor;transform:rotate(-45deg);opacity:.6}
+.settings.sp-on .sp-name{flex:1 1 auto;min-width:0}
+.settings.sp-on .sp-val{flex:0 1 auto;min-width:0;font-weight:600;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.settings.sp-on .sp-row:hover{background:color-mix(in srgb,var(--teal-l) 60%,var(--card))}
+.settings.sp-on .sp-row[aria-current]{background:var(--teal-l);box-shadow:inset .3rem 0 0 var(--teal-d)}
+.settings.sp-on .sp-row:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:-.22rem;border-radius:1rem}
+
+/* ---------- The settings themselves ---------- */
+/* The list now gives each setting its place, so the 1-2-3 numbers go. Headings land below the sticky header. */
+.settings.sp-on .set-sec h2::before{display:none}
+.settings.sp-on > section{scroll-margin-top:calc(var(--sp-top,0px) + 1rem)}
+.settings.sp-on > section h2:focus{outline:none}
+.settings.sp-on > section h2:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.2rem}
+.settings.sp-on .set-sec{border-left:.1rem solid var(--line);border-radius:1.1rem;padding:1rem 1.2rem 1.1rem}
+.settings.sp-on .set-sec h2{font-size:1.3em;margin-bottom:.3rem}
+
+/* ---------- Wide screens: list on the left, settings on the right ---------- */
+@media (min-width:900px){
+  .settings.sp-on{max-width:72rem;grid-template-columns:minmax(16rem,20rem) minmax(0,1fr);column-gap:2rem;align-items:start}
+  .settings.sp-on > *:not(.sp-nav){grid-column:2}
+  .settings.sp-on > .sp-nav{grid-column:1;grid-row:1 / span var(--sp-rows,12);align-self:start;
+    position:sticky;top:calc(var(--sp-top,0px) + .5rem);max-height:calc(100vh - var(--sp-top,0px) - 1rem);overflow:auto;
+    padding:.5rem 1rem 1.8rem;margin:-.5rem -1rem -1.8rem}   /* room inside the scroll box for the card shadow */
+}
+
+/* ---------- Narrow screens: the list sits on top, under the page title ---------- */
+@media (max-width:899.98px){
+  .settings.sp-on > .sp-nav{margin-bottom:.4rem}
+}
+
+/* ---------- Class lists: saved classes, Add a class and the roster editor (look only; js/classes.js unchanged) ---------- */
+/* Saved classes read like the settings list: one card, tidy rows. */
+.settings.sp-on .class-list-summary{gap:0;background:var(--card);border:.1rem solid var(--line);border-radius:1rem;overflow:hidden}
+.settings.sp-on .class-list-summary .class-sum-item + .class-sum-item{border-top:.08rem solid var(--line)}
+.settings.sp-on .class-sum-row{border:0;border-radius:0;padding:.55rem 1rem}
+.settings.sp-on .class-sum-row:hover{background:color-mix(in srgb,var(--teal-l) 60%,var(--card))}
+.settings.sp-on .class-sum-count{color:var(--muted)}
+.settings.sp-on .class-sum-edit{text-decoration:none;padding:.15rem .7rem;border-radius:999px;border:.1rem solid currentColor}
+
+/* Open editor: the class picker and name sit in a soft box; the students follow. */
+.settings.sp-on .class-list-open{border-top:0;padding-top:.2rem}
+.settings.sp-on .class-list-open > .class-list-row:first-child{background:color-mix(in srgb,var(--teal-l) 45%,var(--card));border-radius:.9rem;padding:.8rem .9rem .2rem}
+.settings.sp-on .class-list-field input,.settings.sp-on .class-list-field select,.settings.sp-on .class-list-field textarea,
+.settings.sp-on .class-list-item input{border-width:.1rem;border-color:color-mix(in srgb,var(--teal-d) 55%,var(--line));border-radius:.65rem}
+.settings.sp-on .class-list-field input:focus,.settings.sp-on .class-list-field select:focus,.settings.sp-on .class-list-field textarea:focus,
+.settings.sp-on .class-list-item input:focus{border-color:var(--teal-d)}
+
+/* Roster: name rows in two or three columns on wide screens, one on phones. */
+.settings.sp-on .class-list-names{grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.4rem .6rem}
+.settings.sp-on .class-list-item{flex-wrap:nowrap;gap:.3rem;background:var(--card);border:.08rem solid var(--line);border-radius:.8rem;padding:.25rem}
+.settings.sp-on .class-list-item input{flex:1 1 auto;min-width:0;border-color:transparent;background:transparent}
+.settings.sp-on .class-list-item input:hover{border-color:var(--line)}
+.settings.sp-on .class-list-item .btn{flex:none;padding-left:.8rem;padding-right:.8rem;border-color:transparent;color:var(--coral)}
+.settings.sp-on .class-list-item .btn:hover{border-color:var(--coral);background:var(--coral-l)}
+.settings.sp-on .class-list-empty{grid-column:1 / -1;background:color-mix(in srgb,var(--teal-l) 35%,var(--card));border-radius:.8rem;padding:.7rem .9rem}
+.settings.sp-on #classCount{color:var(--muted)}
+
+/* Save and Cancel stay in reach at the bottom of the screen while a long roster is open. */
+.settings.sp-on .class-list-done{position:sticky;bottom:0;z-index:2;background:var(--card);margin:.4rem -1.2rem -1.1rem;padding:.75rem 1.2rem;
+  border-top:.08rem solid var(--line);border-radius:0 0 1.1rem 1.1rem;box-shadow:0 -.6rem 1rem -.8rem color-mix(in srgb,var(--ink) 30%,transparent)}
+.settings.sp-on #classListSettings:has(.class-list-done) > .panel-note:last-child:empty{display:none}

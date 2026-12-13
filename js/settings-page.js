@@ -27,7 +27,7 @@
     fall: 'Leaves fall slowly, with a few drifting over the boxes. Turn off for a calmer page.',
     winter: 'Snow falls slowly, with a little snow on top of the boxes. Turn off for a calmer page.',
     spring: 'A few butterflies and bees wander around and sometimes land on a box. Turn off for a calmer page.',
-    ocean: 'Waves, seagulls, bubbles and a little crab move along the bottom. Turn off for a calmer page.',
+    ocean: 'Waves, seagulls and a little crab move along the bottom. Turn off for a calmer page.',
     western: 'A tumbleweed rolls along the bottom and a little dust drifts by. Turn off for a calmer page.',
     lava: 'Lava lamp blobs move in the background. Turn off for a still page; your colors stay.'
   };
