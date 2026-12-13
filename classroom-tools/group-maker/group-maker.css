@@ -1,4 +1,5 @@
 /* Claude, 2026-12-12: Group Maker styles (teacher view, room map, popups, Present view, print). All text 1rem (16px) or larger. */
+/* Claude, 2026-12-13: Stations tab (setup list, rotation timer) and the Stations board for Present and the class print. */
 .gm-main{display:flex;flex-direction:column}
 .gm-main .stage{height:auto;min-height:0;border:1px solid #E3E8F0;border-radius:1.4rem;box-shadow:0 1px 2px #0F172A0D,0 10px 30px -14px #0F172A2E;padding:1.1rem 1.2rem}
 .gm-main svg{width:1.35em;height:1.35em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -213,3 +214,69 @@ body.gm-present .gm-project{flex:1}
 .gm-mapcard .gm-roomwrap{width:min(100%,max(50rem,calc((100dvh - 13rem) * 1.4286)));margin:0 auto}
 @media (min-width:62rem){.gm-students .gm-roster{max-height:34rem;overflow:auto;overscroll-behavior:contain}}
 .gm-rhead{position:sticky;top:0;background:#fff;z-index:1;padding-top:.2rem;padding-bottom:.2rem}
+
+/* ---------- Stations: setup and timer (teacher view) ---------- */
+.gm-stlayout{grid-template-areas:"st" "timer"}
+@media (min-width:62rem){.gm-stlayout{grid-template-columns:minmax(0,1fr) minmax(19rem,24rem);grid-template-areas:"st timer";grid-template-rows:auto}}
+.gm-stcard{grid-area:st}
+.gm-sttimer{grid-area:timer;display:flex;flex-direction:column;gap:.6rem}
+.gm-stlist{list-style:none;margin:.4rem 0 .6rem;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.gm-strow{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"num ico name move" "sel sel now now";align-items:center;gap:.45rem .6rem;padding:.6rem .7rem;border:1px solid #E1E6EE;border-radius:.9rem;background:#fff}
+@media (max-width:30rem){.gm-strow{grid-template-columns:2.75rem 2.75rem minmax(0,1fr) auto;grid-template-areas:"num ico name name" "sel sel sel move" "now now now now"}}
+@media (min-width:75rem){.gm-strow{grid-template-columns:auto auto minmax(9rem,1fr) auto minmax(9rem,auto) auto;grid-template-areas:"num ico name sel now move"}}
+.gm-stnum{grid-area:num;display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:#E8EEF7;color:var(--ink);font-weight:900;font-size:1.1rem}
+.gm-sticon{grid-area:ico;min-width:2.9rem;min-height:2.9rem;padding:.3rem;display:inline-grid;place-items:center}
+.gm-sticon svg,.gm-iconpick svg{width:1.8rem;height:1.8rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gm-stname{grid-area:name;width:100%;min-width:0}
+.gm-stsel{grid-area:sel;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.gm-stsel .gm-lab{margin:0}
+.gm-stnow{grid-area:now;display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:1rem;color:var(--ink)}
+.gm-stnow .gm-lab{margin:0}
+.gm-stnow .sw{width:.95rem;height:.95rem;border-radius:50%;background:var(--sc);flex:0 0 auto}
+.gm-stmove{grid-area:move;display:inline-flex;gap:.3rem}
+.gm-sq{min-width:2.75rem;min-height:2.75rem;padding:0;font-size:1.3rem;font-weight:900}
+.gm-icongrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem}
+.gm-iconpick{display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.2rem;padding:.5rem}
+.gm-iconpick span{font-size:1rem;font-weight:800}
+.gm-iconpick[aria-pressed=true]{outline:.2rem solid var(--teal-d);outline-offset:.1rem}
+.gm-stround{margin:0;font-size:1.3rem;font-weight:900;color:var(--ink)}
+.gm-stclock{margin:0;font-size:clamp(3rem,8vw,4.6rem);font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.gm-stclock.done,.gm-sclock.done{color:#B45309}
+.gm-ststatus{margin:0;min-height:1.4em;font-size:1.05rem;font-weight:700;color:#475569}
+.gm-stbtns{display:flex;flex-wrap:wrap;gap:.45rem}
+.gm-stmins .gm-lab{display:block;margin-bottom:.3rem}
+.gm-stepper{display:inline-flex;align-items:center;gap:.35rem}
+.gm-stepper .gm-in{width:5rem;text-align:center}
+.gm-check{display:flex;align-items:center;gap:.55rem;min-height:2.75rem;font-size:1.05rem;font-weight:700;color:var(--ink);cursor:pointer}
+.gm-check input{width:1.4rem;height:1.4rem;flex:0 0 auto}
+
+/* ---------- Stations board (Present and the class print): drawn from the names-and-colors copy only ---------- */
+.gm-sbar{display:flex;align-items:center;gap:.6rem 1.4rem;flex-wrap:wrap}
+.gm-sround{margin:0;font-size:clamp(1.3rem,2.6vw,2.4rem);font-weight:900;color:var(--ink);background:#fff;border:1px solid #E1E6EE;border-radius:99rem;padding:.15em .8em}
+.gm-sclock{margin:0;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);font-size:5rem}
+.gm-sctl{display:flex;gap:.5rem;flex-wrap:wrap;margin-left:auto}
+.gm-smins{margin:0;font-size:1.3rem;font-weight:800;color:#475569}
+.gm-sboard{position:relative;display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-template-rows:repeat(var(--rows,1),minmax(0,1fr));column-gap:var(--gx,4rem);row-gap:var(--gy,3.5rem);flex:1;min-height:0}
+.gm-scard{position:relative;z-index:1;display:flex;flex-direction:column;border:.3rem solid var(--gc,#94A3B8);border-radius:1.1rem;background:var(--card,#fff);overflow:hidden;min-height:0}
+.gm-shead{display:flex;align-items:center;gap:.45em;padding:.3em .55em;font-size:var(--hfs,1.8rem);color:var(--ink);border-bottom:1px solid #E1E6EE}
+.gm-shead h2{margin:0;font-size:1em;line-height:1.15;overflow-wrap:anywhere}
+.gm-sico{width:1.5em;height:1.5em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gm-sgroup{margin:0;background:var(--gc,#475569);color:#fff;font-size:var(--hfs,1.8rem);font-weight:900;line-height:1.15;padding:.25em .6em;overflow-wrap:anywhere}
+.gm-scard ul{list-style:none;margin:0;padding:.3em .6em;display:flex;flex-direction:column;gap:.15em;font-size:var(--fs,1.6rem);font-weight:900;color:var(--ink);line-height:1.2;overflow:hidden}
+.gm-scard li{overflow-wrap:anywhere}
+.gm-sboard>svg.gm-sarrows{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none;pointer-events:none;overflow:visible;z-index:0}
+.gm-sline{stroke:#475569;stroke-width:5;stroke-linecap:round;fill:none}
+.gm-shead-tip{fill:#475569}
+body.gm-present .gm-pstations .gm-sboard{flex:none}
+.gm-sback{display:none;margin:0;font-size:1.1rem;font-weight:800;color:#475569}
+.gm-snarrow .gm-sback{display:block;grid-column:1;grid-row:calc(var(--rows) + 1)}
+.gm-snarrow .gm-scard ul{overflow:visible}
+body.gm-present .gm-main:has(.gm-snarrow){overflow-y:auto}
+@media (prefers-reduced-motion:no-preference){.gm-sclock.done{animation:gmSoft 2.4s ease-in-out infinite}}
+@keyframes gmSoft{50%{opacity:.6}}
+@media print{
+  .gm-sctl,.gm-sttimer,.gm-stmove,#stTools{display:none!important}
+  .gm-sboard{height:auto!important;min-height:12cm}
+  .gm-scard,.gm-sgroup,.gm-sline,.gm-shead-tip{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .gm-sclock{animation:none}
+}

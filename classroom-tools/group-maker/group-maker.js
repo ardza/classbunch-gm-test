@@ -1,4 +1,5 @@
 /* Claude, 2026-12-12: Group Maker page code: class list, levels, rules, drag and drop, saved groups, Present view and print. */
+/* Claude, 2026-12-13: third tab, Stations rotation (group-maker-stations.js), wired into the tabs, Present, the class print and saving. */
 /* Group Maker (Classroom tools). The grouping rules live in group-maker-core.js (MAGroupCore); this file is the page.
    Students come from the site's class list (js/classes.js, ma:classes:v1) and are shown as first name + last initial only.
    Everything the teacher sets (level names, each student's reading and math level, keep-apart / stay-together rules, the groups
@@ -616,16 +617,16 @@
 
   /* ---------- saved groups ---------- */
   function savedCopy(id) { return S.sets.filter(function (s) { return s.id === id; })[0] || null; }
-  function sameGroups(a, b) { return JSON.stringify(a.groups) === JSON.stringify(b.groups) && JSON.stringify(a.seats || {}) === JSON.stringify(b.seats || {}) && a.basis === b.basis && a.mode === b.mode && a.classId === b.classId; }
+  function sameGroups(a, b) { return JSON.stringify(a.groups) === JSON.stringify(b.groups) && JSON.stringify(a.seats || {}) === JSON.stringify(b.seats || {}) && JSON.stringify(a.stations || {}) === JSON.stringify(b.stations || {}) && a.basis === b.basis && a.mode === b.mode && a.classId === b.classId; }
   function paintSaved() {
     var w = work(), s = savedCopy(w.id), note = $('#savedNote');
     $('#boardH').textContent = s ? s.name : 'Groups';
     if (!w.groups.length) note.textContent = '';
     else note.textContent = s ? (sameGroups(s, w) ? 'Saved' : 'Changes not saved yet') : 'Not saved yet';
     var any = w.groups.length || Object.keys(w.seats || {}).length;
-    $('#saveBtn').disabled = $('#saveAsBtn').disabled = $('#mapSaveBtn').disabled = !any;
+    $('#saveBtn').disabled = $('#saveAsBtn').disabled = $('#mapSaveBtn').disabled = $('#stSaveBtn').disabled = !any;
     $('#saveAsBtn').hidden = !s;
-    $('#mapSaveBtn').textContent = s ? (sameGroups(s, w) ? 'Saved' : 'Save changes') : 'Save';
+    $('#mapSaveBtn').textContent = $('#stSaveBtn').textContent = s ? (sameGroups(s, w) ? 'Saved' : 'Save changes') : 'Save';
   }
   function storeAs(name, asNew) {
     var w = work(); w.seats = C.liveSeats(w.seats, S.room, everyone());
@@ -735,19 +736,20 @@
     }
   });
 
-  /* ---------- tabs: Groups and Room map ---------- */
+  /* ---------- tabs: Groups, Room map and Stations ---------- */
+  var TABS = [['groups', '#tabGroups', '#panelGroups'], ['map', '#tabMap', '#panelMap'], ['stations', '#tabStations', '#panelStations']];
   function paintTabs() {
-    var map = S.ui.tab === 'map';
-    $('#tabGroups').setAttribute('aria-selected', map ? 'false' : 'true'); $('#tabGroups').tabIndex = map ? -1 : 0;
-    $('#tabMap').setAttribute('aria-selected', map ? 'true' : 'false'); $('#tabMap').tabIndex = map ? 0 : -1;
-    $('#panelGroups').hidden = map; $('#panelMap').hidden = !map;
+    TABS.forEach(function (t) { var on = S.ui.tab === t[0]; $(t[1]).setAttribute('aria-selected', on ? 'true' : 'false'); $(t[1]).tabIndex = on ? 0 : -1; $(t[2]).hidden = !on; });
   }
-  function setTab(t, focus) { S.ui.tab = t; save(); paint(); if (focus) $(t === 'map' ? '#tabMap' : '#tabGroups').focus(); }
-  $('#tabGroups').addEventListener('click', function () { setTab('groups'); });
-  $('#tabMap').addEventListener('click', function () { setTab('map'); });
-  [$('#tabGroups'), $('#tabMap')].forEach(function (b) {
-    b.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') { e.preventDefault(); setTab(S.ui.tab === 'map' ? 'groups' : 'map', true); }
+  function setTab(t, focus) {
+    if (!TABS.some(function (x) { return x[0] === t; })) t = 'groups';
+    S.ui.tab = t; save(); paint(); if (focus) $(TABS.filter(function (x) { return x[0] === t; })[0][1]).focus();
+  }
+  TABS.forEach(function (t, i) {
+    $(t[1]).addEventListener('click', function () { setTab(t[0]); });
+    $(t[1]).addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : null;
+      if (j == null) return; e.preventDefault(); setTab(TABS[(j + TABS.length) % TABS.length][0], true);
     });
   });
 
@@ -1075,17 +1077,20 @@
     var w = work();
     return C.forProjectorMap({ name: (savedCopy(w.id) || {}).name || '', groups: visibleGroups(), seats: w.seats }, S.room, names());
   }
-  /* takes the teacher view out of the page and draws the stripped copy (groups, or the room map) */
-  function showClassView(copy, withExit, isMap) {
+  /* takes the teacher view out of the page and draws the stripped copy (groups, the room map, or the stations) */
+  function showClassView(copy, withExit, kind) {
     closeDialog();
+    if (kind === true) kind = 'map'; else if (!kind) kind = 'groups';
+    var isMap = kind === 'map', isSt = kind === 'stations';
     if (teacher.parentNode) teacher.parentNode.removeChild(teacher);
     if (project) project.remove();
-    project = el('section', { class: 'gm-project', id: 'gmProject', 'aria-label': isMap ? 'Where we sit' : 'Groups' });
+    project = el('section', { class: 'gm-project' + (isSt ? ' gm-pstations' : ''), id: 'gmProject', 'aria-label': isMap ? 'Where we sit' : isSt ? 'Stations' : 'Groups' });
     var top = el('div', { class: 'gm-project-top' });
-    top.appendChild(el('h1', { class: 'gm-project-title' }, copy.title || (isMap ? 'Where we sit' : 'Our groups')));
+    top.appendChild(el('h1', { class: 'gm-project-title' }, copy.title || (isMap ? 'Where we sit' : isSt ? 'Stations' : 'Our groups')));
     if (withExit) { var x = el('button', { type: 'button', class: 'tbtn primary', id: 'boardExit' }, 'Exit Present'); x.addEventListener('click', exitBoard); top.appendChild(x); }
     project.appendChild(top);
-    if (isMap) {
+    if (isSt && ST) ST.render(project, copy, !!withExit);
+    else if (isMap) {
       var pm = el('div', { class: 'gm-pmap' }), wrap = el('div', { class: 'gm-roomwrap' });
       var fr = el('p', { class: 'gm-front' }); fr.appendChild(el('span', null, 'Front of the room')); wrap.appendChild(fr);
       var room = el('div', { class: 'gm-room' });
@@ -1128,6 +1133,7 @@
   /* columns and text size so every name fits on one projector screen */
   function fitBoard() {
     if (!project) return;
+    if (project.classList.contains('gm-pstations')) { if (ST) ST.fit(project, pres); return; }
     var pm = project.querySelector('.gm-pmap');
     if (pm) {
       var wrap = pm.querySelector('.gm-roomwrap'), lg = pm.querySelector('.gm-legend'), front = pm.querySelector('.gm-front');
@@ -1154,10 +1160,15 @@
   }
   window.addEventListener('resize', function () { if (project) fitBoard(); });
   function onMap() { return S.ui.tab === 'map'; }
+  function onStations() { return S.ui.tab === 'stations' && !!ST; }
+  function viewKind() { return onStations() ? 'stations' : onMap() ? 'map' : 'groups'; }
+  function copyFor(kind) { return kind === 'stations' ? ST.copy() : kind === 'map' ? classMapCopy() : classCopy(); }
+  /* the stations board is drawn again when the rotation changes while it is showing */
+  function refreshBoard() { if (project && project.classList.contains('gm-pstations')) { var x = document.activeElement && document.activeElement.id; showClassView(ST.copy(), pres, 'stations'); var f = x && document.getElementById(x); if (f) f.focus(); } }
   function enterBoard() {
     if (pres) return; pres = true; fsSeen = false;
     document.body.classList.add('gm-present');
-    showClassView(onMap() ? classMapCopy() : classCopy(), true, onMap());
+    var kind = viewKind(); showClassView(copyFor(kind), true, kind);
     var d = document.documentElement, rq = d.requestFullscreen || d.webkitRequestFullscreen;
     if (rq) { try { var p = rq.call(d); if (p && p.then) p.then(function () { setTimeout(function () { if (pres && inFs()) fsSeen = true; fitBoard(); }, 80); }, function () {}); } catch (e) {} }
     var x = $('#boardExit'); if (x) x.focus();
@@ -1182,16 +1193,16 @@
   /* print for the class: the same names-and-colors copy, then the teacher view comes back */
   function printClass() {
     if (printing) return; printing = true;
-    var isMap = onMap(), pageStyle = null;
-    if (isMap) { pageStyle = el('style', null, '@page{size:landscape;margin:10mm}'); document.head.appendChild(pageStyle); }
-    showClassView(isMap ? classMapCopy() : classCopy(), false, isMap);
+    var kind = viewKind(), pageStyle = null;
+    if (kind !== 'groups') { pageStyle = el('style', null, '@page{size:landscape;margin:10mm}'); document.head.appendChild(pageStyle); }
+    showClassView(copyFor(kind), false, kind);
     var done = function () { if (!printing) return; printing = false; window.removeEventListener('afterprint', done); if (pageStyle) pageStyle.remove(); hideClassView(); $('#printBtn').focus(); };
     window.addEventListener('afterprint', done);
     setTimeout(function () { try { window.print(); } catch (e) {} setTimeout(done, 500); }, 50);
   }
   function printTeacher() { try { window.print(); } catch (e) {} }
   function printDialog() {
-    var what = onMap() ? 'the room map' : 'the groups';
+    var what = onStations() ? 'the stations' : onMap() ? 'the room map' : 'the groups';
     openDialog('Print', function (body) {
       body.appendChild(el('p', null, 'What would you like to print?'));
       var box = el('div', { class: 'gm-choice' });
@@ -1208,12 +1219,18 @@
   function paint() {
     if (!teacher.parentNode) return;   // Present or class print is showing: the teacher view stays out of the page
     lastRosterSig = rosterSig();
-    paintTabs(); paintSetup(); paintRoster(); paintGroups(); paintMap();
-    var has = onMap() ? desks().length > 0 : work().groups.length > 0;
+    paintTabs(); paintSetup(); paintRoster(); paintGroups(); paintMap(); if (ST) ST.paint();
+    var has = onStations() ? ST.ready() : onMap() ? desks().length > 0 : work().groups.length > 0;
     $('#printBtn').disabled = $('#boardBtn').disabled = !has;
     $('#namesBtn').disabled = !work().groups.length;
     paintUndo();
   }
+
+  /* the Stations tab (group-maker-stations.js): it gets only what it needs from this page */
+  var ST = window.MAGroupStations ? window.MAGroupStations({
+    C: C, $: $, el: el, work: work, visibleGroups: visibleGroups, colorOf: colorOf, save: save, snap: snap, say: say,
+    openDialog: openDialog, closeDialog: closeDialog, savedCopy: savedCopy, saveNow: saveNow, refreshBoard: refreshBoard
+  }) : null;
 
   load();
   work();
@@ -1224,6 +1241,6 @@
     key: KEY, core: C,
     state: function () { return S; }, names: names, visibleGroups: visibleGroups, classCopy: classCopy, classMapCopy: classMapCopy,
     seats: seatsNow, seatLabel: seatLabel, deskLabels: deskLabels, setTab: setTab, everyone: everyone, away: awayList, undo: undo,
-    make: make, autoSeatNow: autoSeatNow, themeNames: function (id) { return themeNames(THEMES.filter(function (t) { return t.id === id; })[0], work().groups); }, move: move, moveCheck: moveCheck, enterBoard: enterBoard, exitBoard: exitBoard, reload: function () { load(); paint(); }
+    make: make, stations: ST ? ST.api : null, autoSeatNow: autoSeatNow, themeNames: function (id) { return themeNames(THEMES.filter(function (t) { return t.id === id; })[0], work().groups); }, move: move, moveCheck: moveCheck, enterBoard: enterBoard, exitBoard: exitBoard, reload: function () { load(); paint(); }
   };
 })();

@@ -1,5 +1,6 @@
 /* Claude, 2026-12-12: Group Maker logic (no page code): short names, saved-data cleanup, the grouping rules and the projector copy. */
 // Claude, 2026-12-13: group order and the order of names in a group no longer follow level (Bug Guy P2): slots filled in a random order, names shuffled, class copies A to Z.
+// Claude, 2026-12-13: Stations rotation: cleanStations, syncStations (who starts where is random, never by level), groupAt, forStations, timer helpers.
 /* Group Maker core. Used by group-maker.js on the page (window.MAGroupCore) and by tests/group-maker-logic.test.js (require).
    - shortName(): a class-list name becomes first name + last initial ("Maya Johnson" -> "Maya J."). Nothing longer is ever kept.
    - normalize(): cleans saved data (ma:group-maker:v1) so a broken or old value can never break the page.
@@ -9,14 +10,17 @@
    - forProjector(): a NEW object with only the set title, group names, group colors and student names. The projector view and
      "Print for the class" are drawn from this copy only, so reading and math levels are never in that view's data or page.
    - Room map: desks the teacher places on a map of the room (one room, the same for every class), quickLayout() for a fast start,
-     autoSeat() to seat each group at desks next to each other (or at random), and forProjectorMap(), the names-and-colors copy of the map. */
+     autoSeat() to seat each group at desks next to each other (or at random), and forProjectorMap(), the names-and-colors copy of the map.
+   - Stations rotation: one station per group, in the teacher's order (that order IS the rotation: after each round every group moves
+     to the next station, the last one back to the first). Who starts where is chosen at random (syncStations), never by level.
+     forStations() is the names-and-colors copy for Present and the class print; timerLeft() is the round timer's arithmetic. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.MAGroupCore = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   var KEY = 'ma:group-maker:v1';
-  var LIMITS = { students: 80, sets: 20, levels: 8, levelName: 24, groupName: 24, setName: 40, groups: 40, minSize: 2, desks: 60 };
+  var LIMITS = { students: 80, sets: 20, levels: 8, levelName: 24, groupName: 24, setName: 40, groups: 40, minSize: 2, desks: 60, stations: 10, stationName: 24, minMinutes: 1, maxMinutes: 60 };
   /* the room map: 100 units wide, 70 deep; one seat is 10 x 7 units, so every name can be 16px or bigger */
   var ROOM = { w: 100, h: 70, seatW: 10, seatH: 7 };
   var DESK_KINDS = {
@@ -109,7 +113,7 @@
       id: idOk(s.id) ? s.id : uid('s'), name: str(s.name, LIMITS.setName) || 'My groups', classId: idOk(s.classId) ? s.classId : '',
       basis: BASES.indexOf(s.basis) >= 0 ? s.basis : 'reading', mode: MODES.indexOf(s.mode) >= 0 ? s.mode : 'similar',
       by: s.by === 'size' ? 'size' : 'groups', n: Math.max(1, Math.min(LIMITS.groups, parseInt(s.n, 10) || 4)),
-      groups: cleanGroups(s.groups), seats: cleanSeats(s.seats), saved: typeof s.saved === 'number' && isFinite(s.saved) ? s.saved : 0
+      groups: cleanGroups(s.groups), seats: cleanSeats(s.seats), stations: cleanStations(s.stations), saved: typeof s.saved === 'number' && isFinite(s.saved) ? s.saved : 0
     };
   }
   function normalize(raw) {
@@ -131,7 +135,7 @@
     if (raw.work) { var w = cleanSet(raw.work); if (w) s.work = w; }
     s.room = cleanRoom(raw.room);
     var ui = raw.ui && typeof raw.ui === 'object' ? raw.ui : {};
-    s.ui = { tab: ui.tab === 'map' ? 'map' : 'groups', mapMode: ui.mapMode === 'desks' ? 'desks' : 'seats' };
+    s.ui = { tab: ui.tab === 'map' || ui.tab === 'stations' ? ui.tab : 'groups', mapMode: ui.mapMode === 'desks' ? 'desks' : 'seats' };
     return s;
   }
 
@@ -517,6 +521,84 @@
     return { title: copy.title, desks: desks, legend: legend };
   }
 
+  /* ---------- stations rotation ---------- */
+  /* the icons a station can have (the page draws them); a station's icon is always one of these ids */
+  var STATION_ICONS = [
+    { id: 'desk', name: 'Desk' }, { id: 'floor', name: 'Floor' }, { id: 'computer', name: 'Computers' }, { id: 'board', name: 'Whiteboard' },
+    { id: 'books', name: 'Bookshelf' }, { id: 'reading', name: 'Reading corner' }, { id: 'art', name: 'Art' }, { id: 'listen', name: 'Listening' },
+    { id: 'games', name: 'Games' }, { id: 'writing', name: 'Writing' }, { id: 'science', name: 'Science' }, { id: 'teacher', name: 'With the teacher' }
+  ];
+  var DEFAULT_MINUTES = 10;
+  function iconOk(id) { return STATION_ICONS.some(function (x) { return x.id === id; }); }
+  function iconName(id) { var x = STATION_ICONS.filter(function (i) { return i.id === id; })[0]; return x ? x.name : 'Station'; }
+  function emptyStations() { return { list: [], start: [], round: 1, mins: DEFAULT_MINUTES, auto: false, chime: true }; }
+  function cleanStations(st) {
+    var out = emptyStations();
+    if (!st || typeof st !== 'object' || Array.isArray(st)) return out;
+    var ids = {};
+    (Array.isArray(st.list) ? st.list : []).slice(0, LIMITS.stations).forEach(function (x, i) {
+      if (!x || typeof x !== 'object') return;
+      var id = idOk(x.id) && !ids[x.id] ? x.id : uid('t'); ids[id] = true;
+      var ic = iconOk(x.icon) ? x.icon : STATION_ICONS[i % STATION_ICONS.length].id;
+      out.list.push({ id: id, icon: ic, name: str(x.name, LIMITS.stationName) || iconName(ic) });
+    });
+    var seen = {};
+    out.start = out.list.map(function (x, i) { var g = Array.isArray(st.start) ? st.start[i] : ''; if (!idOk(g) || seen[g]) return ''; seen[g] = true; return g; });
+    var r = parseInt(st.round, 10); out.round = r >= 1 && r <= 999 ? r : 1;
+    var m = parseInt(st.mins, 10); out.mins = m >= LIMITS.minMinutes && m <= LIMITS.maxMinutes ? m : DEFAULT_MINUTES;
+    out.auto = st.auto === true; out.chime = st.chime !== false;
+    return out;
+  }
+  /* one station per group (up to LIMITS.stations). Groups keep the station they start at when they are still there; every other
+     group gets a free station AT RANDOM. Nothing here ever looks at a level, and the stations' order is only the teacher's.
+     Returns a NEW object; changed is true when anything had to change. */
+  function syncStations(st, groupIds, rng) {
+    rng = rng || Math.random; st = cleanStations(st);
+    var ids = (groupIds || []).filter(function (g, i, a) { return idOk(g) && a.indexOf(g) === i; });
+    var n = Math.min(ids.length, LIMITS.stations), before = JSON.stringify(st);
+    if (ids.length > LIMITS.stations || !n) return { stations: st, changed: false, fits: !n || ids.length <= LIMITS.stations };
+    var used = {}; st.list.forEach(function (x) { used[x.icon] = true; });
+    while (st.list.length < n) {
+      var ic = STATION_ICONS.filter(function (x) { return !used[x.id]; })[0] || STATION_ICONS[st.list.length % STATION_ICONS.length];
+      used[ic.id] = true; st.list.push({ id: uid('t'), icon: ic.id, name: ic.name }); st.start.push('');
+    }
+    st.list = st.list.slice(0, n); st.start = st.start.slice(0, n);
+    var have = {}; ids.forEach(function (g) { have[g] = true; });
+    st.start = st.start.map(function (g) { return have[g] ? g : ''; });
+    var placed = {}; st.start.forEach(function (g) { if (g) placed[g] = true; });
+    var missing = shuffle(ids.filter(function (g) { return !placed[g]; }), rng);
+    var free = shuffle(st.start.map(function (g, i) { return g ? -1 : i; }).filter(function (i) { return i >= 0; }), rng);
+    free.forEach(function (i, k) { st.start[i] = missing[k] || ''; });
+    return { stations: st, changed: JSON.stringify(st) !== before, fits: true };
+  }
+  /* a fresh random start: every group gets a random station (the teacher's "Shuffle who starts where") */
+  function shuffleStarts(st, rng) { st = cleanStations(st); st.start = shuffle(st.start.slice(), rng || Math.random); st.round = 1; return st; }
+  /* the group at station i in a round: after each round every group moves to the NEXT station (the last one back to the first) */
+  function groupAt(st, round, i) {
+    var n = st.list.length; if (!n) return '';
+    var k = ((i - ((round || 1) - 1)) % n + n) % n;
+    return st.start[k] || '';
+  }
+  /* the names-and-colors copy of the stations for Present and the class print: station name and icon, and the group there now
+     (its name, color and names A to Z). No ids, no levels, no rules. */
+  function forStations(set, st) {
+    st = cleanStations(st);
+    var byId = {};
+    (set && Array.isArray(set.groups) ? set.groups : []).forEach(function (g, i) { if (g && g.id) byId[g.id] = { g: g, i: i }; });
+    var stations = st.list.map(function (x, i) {
+      var hit = byId[groupAt(st, st.round, i)], one = hit ? forProjector({ groups: [hit.g] }).groups[0] : null;
+      return { name: x.name, icon: x.icon, iconName: iconName(x.icon), group: one ? { name: one.name, color: one.color, colorName: one.colorName, members: one.members } : null };
+    });
+    return { title: str(set && set.name, LIMITS.setName), round: st.round, mins: st.mins, stations: stations };
+  }
+  /* the round timer: { running, endAt (ms), rem (ms) }; time left now, never below 0 */
+  function timerLeft(t, now) {
+    if (!t) return 0;
+    var left = t.running ? t.endAt - now : t.rem;
+    return Math.max(0, Math.min(LIMITS.maxMinutes * 60000, typeof left === 'number' && isFinite(left) ? left : 0));
+  }
+  function clock(ms) { var s = Math.ceil(Math.max(0, ms) / 1000), m = Math.floor(s / 60); s = s % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+
   /* ---------- the projector / class copy: names and colors ONLY ---------- */
   /* names in a class copy are always A to Z, so their order never says anything about levels, even for groups saved before
      the shuffle fix (Bug Guy P2) */
@@ -536,6 +618,8 @@
     groupCount: groupCount, sizes: sizes, pairsFrom: pairsFrom, brokenRules: brokenRules, ruleText: ruleText,
     makeGroups: makeGroups, forProjector: forProjector, uid: uid,
     ROOM: ROOM, DESK_KINDS: DESK_KINDS, deskSize: deskSize, seatCount: seatCount, placeDesk: placeDesk, cleanRoom: cleanRoom, cleanSeats: cleanSeats,
-    seatList: seatList, liveSeats: liveSeats, quickLayout: quickLayout, autoSeat: autoSeat, forProjectorMap: forProjectorMap
+    seatList: seatList, liveSeats: liveSeats, quickLayout: quickLayout, autoSeat: autoSeat, forProjectorMap: forProjectorMap,
+    STATION_ICONS: STATION_ICONS, DEFAULT_MINUTES: DEFAULT_MINUTES, cleanStations: cleanStations, syncStations: syncStations, shuffleStarts: shuffleStarts,
+    groupAt: groupAt, forStations: forStations, timerLeft: timerLeft, clock: clock
   };
 });
