@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settings · ClassBunch™</title>
+<meta name="robots" content="noindex, nofollow"><!--NOINDEX-->
+<meta name="description" content="Settings for the ClassBunch™ site: pick a theme (Fall, Winter, Spring, Summer, Ocean, Western, Lava Lamp or the Default look).">
+<meta name="theme-color" content="#0B2559">
+<link rel="canonical" href="https://classbunch.com/settings/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassBunch™">
+<meta property="og:title" content="Settings · ClassBunch™">
+<meta property="og:description" content="Pick a theme for the classroom dashboard.">
+<meta property="og:url" content="https://classbunch.com/settings/">
+<meta property="og:image" content="https://classbunch.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script src="../js/theme.js?v=53"></script>
+<link rel="stylesheet" href="../css/site.css?v=68">
+</head>
+<body class="page-settings">
+<a class="skip" href="#main">Skip to the settings</a>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span><span>ClassBunch™</span></a>
+    <ul class="nav-links">
+      <li><a href="../">Dashboard</a></li>
+      <li><a href="../countdown/">Countdown</a></li>
+      <li class="nav-item-tools">
+        <button type="button" class="nav-dd-btn" id="navToolsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="navToolsMenu">Tools</button>
+        <ul class="nav-dd-menu" id="navToolsMenu" hidden>
+          <li><a href="../classroom-tools/">Classroom tools</a></li>
+          <li><a href="../quiet-water/">Quiet Time</a></li>
+        </ul>
+      </li>
+      <li><a href="../games/">Games</a></li>
+      <li><a href="./" aria-current="page">Settings</a></li>
+    </ul>
+  </nav>
+</header>
+<script src="../js/site-config.js?v=1"></script><script src="../js/teacher-name.js?v=56"></script>
+<script src="../js/nav-menu.js?v=46"></script>
+<script src="../js/site-banner.js?v=55"></script>
+<script src="../js/district.js?v=44"></script>
+
+<main id="main" class="cdp settings">
+  <div class="cdp-hero">
+    <h1>Settings</h1>
+    <p class="cdp-sub">Changes save by themselves. When you are signed in, they are saved to your account so they follow you. When you are signed out, they stay on this device.</p>
+  </div>
+  <noscript><p class="noscript">Settings need JavaScript turned on.</p></noscript>
+
+  <section class="cdp-card set-sec" aria-labelledby="h-theme">
+    <h2 id="h-theme">Theme</h2>
+    <p class="hint">The whole site uses this look, including Present mode. Quiet Time keeps its own look.</p>
+    <button type="button" class="theme-current" id="themeToggle" aria-expanded="false" aria-controls="themePanel">
+      <span class="theme-current-swatch" id="themeCurrentSwatch" aria-hidden="true"></span>
+      <span class="theme-current-text">
+        <span class="theme-current-kicker">Current theme</span>
+        <strong class="theme-current-name" id="themeCurrentName">Default</strong>
+      </span>
+      <span class="theme-current-caret" id="themeCurrentCaret">Change</span>
+    </button>
+    <div id="themePanel" class="theme-panel" hidden>
+      <fieldset class="theme-grid" id="themeGrid"><legend class="sr">Theme</legend></fieldset>
+    </div>
+    <p class="panel-note" id="themeNote" role="status"></p>
+  </section>
+
+  <section class="cdp-card set-sec" aria-labelledby="h-name">
+    <h2 id="h-name">Your name on the site</h2>
+    <p class="hint">It shows in the top bar, the page titles and the footer. Leave it blank to show “ClassBunch™”. With a name, it reads like “Ms. Rivera’s Classroom”.</p>
+    <div class="name-row">
+      <label class="field name-field"><span>Name to show</span><input type="text" id="teacherName" maxlength="40" autocomplete="off" placeholder="Ms. Rivera"></label>
+      <button type="button" class="btn" id="nameReset">Use the default name</button>
+    </div>
+    <p class="name-preview">The top bar will read: <strong id="namePreview"></strong></p>
+    <p class="panel-note" id="nameNote" role="status"></p>
+  </section>
+
+  <section class="cdp-card set-sec" id="districtSettings" aria-labelledby="h-district">
+    <h2 id="h-district">School district</h2>
+    <p class="hint">This picks the school calendar for the countdown and the menu for Today’s Lunch. The change happens right away, with no reload.</p>
+    <label class="field district-field"><span>District</span>
+      <select id="districtSelect" aria-label="School district">
+        <option value="cajon">Cajon Valley Union School District</option>
+        <option value="ramona">Ramona Unified School District</option>
+      </select>
+    </label>
+    <p class="panel-note" id="districtNote" role="status"></p>
+  </section>
+
+  <section class="cdp-card set-sec" id="classListSettings" aria-labelledby="h-classes">
+    <h2 id="h-classes">Class lists</h2>
+    <p class="hint">Names for Class jobs. You can keep more than one class.</p>
+  </section>
+
+  <section class="cdp-card set-sec" id="moreSettings" aria-labelledby="h-more">
+    <h2 id="h-more">Other settings</h2>
+    <p class="hint">Nothing else to change for now. New settings will show up here.</p>
+  </section>
+
+  <section class="cdp-card set-sec" id="maResetAccount" aria-labelledby="h-reset-account" hidden>
+    <h2 id="h-reset-account">Reset my account</h2>
+    <p class="hint">This clears every saved class list, layout, scoreboard, picture, whiteboard, document, dictionary lookup, and other saved content on this account and on this device. Your email, password, plan, and membership are not changed. It cannot be undone. You need to be signed in.</p>
+    <div id="maResetAccountMount"></div>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <p>ClassBunch™ · Free classroom tools · When you are signed in, what you choose here is saved to your account so it follows you. When you are signed out, it stays on this device.</p>
+  <nav class="legal-links" aria-label="Legal and help"><a href="../privacy.html">Privacy Policy</a> <a href="../terms.html">Terms of Use</a> <a href="../accessibility.html">Accessibility</a> <a href="../contact.html">Contact</a> <a href="../contact.html#report">Report a Problem</a></nav>
+</footer>
+
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script src="../js/classes.js?v=50"></script>
+<script src="../js/settings-page.js?v=50"></script>
+<script src="../js/season.js?v=51"></script>
+<script src="../js/lava-float.js?v=60"></script>
+</body>
+</html>
