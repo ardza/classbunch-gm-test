@@ -130,26 +130,26 @@ input[type=range]{width:200px;height:32px}
   }
   function openPath(sm) { var d = '', i; for (i = 0; i < sm.length; i++) d += (i ? 'L' : 'M') + (CX + sm[i].w).toFixed(2) + ' ' + sm[i].y.toFixed(2); for (i = sm.length - 1; i >= 0; i--) d += 'L' + (CX - sm[i].w).toFixed(2) + ' ' + sm[i].y.toFixed(2); return d + 'Z'; }
 
-  /* viewBox 0 0 100 240 -> 1 : 2.4. Glass top y=46 is a flat shoulder; glass bottom y=186. */
-  var GT = 46, GB = 186;
+  /* viewBox 0 0 100 240 -> 1 : 2.4. Glass top y=54 is a flat shoulder; glass bottom y=186. */
+  var GT = 54, GB = 186;
   var OPTIONS = [
     { id: '1', name: 'Option 1: Classic Bell Cap',
-      blurb: 'Smooth bell-shaped cap with a rounded lip ring. Base is a smooth flared cone with one ring at the glass. Balanced, the most traditional look.',
-      glass: [[46,17.5],[60,18.6],[80,21.2],[100,24.4],[120,27.2],[140,29.2],[158,30],[172,29.4],[186,27.5]],
-      cap: { kind: 'bell', top: 15, topW: 14.5, botW: 22.5, lipH: 5 },
+      blurb: 'Smooth curved bell cap, narrow at the top and flaring out to a thin lip ring. Narrow glass neck. Base is a smooth flared cone with one ring at the glass.',
+      glass: [[54,15],[66,16.2],[82,19.5],[100,23.4],[120,26.8],[140,29.2],[158,30],[172,29.4],[186,27.5]],
+      cap: { kind: 'bell', top: 9, topW: 9, botW: 19.5, lipH: 3.5, lip: 1 },
       base: { kind: 'smooth', topW: 30, botW: 47, ring: 'single' },
       wax: 'goo' },
     { id: '2', name: 'Option 2: Tapered Cone Cap',
-      blurb: 'Straight-sided truncated cone cap with a flat top and a thicker lip ring. Base is a straight-sided cone with a stepped foot. Crisper, more geometric.',
-      glass: [[46,17],[60,18.2],[80,21],[100,24.2],[120,27.2],[140,29.4],[158,30.2],[172,29.6],[186,27.8]],
-      cap: { kind: 'cone', top: 14, topW: 13.5, botW: 22.5, lipH: 6 },
+      blurb: 'Straight-sided cone cap, narrow at the top and flaring out to a thick lip ring. Slightly straighter glass sides. Base is a straight-sided cone with a stepped foot.',
+      glass: [[54,14.5],[68,16.2],[86,19.6],[104,23.2],[122,26.4],[140,28.9],[158,30.2],[172,29.6],[186,27.8]],
+      cap: { kind: 'cone', top: 10, topW: 8.5, botW: 18.5, lipH: 7, lip: 1 },
       base: { kind: 'straight', topW: 30, botW: 47, ring: 'step' },
       wax: 'goo' },
     { id: '3', name: 'Option 3: Wide Lip Cap',
-      blurb: 'Shorter cap that flares out to a wide, bold lip ring. Base is a fuller flared cone with a double ring. Rounder, separate wax blobs.',
-      glass: [[46,18],[60,19.2],[80,21.8],[100,25],[120,27.8],[140,29.8],[158,30.4],[172,29.8],[186,28]],
-      cap: { kind: 'wide', top: 19, topW: 15.5, botW: 24.5, lipH: 6.5 },
-      base: { kind: 'smooth', topW: 30.5, botW: 48, ring: 'double' },
+      blurb: 'Taller cone cap with a double ring at its lip. Fuller, rounder glass belly. Wider base with a double ring where it meets the glass.',
+      glass: [[54,15.8],[66,17.4],[84,21.4],[102,25.4],[120,28.4],[140,30.4],[158,31],[172,30.2],[186,28.4]],
+      cap: { kind: 'tall', top: 6, topW: 8.5, botW: 20.5, lipH: 4, lip: 2 },
+      base: { kind: 'smooth', topW: 31, botW: 50, ring: 'double' },
       wax: 'round' }
   ];
   OPTIONS.forEach(function (o) {
@@ -213,21 +213,26 @@ input[type=range]{width:200px;height:32px}
     el('path', { d: sh, fill: 'none', stroke: '#fff', 'stroke-opacity': 0.38, 'stroke-width': 2.6, 'stroke-linecap': 'round', class: 'hide-sil' }, svg);
     el('path', { d: glassPath(o.gS), fill: 'none', stroke: 'rgba(255,255,255,.4)', 'stroke-width': 0.9, class: 'hide-sil' }, svg);
 
-    /* ---- cap: separate metal cap, wider than the glass neck, with a lip ring ---- */
-    var C = o.cap, neckW = o.hwAt(GT), lipTop = GT - 1.5, lipBot = lipTop - C.lipH;
+    /* ---- cap: separate metal cap, narrow at the very top, flaring down and out to a lip ring clearly wider than the glass neck ---- */
+    var C = o.cap, neckW = o.hwAt(GT), lipTop = GT - 1, lipBot = lipTop - C.lipH * C.lip - (C.lip === 2 ? 1.5 : 0);
     var capProf;
-    if (C.kind === 'bell') capProf = [[C.top, C.topW], [C.top + 5, C.topW + 0.6], [lipBot - 6, C.topW + 3.5], [lipBot, C.botW - 1.5]];
-    else if (C.kind === 'cone') capProf = [[C.top, C.topW], [lipBot, C.botW - 1]];
-    else capProf = [[C.top, C.topW], [C.top + 3, C.topW + 1.5], [lipBot, C.botW - 2]];
-    /* short collar from cap down onto the flat shoulder */
-    el('rect', { x: CX - neckW - 1, y: GT - 3, width: 2 * (neckW + 1), height: 5, rx: 1, fill: dark }, svg);
+    if (C.kind === 'bell') capProf = [[C.top, C.topW], [C.top + 8, C.topW + 0.8], [C.top + 18, C.topW + 3.6], [C.top + 28, C.topW + 7.6], [lipBot, C.botW]];
+    else if (C.kind === 'cone') capProf = [[C.top, C.topW], [lipBot, C.botW]];
+    else capProf = [[C.top, C.topW], [C.top + 14, C.topW + 3.2], [C.top + 28, C.topW + 7.6], [lipBot, C.botW]];
+    /* collar where the cap sits on the flat glass shoulder */
+    el('rect', { x: CX - neckW - 0.8, y: GT - 2.5, width: 2 * (neckW + 0.8), height: 4.5, rx: 1, fill: dark }, svg);
     el('path', { d: openPath(sample(capProf, C.kind === 'cone' ? 2 : 8)), fill: metal }, svg);
-    /* top of cap */
-    el('ellipse', { cx: CX, cy: C.top + 0.5, rx: C.topW, ry: 2.2, fill: 'var(--cap)', stroke: 'var(--cap-sh)', 'stroke-width': 0.6 }, svg);
-    /* lip ring: clearly wider than the cap body bottom and the neck */
-    var lipW = C.botW + (C.kind === 'wide' ? 2 : 1);
-    el('rect', { x: CX - lipW, y: lipBot - 0.5, width: 2 * lipW, height: C.lipH + 0.5, rx: C.lipH / 2, fill: dark }, svg);
-    el('rect', { x: CX - lipW + 2, y: lipBot + 1, width: 2 * (lipW - 2), height: 1.3, rx: 0.6, fill: 'var(--cap-hi)', opacity: 0.55, class: 'hide-sil' }, svg);
+    /* flat top of the cap */
+    el('ellipse', { cx: CX, cy: C.top + 0.4, rx: C.topW, ry: 1.8, fill: 'var(--cap)', stroke: 'var(--cap-sh)', 'stroke-width': 0.6 }, svg);
+    /* lip ring(s) */
+    var lipW = C.botW + (C.kind === 'cone' ? 2.5 : 1.6);
+    if (C.lip === 2) {
+      el('rect', { x: CX - lipW, y: lipBot - 0.5, width: 2 * lipW, height: C.lipH + 0.5, rx: C.lipH / 2, fill: dark }, svg);
+      el('rect', { x: CX - lipW - 1.2, y: lipBot + C.lipH + 1.2, width: 2 * (lipW + 1.2), height: C.lipH + 0.3, rx: C.lipH / 2, fill: dark }, svg);
+    } else {
+      el('rect', { x: CX - lipW, y: lipBot - 0.5, width: 2 * lipW, height: C.lipH + 0.5, rx: Math.min(C.lipH / 2, 2.2), fill: dark }, svg);
+      el('rect', { x: CX - lipW + 2, y: lipBot + 0.8, width: 2 * (lipW - 2), height: 1.1, rx: 0.5, fill: 'var(--cap-hi)', opacity: 0.55, class: 'hide-sil' }, svg);
+    }
 
     function update(t, heat) {
       var H = GB - GT;
