@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!-- Judge, 2026-12-13, throwaway lava lamp silhouette options (A, B, C) for Zach to pick from; noindex, not part of the real site, nothing applied yet. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lava lamp shape options (test page)</title>
+<style>
+:root{--ink:#26243a;--muted:#4a4862;--page:#fff6e6;--card:#ffffff;--line:#e3cfa8;--accent:#5b3fd1;
+  --glass:#3B0A45;--glass-top:#2A0733;--wax:#FF4E50;--wax2:#FFB347;--glow:#FF7A3D;--cap:#7A5560;--cap-hi:#F0D8D4;--cap-sh:#2A1820}
+:root[data-colors="ocean"]{--glass:#08304a;--glass-top:#051f33;--wax:#4fd6e6;--wax2:#9ff0c0;--glow:#3fc8e8;--cap:#4a6a7a;--cap-hi:#dff3f8;--cap-sh:#14283a}
+:root[data-colors="lime"]{--glass:#12341c;--glass-top:#0a2312;--wax:#b6f03a;--wax2:#ffe14a;--glow:#7ad63a;--cap:#5a6f3a;--cap-hi:#eef5d4;--cap-sh:#1e2a12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:600 18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header.top{padding:18px 24px 8px;max-width:1500px;margin:0 auto}
+h1{margin:0 0 6px;font-size:30px;line-height:1.2}
+h2{margin:28px 0 6px;font-size:26px}
+p.note{margin:4px 0;color:var(--muted);font-weight:600;font-size:18px;max-width:1100px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-top:3px solid var(--line);border-bottom:3px solid var(--line);padding:10px 24px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;box-shadow:0 4px 12px rgba(20,24,40,.12)}
+.bar .grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bar label,.bar .lab{font-weight:800;font-size:18px}
+button,select{font-weight:700;font-size:18px;line-height:1.2;font-family:inherit;min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffbf00;outline-offset:2px}
+input[type=range]{width:200px;height:32px;accent-color:var(--accent)}
+main{max-width:1500px;margin:0 auto;padding:0 24px 60px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:1000px){.row{grid-template-columns:1fr}}
+.card{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:22px;line-height:1.25}
+.card .desc{margin:0;font-size:18px;color:var(--muted);font-weight:600}
+/* the floating meter panel, drawn like the real one: cream rounded box, lamp, message */
+.panel{align-self:center;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:10px 14px 12px;border-radius:18px;background:#fff8f0;border:2px solid #ebd9bc;box-shadow:0 10px 28px rgba(20,24,40,.22);width:min(100%,330px)}
+.panel .art{display:flex;justify-content:center;height:270px}
+.panel .art svg{height:100%;width:auto;overflow:visible}
+.panel .msg{margin:0;text-align:center;font-size:18px;min-height:2.7em;font-weight:700}
+.meterline{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+.meterline .track{position:relative;flex:1;height:14px;border-radius:8px;background:#eadfca;overflow:hidden}
+.meterline .fill{position:absolute;left:0;top:0;bottom:0;background:#3b8f4a;width:20%}
+.meterline .line{position:absolute;top:-2px;bottom:-2px;width:3px;background:#26243a;left:60%}
+.sizes{display:flex;justify-content:center;align-items:flex-end;gap:18px;font-size:16px;color:var(--muted)}
+.sizes figure{margin:0;text-align:center}
+.sizes svg{display:block;margin:0 auto 2px;overflow:visible}
+/* Quiet Time scene */
+.scene{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#0a0710}
+.scene .room{position:absolute;inset:0;background:radial-gradient(ellipse 60% 75% at 50% 55%,var(--glow),transparent 70%);opacity:.3}
+.scene .table{position:absolute;left:0;right:0;bottom:0;height:9%;background:linear-gradient(#2a1d26,#0b080d)}
+.scene .tglow{position:absolute;left:25%;right:25%;bottom:7%;height:5%;background:radial-gradient(ellipse at 50% 50%,var(--glow),transparent 70%);opacity:.3}
+.scene svg{position:absolute;left:50%;bottom:7%;height:90%;width:auto;transform:translateX(-50%);overflow:visible}
+.scene .fs{position:absolute;right:8px;top:8px;z-index:3;min-height:44px;font-size:16px;background:rgba(255,255,255,.92)}
+.scene:fullscreen{border-radius:0}
+/* projector preview */
+.frame{container-type:inline-size;position:relative;aspect-ratio:16/9;width:100%;max-width:1200px;border-radius:12px;overflow:hidden;background:#f4efe3;border:4px solid #26243a;margin:8px 0}
+.frame .dash{position:absolute;inset:0;padding:3cqw 3cqw;display:grid;grid-template-columns:2fr 1fr;gap:2cqw;align-content:start}
+.frame .blk{background:#fff;border:.2cqw solid #d8c9a6;border-radius:1.2cqw;padding:1.4cqw 1.8cqw;color:#26243a}
+.frame .blk b{display:block;font-size:2.4cqw}
+.frame .blk span{display:block;font-size:1.9cqw;font-weight:600;margin-top:.5cqw}
+.frame .lamps{position:absolute;left:0;right:0;bottom:0;height:60%;display:flex;justify-content:space-around;align-items:flex-end;padding:0 4cqw 2cqw}
+.frame .lamps figure{margin:0;text-align:center;font-size:max(16px,1.9cqw);font-weight:800}
+.frame .lamps svg{height:calc(var(--lh,180) * 100cqw / 1920);width:auto;display:block;margin:0 auto .5cqw;overflow:visible}
+body.squint .frame .lamps svg,body.squint .panel .art svg,body.squint .scene svg{filter:brightness(0) blur(1.5px)}
+body.squint .scene{background:#d9d4c8}
+body.squint .scene .room,body.squint .scene .tglow{opacity:0 !important}
+body.squint .scene .table{background:#bdb6a6}
+.small{font-size:16px;color:var(--muted);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:8px 0 0;font-size:18px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Lava lamp shape options: pick one (A, B or C)</h1>
+  <p class="note">Test page only. Nothing on the real site has changed. Each option shows the floating noise meter lamp first, then the Quiet Time lava lamp scene. All wax is original art, drawn in code. The wax sits low and spreads wide, with rounded blobs, a flared base and a flared cap.</p>
+  <p class="note">Use the bar below to make the room calm or loud and watch the wax. The preview moves faster than the real lamp so you do not have to wait. Try the squint test to see only the outline, the way a back row sees it.</p>
+</header>
+
+<div class="bar" role="group" aria-label="Preview controls">
+  <div class="grp"><span class="lab">Room noise:</span>
+    <button id="bCalm" aria-pressed="true">Calm</button><button id="bLoud" aria-pressed="false">Loud</button><button id="bAuto" aria-pressed="false">Auto demo</button>
+    <label for="lvl" class="small" style="font-size:16px">Level</label><input id="lvl" type="range" min="0" max="100" value="20" aria-label="Noise level"><span id="lvlN" style="min-width:2.5em">20</span></div>
+  <div class="grp"><label for="col">Colors:</label><select id="col"><option value="classic">Classic purple and orange</option><option value="ocean">Ocean</option><option value="lime">Lime</option></select></div>
+  <div class="grp"><button id="bSquint" aria-pressed="false">Squint test: outline only</button></div>
+</div>
+
+<main>
+  <h2>1. Floating noise meter lamp</h2>
+  <p class="note">This is the small lamp that floats on the dashboard. Each panel is drawn like the real one.</p>
+  <div class="row" id="meters"></div>
+
+  <h2>Projector preview (all three on one board)</h2>
+  <p class="note">A pretend classroom board at projector proportions. Lamps are at the real default size; press the button for a bigger meter.</p>
+  <div class="grp" style="display:flex;gap:8px;margin:6px 0"><button id="bBig" aria-pressed="false">Show at double size</button></div>
+  <div class="frame" id="frame">
+    <div class="dash">
+      <div class="blk"><b>Today's Focus</b><span>Read chapter 4 and write three sentences.</span></div>
+      <div class="blk"><b>Schedule</b><span>9:00 Reading</span><span>10:15 Math</span><span>11:30 Lunch</span></div>
+    </div>
+    <div class="lamps" id="frameLamps"></div>
+  </div>
+
+  <h2>2. Quiet Time lava lamp scene</h2>
+  <p class="note">The same lamp shape as a full-screen scene. Press Full screen on a card to see it the way the projector would.</p>
+  <div class="row" id="scenes"></div>
+  <p class="small" style="margin-top:20px">Colors follow the real lamp's theme colors, so the picked shape will keep working in every theme. Once Zach picks, the real meter and the Quiet Time scene get that shape.</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg', CX = 60;
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smooth(a, b, x) { var t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+  /* Catmull-Rom through [y, halfWidth] points, sampled to a list of {y, w}. */
+  function sample(pts, per) {
+    var out = [], n = pts.length;
+    for (var i = 0; i < n - 1; i++) {
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
+      for (var s = 0; s < per; s++) {
+        var t = s / per, t2 = t * t, t3 = t2 * t;
+        function c(a, b, c2, d) { return 0.5 * ((2 * b) + (-a + c2) * t + (2 * a - 5 * b + 4 * c2 - d) * t2 + (-a + 3 * b - 3 * c2 + d) * t3); }
+        out.push({ y: c(p0[0], p1[0], p2[0], p3[0]), w: c(p0[1], p1[1], p2[1], p3[1]) });
+      }
+    }
+    out.push({ y: pts[n - 1][0], w: pts[n - 1][1] });
+    return out;
+  }
+  function profilePath(sm) {
+    var d = '', i;
+    for (i = 0; i < sm.length; i++) d += (i ? 'L' : 'M') + (CX + sm[i].w).toFixed(2) + ' ' + sm[i].y.toFixed(2);
+    for (i = sm.length - 1; i >= 0; i--) d += 'L' + (CX - sm[i].w).toFixed(2) + ' ' + sm[i].y.toFixed(2);
+    return d + 'Z';
+  }
+
+  /* The three original silhouettes. Glass: smooth profile [y, half-width]. Metal parts: smooth profiles or rounded bars [x, y, w, h, r]. ceil = how high the wax may wander (0 bottom ... 1 top of the glass). */
+  var OPTIONS = [
+    { id: 'A', name: 'Option A: Retro Rocket',
+      blurb: 'Wide flared cone foot, a tapered rocket-style glass, and a cap that flares out like a trumpet. Wax is wide, round blobs that stay low.',
+      glass: [[47,17],[60,16.5],[80,19],[100,24],[120,30],[140,34.5],[158,36.5],[168,36.5]],
+      metal: [
+        { smooth: [[168,22],[176,24],[190,31],[202,43],[210,52],[215,54]], role: 'base' },
+        { bar: [4, 211, 112, 8, 4], role: 'dark' },
+        { bar: [18, 163, 84, 8, 4], role: 'ring' },
+        { smooth: [[28,28],[33,26.5],[38,23],[43,19],[49,16.5]], role: 'cap' },
+        { bar: [29, 20, 62, 8, 4], role: 'ring' },
+        { bar: [38, 14, 44, 7, 3.5], role: 'cap' } ],
+      ceil: 0.62, n: 5, nScene: 7, rMin: 0.27, rMax: 0.40 },
+    { id: 'B', name: 'Option B: Teardrop Lantern',
+      blurb: 'Heavy rounded pedestal with a collar ring, a wide low-bellied teardrop glass, and a broad lantern-style cap. Wax pools are wide and cushiony.',
+      glass: [[50,20],[62,19.5],[80,24],[100,32],[120,39],[140,43.5],[156,44.5],[166,41],[172,35]],
+      metal: [
+        { smooth: [[172,27],[178,29],[188,36],[200,47],[210,54],[216,55]], role: 'base' },
+        { bar: [3, 212, 114, 9, 4.5], role: 'dark' },
+        { bar: [26, 166, 68, 9, 4.5], role: 'ring' },
+        { bar: [20, 178, 80, 8, 4], role: 'ring' },
+        { smooth: [[28,31],[34,28],[40,24],[46,20.5],[52,19.5]], role: 'cap' },
+        { bar: [30, 21, 60, 8, 4], role: 'ring' },
+        { bar: [37, 14, 46, 8, 4], role: 'cap' } ],
+      ceil: 0.58, n: 5, nScene: 7, rMin: 0.26, rMax: 0.38 },
+    { id: 'C', name: 'Option C: Mid-Century Hourglass',
+      blurb: 'Wide stepped foot, a crisp double-cone hourglass glass, and a bold flared crown cap. Wax stays in the lower cone with wide, soft globules.',
+      glass: [[50,28],[62,25],[80,18.5],[96,14],[108,12.5],[120,15],[138,25],[156,35.5],[172,40]],
+      metal: [
+        { bar: [6, 204, 108, 13, 4], role: 'dark' },
+        { bar: [20, 190, 80, 15, 4], role: 'base' },
+        { bar: [32, 178, 56, 13, 4], role: 'base' },
+        { bar: [16, 170, 88, 9, 4.5], role: 'ring' },
+        { smooth: [[30,35],[35,34],[39,31],[44,28],[50,27.5]], role: 'cap' },
+        { bar: [20, 22, 80, 8, 4], role: 'ring' },
+        { bar: [26, 28, 68, 4, 2], role: 'dark' } ],
+      ceil: 0.52, n: 5, nScene: 7, rMin: 0.22, rMax: 0.34 }
+  ];
+  OPTIONS.forEach(function (o) {
+    o.gS = sample(o.glass, 10); o.gT = o.glass[0][0]; o.gB = o.glass[o.glass.length - 1][0];
+    o.hwAt = function (y) {
+      var s = o.gS; if (y <= s[0].y) return s[0].w; if (y >= s[s.length - 1].y) return s[s.length - 1].w;
+      for (var i = 1; i < s.length; i++) if (s[i].y >= y) { var a = s[i - 1], b = s[i]; return lerp(a.w, b.w, (y - a.y) / ((b.y - a.y) || 1)); }
+      return s[s.length - 1].w;
+    };
+  });
+
+  var uid = 0;
+  /* Build one lamp as an svg. kind: 'meter' or 'scene'. Returns {svg, update(t, heat)} */
+  function buildLamp(o, kind) {
+    var id = 'l' + (++uid) + o.id, n = kind === 'scene' ? o.nScene : o.n;
+    var svg = el('svg', { viewBox: '0 0 120 226', role: 'img', 'aria-label': 'Lava lamp, ' + o.name });
+    el('title', {}, svg).textContent = o.name;
+    var defs = el('defs', {}, svg);
+    function lg(gid, x1, y1, x2, y2, stops) { var g = el('linearGradient', { id: id + gid, x1: x1, y1: y1, x2: x2, y2: y2 }, defs); stops.forEach(function (s) { el('stop', { offset: s[0], style: 'stop-color:' + s[1] + (s[2] != null ? ';stop-opacity:' + s[2] : '') }, g); }); }
+    lg('metal', 0, 0, 1, 0, [[0, 'var(--cap-sh)'], [0.28, 'var(--cap-hi)'], [0.55, 'var(--cap)'], [1, 'var(--cap-sh)']]);
+    lg('dark', 0, 0, 1, 0, [[0, 'var(--cap-sh)'], [0.3, 'var(--cap)'], [0.6, 'var(--cap-sh)'], [1, 'var(--cap-sh)']]);
+    lg('liq', 0, 0, 0, 1, [[0, 'var(--glass-top)'], [0.62, 'var(--glass)'], [1, 'var(--glow)', 0.55]]);
+    var rg = el('radialGradient', { id: id + 'bulb', cx: 0.5, cy: 0.5, r: 0.5 }, defs);
+    el('stop', { offset: 0, style: 'stop-color:var(--glow);stop-opacity:.9' }, rg); el('stop', { offset: 0.5, style: 'stop-color:var(--glow);stop-opacity:.3' }, rg); el('stop', { offset: 1, style: 'stop-color:var(--glow);stop-opacity:0' }, rg);
+    var cp = el('clipPath', { id: id + 'clip' }, defs); el('path', { d: profilePath(o.gS) }, cp);
+    var gf = el('filter', { id: id + 'goo', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    el('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: 3.2, result: 'b' }, gf);
+    el('feColorMatrix', { in: 'b', values: '1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8.5' }, gf);
+
+    var gB = o.gB, gT = o.gT, hwB = o.hwAt(gB - 2);
+    /* glow behind the lamp */
+    var halo = el('ellipse', { cx: CX, cy: gB - 30, rx: 56, ry: 78, fill: 'url(#' + id + 'bulb)', opacity: 0.3 }, svg);
+    var hasHighlight = kind === 'scene';
+    /* metal pieces below the glass first (base), glass, then cap pieces on top */
+    function metal(m) {
+      var fill = 'url(#' + id + (m.role === 'dark' ? 'dark' : 'metal') + ')';
+      if (m.bar) { var b = m.bar; el('rect', { x: b[0], y: b[1], width: b[2], height: b[3], rx: b[4], fill: fill, stroke: 'rgba(0,0,0,.35)', 'stroke-width': 0.6 }, svg); }
+      else el('path', { d: profilePath(sample(m.smooth, 8)), fill: fill, stroke: 'rgba(0,0,0,.35)', 'stroke-width': 0.6, 'stroke-linejoin': 'round' }, svg);
+    }
+    o.metal.forEach(function (m) { if (m.smooth ? m.smooth[0][0] > gB - 3 : m.bar[1] > gB - 3) metal(m); });
+    /* glass body */
+    el('path', { d: profilePath(o.gS), fill: 'url(#' + id + 'liq)' }, svg);
+    var inner = el('g', { 'clip-path': 'url(#' + id + 'clip)' }, svg);
+    var bulb = el('ellipse', { cx: CX, cy: gB + 4, rx: hwB, ry: 46, fill: 'url(#' + id + 'bulb)', opacity: 0.5 }, inner);
+    var gooG = el('g', { filter: 'url(#' + id + 'goo)' }, inner);
+    var pool = el('ellipse', { cx: CX, cy: gB, rx: hwB + 3, ry: 8, style: 'fill:var(--wax)' }, gooG);
+    var hiG = el('g', {}, inner);
+    /* blobs: fixed pseudo-random personalities so every lamp looks the same each load */
+    var blobs = [], seed = o.id.charCodeAt(0) * 7 + (kind === 'scene' ? 3 : 1);
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (var i = 0; i < n; i++) {
+      var r = hwB * lerp(o.rMin, o.rMax, rnd());
+      blobs.push({ r: r, e: el('ellipse', { cx: CX, cy: gB, rx: r, ry: r, style: 'fill:' + (i % 2 ? 'var(--wax2)' : 'var(--wax)') }, gooG),
+        h: el('ellipse', { cx: CX, cy: gB, rx: 2, ry: 1.5, fill: '#fff', opacity: 0.22 }, hiG),
+        wy: 2 * Math.PI / (8 + rnd() * 6), wx: 2 * Math.PI / (10 + rnd() * 8), py: rnd() * 6.28, px: rnd() * 6.28, xo: ((i + 0.5) / n - 0.5) * 2, yo: (i * 0.618) % 1 });
+    }
+    /* sparkles (scene only) */
+    var sparks = [];
+    if (kind === 'scene') for (var s = 0; s < 14; s++) {
+      var sy = gT + 8 + rnd() * (gB - gT - 14), sw = o.hwAt(sy) - 4;
+      sparks.push({ e: el('circle', { cx: CX + (rnd() * 2 - 1) * sw, cy: sy, r: 0.7 + rnd() * 0.7, fill: '#fff', opacity: 0 }, inner), ph: rnd() * 6.28, sp: 1 + rnd() * 2 });
+    }
+    /* glass shine */
+    var sh = ''; for (var yy = gT + 10; yy <= gB - 12; yy += 4) sh += (sh ? 'L' : 'M') + (CX - o.hwAt(yy) + 6).toFixed(2) + ' ' + yy.toFixed(1);
+    el('path', { d: sh, fill: 'none', stroke: '#fff', 'stroke-opacity': 0.32, 'stroke-width': 3, 'stroke-linecap': 'round' }, svg);
+    var sh2 = ''; for (yy = gT + 14; yy <= gB - 22; yy += 4) sh2 += (sh2 ? 'L' : 'M') + (CX + o.hwAt(yy) - 5).toFixed(2) + ' ' + yy.toFixed(1);
+    el('path', { d: sh2, fill: 'none', stroke: '#fff', 'stroke-opacity': 0.12, 'stroke-width': 2, 'stroke-linecap': 'round' }, svg);
+    el('path', { d: profilePath(o.gS), fill: 'none', stroke: 'rgba(255,255,255,.35)', 'stroke-width': 1 }, svg);
+    o.metal.forEach(function (m) { if (!(m.smooth ? m.smooth[0][0] > gB - 3 : m.bar[1] > gB - 3)) metal(m); });
+
+    function update(t, heat) {
+      var H = gB - gT, yHighLimit = gB - o.ceil * H;
+      el; var poolRy = 5 + 8 * (1 - smooth(0, 0.8, heat));
+      pool.setAttribute('ry', poolRy.toFixed(2));
+      bulb.setAttribute('opacity', (0.25 + 0.6 * heat).toFixed(2)); halo.setAttribute('opacity', (0.12 + 0.3 * heat).toFixed(2));
+      blobs.forEach(function (b, i) {
+        var stag = i / Math.max(1, n - 1), lift = smooth(stag * 0.45, stag * 0.45 + 0.4, heat);
+        var restSx = 1.45, restSy = 0.62;
+        var restY = gB - b.r * restSy + 2, restX = b.xo * 0.7 * (hwB - b.r);
+        var zoneLo = gB - b.r * 1.2 - 6, zoneHi = yHighLimit + b.r * 0.8, k = 0.5 + 0.5 * Math.sin(t * b.wy + b.py + b.yo * 6.28);
+        var fy = lerp(zoneHi, zoneLo, k), fxs = Math.sin(t * b.wx + b.px);
+        var stretch = 1 + 0.14 * Math.cos(t * b.wy + b.py + b.yo * 6.28);
+        var sx = lerp(restSx, 1.04 / Math.sqrt(stretch), lift), sy = lerp(restSy, stretch, lift);
+        var y = lerp(restY, fy, lift), r = b.r;
+        var lo = o.hwAt(Math.min(gB, y + r * sy)), mid = o.hwAt(y), hi = o.hwAt(y - r * sy), minHw = Math.min(lo, mid, hi);
+        var avail = minHw - r * sx - 2; if (avail < 0) { r = Math.max(3, (minHw - 2) / sx); avail = 0; }
+        var x = lerp(restX, clamp(0.8 * b.xo + 0.4 * fxs, -1, 1) * avail, lift);
+        x = clamp(x, -avail, avail); if (lift < 1) x = clamp(x, -Math.max(0, minHw - r * sx - 2), Math.max(0, minHw - r * sx - 2));
+        b.e.setAttribute('cx', (CX + x).toFixed(2)); b.e.setAttribute('cy', y.toFixed(2)); b.e.setAttribute('rx', (r * sx).toFixed(2)); b.e.setAttribute('ry', (r * sy).toFixed(2));
+        b.h.setAttribute('cx', (CX + x - r * sx * 0.35).toFixed(2)); b.h.setAttribute('cy', (y - r * sy * 0.4).toFixed(2));
+        b.h.setAttribute('rx', (r * sx * 0.38).toFixed(2)); b.h.setAttribute('ry', (r * sy * 0.26).toFixed(2));
+      });
+      sparks.forEach(function (s) { s.e.setAttribute('opacity', (Math.pow(0.5 + 0.5 * Math.sin(t * s.sp + s.ph), 3) * (0.2 + 0.7 * heat)).toFixed(2)); });
+    }
+    return { svg: svg, update: update };
+  }
+
+  var lamps = [], roomEls = [], reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var meters = document.getElementById('meters'), scenes = document.getElementById('scenes'), frameLamps = document.getElementById('frameLamps');
+  var msgEls = [], fillEls = [], lvlEls = [];
+  OPTIONS.forEach(function (o) {
+    /* meter card */
+    var card = document.createElement('section'); card.className = 'card'; card.setAttribute('aria-label', o.name + ' floating meter');
+    var h = document.createElement('h3'); h.textContent = o.name; card.appendChild(h);
+    var d = document.createElement('p'); d.className = 'desc'; d.textContent = o.blurb; card.appendChild(d);
+    var panel = document.createElement('div'); panel.className = 'panel';
+    var art = document.createElement('div'); art.className = 'art'; var L = buildLamp(o, 'meter'); art.appendChild(L.svg); lamps.push(L);
+    var msg = document.createElement('p'); msg.className = 'msg'; msgEls.push(msg);
+    var ml = document.createElement('div'); ml.className = 'meterline'; ml.innerHTML = '<span>Noise</span><span class="track"><span class="fill"></span><span class="line"></span></span><span class="lv">20</span>';
+    fillEls.push(ml.querySelector('.fill')); lvlEls.push(ml.querySelector('.lv'));
+    panel.appendChild(art); panel.appendChild(msg); panel.appendChild(ml); card.appendChild(panel);
+    var sizes = document.createElement('div'); sizes.className = 'sizes';
+    [[60, 'small'], [100, 'medium']].forEach(function (z) { var f = document.createElement('figure'); var S = buildLamp(o, 'meter'); S.svg.setAttribute('height', z[0] * 1.6); S.svg.setAttribute('width', z[0] * 1.6 * 120 / 226); lamps.push(S); f.appendChild(S.svg); var c = document.createElement('figcaption'); c.textContent = 'Resized ' + z[1]; f.appendChild(c); sizes.appendChild(f); });
+    card.appendChild(sizes);
+    meters.appendChild(card);
+    /* scene card */
+    var sc = document.createElement('section'); sc.className = 'card'; sc.setAttribute('aria-label', o.name + ' Quiet Time scene');
+    var h3 = document.createElement('h3'); h3.textContent = o.name; sc.appendChild(h3);
+    var scene = document.createElement('div'); scene.className = 'scene';
+    var room = document.createElement('div'); room.className = 'room'; var tg = document.createElement('div'); tg.className = 'tglow'; var tb = document.createElement('div'); tb.className = 'table';
+    scene.appendChild(room); scene.appendChild(tg); scene.appendChild(tb); roomEls.push(room, tg);
+    var SL = buildLamp(o, 'scene'); lamps.push(SL); scene.appendChild(SL.svg);
+    var fs = document.createElement('button'); fs.className = 'fs'; fs.type = 'button'; fs.textContent = 'Full screen';
+    fs.addEventListener('click', function () { if (scene.requestFullscreen) scene.requestFullscreen().catch(function () {}); });
+    scene.appendChild(fs); sc.appendChild(scene);
+    var d2 = document.createElement('p'); d2.className = 'desc'; d2.textContent = 'Quiet Time scene with this shape.'; sc.appendChild(d2);
+    scenes.appendChild(sc);
+    /* frame */
+    var fig = document.createElement('figure'); var FL = buildLamp(o, 'meter'); lamps.push(FL); fig.appendChild(FL.svg);
+    var cap = document.createElement('figcaption'); cap.textContent = o.id; fig.appendChild(cap); frameLamps.appendChild(fig);
+  });
+
+  /* noise state */
+  var level = 20, mode = 'manual', heat = 0, autoT = 0, LOUD_AT = 60;
+  var bCalm = document.getElementById('bCalm'), bLoud = document.getElementById('bLoud'), bAuto = document.getElementById('bAuto'), lvl = document.getElementById('lvl'), lvlN = document.getElementById('lvlN');
+  function setBtns() { bCalm.setAttribute('aria-pressed', String(mode === 'manual' && level < LOUD_AT)); bLoud.setAttribute('aria-pressed', String(mode === 'manual' && level >= LOUD_AT)); bAuto.setAttribute('aria-pressed', String(mode === 'auto')); }
+  function setLevel(v) { level = clamp(Math.round(v), 0, 100); lvl.value = level; lvlN.textContent = level; setBtns(); }
+  bCalm.onclick = function () { mode = 'manual'; setLevel(20); }; bLoud.onclick = function () { mode = 'manual'; setLevel(85); };
+  bAuto.onclick = function () { mode = 'auto'; autoT = 0; setBtns(); };
+  lvl.oninput = function () { mode = 'manual'; setLevel(+lvl.value); };
+  document.getElementById('col').onchange = function (e) { document.documentElement.setAttribute('data-colors', e.target.value); };
+  document.getElementById('bSquint').onclick = function (e) { var on = document.body.classList.toggle('squint'); e.currentTarget.setAttribute('aria-pressed', String(on)); };
+  var frame = document.getElementById('frame');
+  document.getElementById('bBig').onclick = function (e) { var on = e.currentTarget.getAttribute('aria-pressed') !== 'true'; e.currentTarget.setAttribute('aria-pressed', String(on)); frame.style.setProperty('--lh', on ? 360 : 180); frameLamps.style.setProperty('--lh', on ? 360 : 180); };
+  frameLamps.style.setProperty('--lh', 180);
+
+  var last = performance.now(), t0 = last;
+  function frameFn(now) {
+    var dt = Math.min(0.1, (now - last) / 1000); last = now; var t = (now - t0) / 1000;
+    if (mode === 'auto') { autoT += dt; var ph = autoT % 20; setLevel(ph < 12 ? 18 + 6 * Math.sin(autoT) : 82); }
+    var loud = level >= LOUD_AT;
+    if (reduced) heat = loud ? 0 : 1; else heat = clamp(heat + (loud ? -dt / 1.6 : dt / 3), 0, 1);
+    var m = loud ? 'A little loud. The wax is resting.' : heat > 0.7 ? 'Nice and quiet. The wax is floating.' : 'Nice and quiet. The wax is warming up.';
+    for (var i = 0; i < msgEls.length; i++) { if (msgEls[i].textContent !== m) msgEls[i].textContent = m; fillEls[i].style.width = level + '%'; fillEls[i].style.background = loud ? '#c0392b' : '#3b8f4a'; lvlEls[i].textContent = level; }
+    for (i = 0; i < lamps.length; i++) lamps[i].update(t, heat);
+    for (i = 0; i < roomEls.length; i++) roomEls[i].style.opacity = (0.12 + 0.6 * heat).toFixed(2);
+    requestAnimationFrame(frameFn);
+  }
+  setLevel(20); requestAnimationFrame(frameFn);
+  window.__lavaOptions = { ok: true, count: OPTIONS.length };
+})();
+</script>
+</body>
+</html>
