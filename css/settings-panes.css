@@ -22,19 +22,19 @@
 #main.settings > .sp-sec > h2:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.2rem;border-radius:.3rem}
 #main.settings > .sp-sec > .hint,#main.settings > .sp-sec > p:not([class]){font-size:1em;line-height:1.4;margin:0 0 .9rem;color:var(--muted)}
 #main.settings > .sp-sec > .hint:last-child{margin-bottom:0}
-#main.settings > .sp-sec > .sp-warn{color:var(--ink);background:var(--coral-l);border-radius:.7rem;padding:.55rem .8rem;font-weight:700}
 /* Closed settings. Only the one in sp-open shows; the account scripts' hidden attribute still wins on top of this. */
 #main.settings > .sp-sec.sp-shut{display:none}
 
 /* ---------- The list ---------- */
 .sp-nav{min-width:0}
-.sp-group{margin:.9rem 0 .35rem .2rem;font-weight:800;font-size:1rem;color:var(--on-bg-muted,var(--muted))}
+/* 2026-12-14: rows 46px (was 52) and tighter group gaps, so the whole list fits one screen signed in (1366x768, 1024x768 and phones). */
+.sp-group{margin:.55rem 0 .3rem .2rem;font-weight:800;font-size:1rem;color:var(--on-bg-muted,var(--muted))}
 .sp-group:first-child{margin-top:0}
 /* Lava Lamp has a dark, moving background: the group names sit on the same light wash as the page title. */
 :root[data-theme=lava] .sp-group{width:fit-content;background:var(--hero-wash);box-shadow:var(--shadow);padding:.1rem .7rem;border-radius:999px;color:var(--on-bg)}
 .sp-list{list-style:none;margin:0;padding:0;background:var(--card);border:.1rem solid var(--line);border-radius:1rem;box-shadow:var(--shadow);overflow:hidden}
 .sp-list li + li{border-top:.08rem solid var(--line)}
-.sp-row{display:flex;align-items:center;gap:.6rem;min-height:52px;padding:.5rem 2.2rem .5rem 1rem;position:relative;
+.sp-row{display:flex;align-items:center;gap:.6rem;min-height:46px;padding:.35rem 2.2rem .35rem 1rem;position:relative;
   color:var(--ink);text-decoration:none;font-weight:800;line-height:1.3}
 .sp-row::after{content:"";position:absolute;right:1rem;top:50%;width:.5rem;height:.5rem;margin-top:-.25rem;
   border-right:.14rem solid currentColor;border-bottom:.14rem solid currentColor;transform:rotate(-45deg);opacity:.6}
@@ -180,5 +180,18 @@
 #main.settings > #maAccSettings.sp-sec{background:var(--card);color:var(--ink);border-color:var(--line);margin:0}
 #main.settings > #maAccSettings.sp-sec > h2{font-size:1.4em}
 #main.settings > #maAccSettings.sp-sec .maAccOutRow{border-top-color:var(--line)}
+/* Inside Your account (Claude Code, 2026-12-14, Zach): Change my password sits above Sign out; Reset and Delete sit in a calm
+   "Account data" part at the bottom. They are parts of this card, not cards of their own, and have no row in the list. */
+#maAccSettings .sp-sec{margin:0;padding:0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-size:16px}
+#maAccSettings .sp-sec > h3,#maAccSettings .sp-accdata > h3{font-size:1.15em;line-height:1.25;margin:0 0 .3rem;color:var(--ink)}
+#maAccSettings .sp-sec > h3:focus{outline:none}
+#maAccSettings .sp-sec > h3:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.2rem;border-radius:.3rem}
+#maAccSettings .sp-sec > .hint,#maAccSettings .sp-accdata > .hint{font-size:1em;line-height:1.4;margin:0 0 .6rem;color:var(--muted)}
+#maAccSettings > #maChangePassword{margin-top:1.2rem;padding-top:1.1rem;border-top:.08rem solid var(--line)}
+#maAccSettings .sp-accdata{margin-top:1.4rem;padding:1rem 1.1rem 1.1rem;border:.08rem solid var(--line);border-radius:.9rem;
+  background:color-mix(in srgb,var(--line) 22%,var(--card))}
+#maAccSettings .sp-accdata[hidden]{display:none}
+#maAccSettings .sp-accdata > .sp-sec{margin-top:1rem;padding-top:1rem;border-top:.08rem solid var(--line)}
+@media (max-width:30rem){ #maAccSettings .sp-accdata{padding:.85rem .8rem .9rem} }
 /* While the bottom-left noise-meter toggle shows, leave room under the footer legal links (ClassBunch QA, Dec 7; moved here from css/site.css). */
 body.page-settings:has(#lavaFloatOpen:not([hidden])) .site-footer{padding-bottom:5rem}

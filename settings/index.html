@@ -21,9 +21,9 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <script src="../js/theme.js?v=54"></script>
-<link rel="stylesheet" href="../css/site.css?v=71">
-<link rel="stylesheet" href="../css/refresh.css?v=1">
-<link rel="stylesheet" href="../css/settings-panes.css?v=1">
+<link rel="stylesheet" href="../css/site.css?v=72">
+<link rel="stylesheet" href="../css/refresh.css?v=2">
+<link rel="stylesheet" href="../css/settings-panes.css?v=2">
 </head>
 <body class="page-settings">
 <a class="skip" href="#main">Skip to the settings</a>
@@ -109,21 +109,23 @@
     <p class="hint">Nothing else to change for now.</p>
   </section>
 
+  <!-- Claude Code, 2026-12-14 (Zach): these three parts have no row of their own. js/settings-panes.js shows them INSIDE
+       "Your account" once you are signed in: Change my password above Sign out, Reset and Delete under "Account data". -->
   <section class="sp-sec" id="maChangePassword" aria-labelledby="h-change-password" hidden>
-    <h2 id="h-change-password">Change my password</h2>
+    <h3 id="h-change-password">Change my password</h3>
     <p class="hint">Other devices on this account get signed out. This one stays signed in.</p>
     <div id="maChangePasswordMount"></div>
   </section>
 
   <section class="sp-sec" id="maDeleteAccount" aria-labelledby="h-delete-account" hidden>
-    <h2 id="h-delete-account">Delete my account</h2>
-    <p class="hint sp-warn">Deletes your account and everything saved on it, for good. It cannot be undone.</p>
+    <h3 id="h-delete-account">Delete my account</h3>
+    <p class="hint">Deletes your account and everything saved on it, for good. It cannot be undone.</p>
     <div id="maDeleteAccountMount"></div>
   </section>
 
   <section class="sp-sec" id="maResetAccount" aria-labelledby="h-reset-account" hidden>
-    <h2 id="h-reset-account">Reset my account</h2>
-    <p class="hint sp-warn">Clears everything saved on this account and this device: class lists, layouts, scoreboards, pictures, whiteboards, documents and more. Your email, password and plan stay. It cannot be undone.</p>
+    <h3 id="h-reset-account">Reset my account</h3>
+    <p class="hint">Clears everything saved on this account and this device: class lists, layouts, scoreboards, pictures, whiteboards, documents and more. Your email, password and plan stay. It cannot be undone.</p>
     <div id="maResetAccountMount"></div>
   </section>
 </main>
@@ -138,6 +140,6 @@
 <script src="../js/settings-page.js?v=51"></script>
 <script src="../js/season.js?v=53"></script>
 <script src="../js/lava-float.js?v=60"></script>
-<script src="../js/settings-panes.js?v=1"></script>
+<script src="../js/settings-panes.js?v=2"></script>
 </body>
 </html>
