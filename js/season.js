@@ -32,7 +32,7 @@
   function px(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
 
   function cards() {
-    var list = [], nodes = document.querySelectorAll('#grid > .card:not(.card-header), .cdp-card, .clock');
+    var list = [], nodes = document.querySelectorAll('#grid > .card:not(.card-header), .cdp-card, .sp-sec, .sp-list, .clock');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i], r = el.getBoundingClientRect();
       if (r.width < 8 || r.height < 8 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) continue;

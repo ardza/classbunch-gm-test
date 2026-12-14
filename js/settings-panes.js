@@ -1,10 +1,12 @@
 /* js/settings-panes.js
-   Author: Claude Code, 2026-12-13 (style refresh AREA 1, Zach picked concept 2 "Two-pane").
-   Settings page layout only: builds the grouped list of settings (with each one's current value) and keeps it in step.
-   Wide screens: the list stays on the left, the settings stay on the right, and the row for the setting you are on
-   lights up. Under 900px the list sits at the top and each row jumps to its setting.
-   Every section stays a direct child of <main> and stays in the page (the account scripts and the tests rely on that);
-   nothing is saved here and no setting changes. Without this file the page looks and works as before. */
+   Author: Claude Code, 2026-12-13 (style refresh AREA 1, Zach picked concept 2 "Two-pane": one setting at a time).
+   Settings page layout only. It builds the grouped list of settings (each row shows the setting's current value) and
+   shows ONE setting at a time:
+     - 900px and wider: the list stays on the left, the chosen setting shows on the right (the first one opens by default).
+     - Narrower: the list is one screen; a row opens that setting as the next screen, with "Back to the list".
+   Links like settings/#classListSettings open that setting directly. Every section stays a direct child of <main>
+   (the account scripts and the tests rely on that). Closed settings get the class "sp-shut"; this file never touches
+   a section's hidden attribute, which belongs to the account scripts. Nothing is saved here and no setting changes. */
 (function () {
   'use strict';
   var main = document.getElementById('main');
@@ -18,15 +20,16 @@
     { label: 'Your account', ids: ['maAccSettings', 'maChangePassword', 'maBugReport', 'maDeleteAccount', 'maResetAccount'] }
   ];
   var SHORT = { nameSettings: 'Your name', districtSettings: 'District', moreSettings: 'Other settings' };
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wideQ = window.matchMedia ? window.matchMedia('(min-width: 900px)') : { matches: true };
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function heading(sec) { return sec.querySelector(':scope > h2') || sec.querySelector('h2'); }
-  function sections() {
-    return Array.prototype.filter.call(main.children, function (s) {
-      return s.tagName === 'SECTION' && !s.hidden && s.id && heading(s) && getComputedStyle(s).display !== 'none';
-    });
-  }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function allSections() { return Array.prototype.filter.call(main.children, function (s) { return s.tagName === 'SECTION' && s.id && heading(s); }); }
+  /* A setting is on the page unless the account scripts hid it (hidden attribute) or a stylesheet hides it. */
+  function shown(s) { return !s.hidden && (s.classList.contains('sp-shut') || getComputedStyle(s).display !== 'none'); }
+  function sections() { return allSections().filter(shown); }
+  function label(s) { return SHORT[s.id] || heading(s).textContent.trim(); }
 
   /* Current value shown on the right of a row (plain text only). */
   function value(id) {
@@ -42,21 +45,37 @@
         var list = C.classes().filter(function (c, i, all) { return !(all.length === 1 && !c.students.length && (!c.name || c.name === 'My class')); });
         return list.length ? list.length + (list.length === 1 ? ' class' : ' classes') : 'None yet';
       }
+      if (id === 'maAccSettings') { var p = document.querySelector('#maAccSettings .maAccPlan'); return p ? p.textContent.trim() : ''; }
     } catch (e) { /* a value is only a hint: never block the list */ }
     return '';
   }
 
+  /* The old numbered-card classes are gone; sections the account scripts add later (Report a Bug) get the new class too. */
+  function tidy(s) {
+    if (!s.classList.contains('sp-sec')) s.classList.add('sp-sec');
+    if (s.classList.contains('set-sec')) s.classList.remove('set-sec');
+    if (s.classList.contains('cdp-card')) s.classList.remove('cdp-card');
+  }
+
   var nav = el('nav', 'sp-nav'); nav.id = 'settingsNav'; nav.setAttribute('aria-label', 'Settings list');
+  var back = el('button', 'sp-back', 'Back to the list'); back.type = 'button'; back.id = 'spBack';
+  var openId = null;     /* the setting on show, or null for the list screen (phones) */
+  var wanted = null;     /* a setting a link asked for that is not on the page yet (account sections show after sign-in) */
   var lastSig = '';
+
+  function rowFor(id) { return nav.querySelector('.sp-row[data-sec="' + String(id).replace(/["\\]/g, '') + '"]'); }
+  function headerH() { var h = document.getElementById('siteHeader'); return h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0; }
+
   function build() {
-    var secs = sections(), byId = {};
+    var all = allSections(); all.forEach(tidy);
+    var secs = all.filter(shown), byId = {};
     secs.forEach(function (s) { byId[s.id] = s; });
     var known = {}, groups = GROUPS.map(function (g) { g.ids.forEach(function (i) { known[i] = true; }); return { label: g.label, list: g.ids.filter(function (i) { return byId[i]; }) }; });
     secs.forEach(function (s) { if (!known[s.id]) groups[2].list.push(s.id); });
-    var sig = groups.map(function (g) { return g.list.map(function (i) { return i + '=' + (SHORT[i] || heading(byId[i]).textContent.trim()) + '|' + value(i); }).join(','); }).join(';');
+    var sig = groups.map(function (g) { return g.list.map(function (i) { return i + '=' + label(byId[i]) + '|' + value(i); }).join(','); }).join(';');
     if (sig !== lastSig) {
       lastSig = sig;
-      var cur = nav.querySelector('[aria-current]'), curId = cur && cur.getAttribute('data-sec');
+      var hadFocus = nav.contains(document.activeElement) && document.activeElement.getAttribute('data-sec');
       nav.textContent = '';
       groups.forEach(function (g, gi) {
         if (!g.list.length) return;
@@ -64,68 +83,110 @@
         var p = el('p', 'sp-group', g.label); p.id = gid;
         var ul = el('ul', 'sp-list'); ul.setAttribute('aria-labelledby', gid);
         g.list.forEach(function (id) {
-          var a = el('a', 'sp-row'); a.href = '#' + id; a.setAttribute('data-sec', id);
-          a.append(el('span', 'sp-name', SHORT[id] || heading(byId[id]).textContent.trim()));
+          var a = el('a', 'sp-row'); a.href = '#' + id; a.setAttribute('data-sec', id); a.setAttribute('aria-controls', id);
+          a.append(el('span', 'sp-name', label(byId[id])));
           var v = value(id); if (v) a.append(el('span', 'sp-val', v));
-          if (id === curId) a.setAttribute('aria-current', 'true');
           var li = el('li'); li.appendChild(a); ul.appendChild(li);
         });
         nav.append(p, ul);
       });
+      if (hadFocus) { var r = rowFor(hadFocus); if (r) r.focus({ preventScroll: true }); }
     }
-    /* The list fills the left column from the first row to the last (wide screens; see css/settings-panes.css). */
-    var rows = Array.prototype.filter.call(main.children, function (c) { return c !== nav && c.tagName !== 'NOSCRIPT' && getComputedStyle(c).display !== 'none'; }).length;
-    nav.style.setProperty('--sp-rows', String(Math.max(1, rows)));
-    if (nav.parentNode !== main) { var hero = main.querySelector(':scope > .cdp-hero'); main.insertBefore(nav, hero ? hero.nextSibling : main.firstChild); }
-    spy();
+    var hero = main.querySelector(':scope > .cdp-hero');
+    if (nav.parentNode !== main) main.insertBefore(nav, hero ? hero.nextSibling : main.firstChild);
+    if (back.previousElementSibling !== nav) main.insertBefore(back, nav.nextSibling);
+    if (wanted && byId[wanted]) { var w = wanted; wanted = null; show(w, { focus: false }); return; }
+    if (openId && !byId[openId]) openId = null;            /* that setting left the page (for example after signing out) */
+    paint();
   }
 
-  /* Light up the row for the setting at the top of the screen. */
-  function headerH() { var h = document.getElementById('siteHeader'); return h && getComputedStyle(h).position === 'sticky' ? h.offsetHeight : 0; }
-  var lockUntil = 0;
-  function spy() {
-    document.documentElement.style.setProperty('--sp-top', headerH() + 'px');
-    var secs = sections(); if (!secs.length) return;
-    var line = headerH() + Math.min(160, window.innerHeight * 0.3), pick = secs[0];
-    secs.forEach(function (s) { if (s.getBoundingClientRect().top <= line) pick = s; });
-    if (Date.now() < lockUntil) return;   /* just jumped from a row: that row stays lit */
-    Array.prototype.forEach.call(nav.querySelectorAll('.sp-row'), function (a) {
-      if (a.getAttribute('data-sec') === pick.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+  /* Show the open setting, shut the rest, light its row. */
+  function paint() {
+    var secs = sections();
+    if (!openId && wideQ.matches && secs.length) openId = secs[0].id;   /* wide screens always show one setting */
+    allSections().forEach(function (s) { s.classList.toggle('sp-shut', s.id !== openId); s.classList.toggle('sp-open', s.id === openId); });
+    main.classList.toggle('sp-detail', !!openId);
+    each(nav.querySelectorAll('.sp-row'), function (a) {
+      if (a.getAttribute('data-sec') === openId) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
+    document.documentElement.style.setProperty('--sp-top', headerH() + 'px');
   }
 
-  /* Rows jump to their setting and move keyboard focus to its heading. */
+  function show(id, opts) {
+    opts = opts || {};
+    var sec = document.getElementById(id);
+    if (!sec || sec.parentNode !== main || sec.tagName !== 'SECTION') return false;
+    if (!shown(sec)) { wanted = id; return false; }
+    openId = id; paint();
+    if (opts.focus !== false) {
+      var h = heading(sec);
+      if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
+    if (!wideQ.matches) window.scrollTo(0, 0);
+    else { var top = main.getBoundingClientRect().top + window.pageYOffset - headerH() - 8; if (window.pageYOffset > top) window.scrollTo(0, Math.max(0, top)); }
+    return true;
+  }
+
+  function toList(focusRow) {
+    var was = openId; openId = null; paint();
+    if (!wideQ.matches) window.scrollTo(0, 0);
+    if (focusRow && was) { var r = rowFor(was) || nav.querySelector('.sp-row'); if (r) r.focus({ preventScroll: true }); }
+  }
+
+  /* Which setting does the address ask for? The id of a section, or of anything inside one. */
+  function fromHash() {
+    /* A broken link such as #%E0%A4 must not throw: it simply opens nothing special. */
+    var id = ''; try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { id = ''; }
+    if (!id) return null;
+    var t = document.getElementById(id), sec = t && t.closest ? t.closest('main.settings > section') : null;
+    if (sec) return sec.id;
+    return GROUPS.some(function (g) { return g.ids.indexOf(id) >= 0; }) ? id : null;
+  }
+  function route() {
+    var id = fromHash();
+    if (id) { if (id !== openId && !show(id, { focus: true })) wanted = id; return; }
+    /* No setting in the address (Back to the first page of history): phones show the list, wide screens the first setting. */
+    if (!wideQ.matches) { if (openId) toList(true); else paint(); return; }
+    openId = null; paint();
+  }
+
+  /* A row opens its setting and adds a step to the browser history, so a phone's own Back button returns to the list. */
   nav.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('.sp-row'); if (!a) return;
-    var sec = document.getElementById(a.getAttribute('data-sec')); if (!sec) return;
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   /* new tab or window: the browser handles it */
     e.preventDefault();
-    lockUntil = Date.now() + 1500; setTimeout(spy, 1600);
-    sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    var h = heading(sec); if (h) { if (!h.hasAttribute('tabindex')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
-    try { history.replaceState(null, '', '#' + sec.id); } catch (err) { /* file:// or blocked: the jump still works */ }
-    Array.prototype.forEach.call(nav.querySelectorAll('.sp-row'), function (r) { if (r === a) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); });
+    var id = a.getAttribute('data-sec');
+    try { if (location.hash.slice(1) !== id) history.pushState({ sp: id }, '', '#' + id); } catch (err) { /* file:// or blocked: still opens */ }
+    show(id, { focus: true });
   });
+  back.addEventListener('click', function () {
+    var st = history.state;
+    if (st && st.sp && st.sp === openId) { history.back(); return; }   /* this page added that step: step back to the list */
+    try { history.pushState(null, '', location.pathname + location.search); } catch (err) { /* still goes back */ }
+    toList(true);
+  });
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
 
   var queued = false;
   function soon() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; build(); }); }
-  var scrollQ = false;
-  window.addEventListener('scroll', function () { if (scrollQ) return; scrollQ = true; requestAnimationFrame(function () { scrollQ = false; spy(); }); }, { passive: true });
+  if (wideQ.addEventListener) wideQ.addEventListener('change', soon); else if (wideQ.addListener) wideQ.addListener(soon);
   window.addEventListener('resize', soon);
   ['ma:theme', 'ma:classes', 'input', 'change'].forEach(function (ev) { document.addEventListener(ev, soon); });
   window.addEventListener('storage', soon);
-  /* The account scripts add, show and hide sections after sign-in; follow them. */
+  /* The account scripts add, show and hide sections after sign-in; follow them. Our own class toggles are skipped. */
   if (window.MutationObserver) new MutationObserver(function (list) {
-    for (var i = 0; i < list.length; i++) if (!nav.contains(list[i].target)) { soon(); return; }
-  }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'], characterData: true });
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i], t = m.target;
+      if (nav.contains(t) || t === back || t === nav) continue;
+      if (m.type === 'attributes' && m.attributeName === 'class' && (t === main || (t.parentNode === main && t.tagName === 'SECTION' && !t.classList.contains('set-sec')))) continue;
+      soon(); return;
+    }
+  }).observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'], characterData: true });
 
   main.classList.add('sp-on');
+  wanted = fromHash();
   build();
-  /* Opened with a link like settings/#classListSettings: light that row, even when the page cannot scroll far enough. */
-  (function () {
-    var id = decodeURIComponent((location.hash || '').slice(1)), a = id && nav.querySelector('.sp-row[data-sec="' + id.replace(/"/g, '') + '"]');
-    if (!a) return;
-    lockUntil = Date.now() + 1500; setTimeout(spy, 1600);
-    Array.prototype.forEach.call(nav.querySelectorAll('.sp-row'), function (r) { if (r === a) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current'); });
-  })();
   window.addEventListener('load', soon);
+  window.MASettingsPanes = { open: function (id) { return show(id, { focus: true }); }, list: function () { toList(false); }, current: function () { return openId; } };
 })();

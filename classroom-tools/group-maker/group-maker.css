@@ -1,22 +1,27 @@
 /* Claude, 2026-12-12: Group Maker styles (teacher view, room map, popups, Present view, print). All text 1rem (16px) or larger. */
 /* Claude, 2026-12-13: Stations tab (setup list, rotation timer) and the Stations board for Present and the class print. */
+/* Claude Code, 2026-12-14: style refresh AREA 3. Frame only: the page border and shadow follow the theme, the Groups / Room map / Stations tabs use theme colors. Boards, Present views and print are unchanged. */
 .gm-main{display:flex;flex-direction:column}
-.gm-main .stage{height:auto;min-height:0;border:1px solid #E3E8F0;border-radius:1.4rem;box-shadow:0 1px 2px #0F172A0D,0 10px 30px -14px #0F172A2E;padding:1.1rem 1.2rem}
+.gm-main .stage{height:auto;min-height:0;border:1px solid var(--line);border-radius:1.4rem;box-shadow:var(--tf-shadow);padding:1.1rem 1.2rem}   /* AREA 3: theme border, shared tools shadow */
 .gm-main svg{width:1.35em;height:1.35em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* top: title, tagline, main buttons */
 .gm-top{display:flex;align-items:flex-end;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin:0 0 .7rem}
+/* AREA 3: the title area sits on the theme's title wash like every other tool (Lava Lamp: a light panel over the moving lava, so the title can be read) */
+.gm-top{background:var(--hero-wash);border-radius:1rem}
+:root[data-theme=lava] .gm-top{padding:.7rem 1rem;box-shadow:var(--shadow)}
+@media print{.gm-top,:root[data-theme=lava] .gm-top{background:none;padding:0;box-shadow:none}}
 .gm-title h1{margin:.1rem 0 0;line-height:1.1}
 .gm-tagline{margin:.25rem 0 0;font-size:1.1rem;font-weight:600;color:var(--on-bg-muted,var(--muted))}
 .gm-actions{display:flex;gap:.5rem;flex-wrap:wrap}
 .gm-ibtn{display:inline-flex;align-items:center;gap:.45rem;min-height:2.9rem}
 
 /* tabs: a pill switch */
-.gm-tabs{display:inline-flex;gap:.25rem;margin:0 0 .9rem;padding:.3rem;border-radius:99rem;background:#E9EDF3;flex-wrap:wrap}
-.gm-tab{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.4rem 1.3rem;border:0;border-radius:99rem;background:transparent;color:#475569;font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer}
-.gm-tab:hover{color:var(--ink)}
-.gm-tab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #0F172A1F,0 2px 8px #0F172A14}
-.gm-tab:focus-visible{outline:.2rem solid #2563EB;outline-offset:.15rem}
+.gm-tabs{display:inline-flex;gap:.25rem;margin:0 0 .9rem;padding:.3rem;border-radius:99rem;background:color-mix(in srgb,var(--line) 70%,var(--card));box-shadow:inset 0 1px 2px #0F172A14;flex-wrap:wrap}
+.gm-tab{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:.4rem 1.3rem;border:0;border-radius:99rem;background:transparent;color:var(--ink);font:inherit;font-size:1.15rem;font-weight:800;cursor:pointer}
+.gm-tab:hover{background:color-mix(in srgb,var(--card) 55%,transparent)}
+.gm-tab[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px #0F172A1F,0 2px 8px #0F172A14}
+.gm-tab:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.14rem}
 
 /* layout: on wide screens, setup and students on the left, groups on the right */
 .gm-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"setup" "board" "students";gap:.9rem;align-items:start}
