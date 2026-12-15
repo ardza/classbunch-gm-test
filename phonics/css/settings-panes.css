@@ -1,0 +1,197 @@
+/* css/settings-panes.css
+   Author: Claude Code, 2026-12-13 (style refresh AREA 1, concept 2 "Two-pane": one setting at a time).
+   The whole look of the Settings page lives here; it loads after css/site.css and css/refresh.css. The old
+   numbered-card Settings rules were removed from css/site.css (see HANDOFF-claude-vigilant-allen-i9jh5j.md).
+   js/settings-panes.js adds main.sp-on, the list (#settingsNav), the Back button (#spBack), and the classes
+   sp-open / sp-shut on the sections. Colors come from the theme variables (all 8 themes).
+   Text 16px or more, controls 44px or more, no all-caps. */
+
+/* ---------- Page ---------- */
+.settings{max-width:46rem;font-size:16px;gap:.75rem;padding:1rem 1rem 2rem}
+.settings .cdp-hero{padding:.7rem .9rem;border-radius:.9rem}
+.settings .cdp-hero h1{font-size:1.7em;line-height:1.15;margin:0}
+.settings .cdp-sub{font-size:1em;font-weight:700;margin:.25rem 0 0}
+.settings .panel-note{font-size:1em;margin:.5rem 0 0}
+.settings .panel-note:empty{display:none}
+
+/* ---------- One setting (a section) ---------- */
+#main.settings > .sp-sec{min-width:0;margin:0;background:var(--card);color:var(--ink);border:.1rem solid var(--line);border-radius:1.1rem;
+  box-shadow:var(--shadow);padding:1.1rem 1.3rem 1.2rem;font:inherit;font-size:16px}
+#main.settings > .sp-sec > h2{font-size:1.4em;line-height:1.2;margin:0 0 .25rem;color:var(--ink)}
+#main.settings > .sp-sec > h2:focus{outline:none}
+#main.settings > .sp-sec > h2:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.2rem;border-radius:.3rem}
+#main.settings > .sp-sec > .hint,#main.settings > .sp-sec > p:not([class]){font-size:1em;line-height:1.4;margin:0 0 .9rem;color:var(--muted)}
+#main.settings > .sp-sec > .hint:last-child{margin-bottom:0}
+/* Closed settings. Only the one in sp-open shows; the account scripts' hidden attribute still wins on top of this. */
+#main.settings > .sp-sec.sp-shut{display:none}
+
+/* ---------- The list ---------- */
+.sp-nav{min-width:0}
+/* 2026-12-14: rows 46px (was 52) and tighter group gaps, so the whole list fits one screen signed in (1366x768, 1024x768 and phones). */
+.sp-group{margin:.55rem 0 .3rem .2rem;font-weight:800;font-size:1rem;color:var(--on-bg-muted,var(--muted))}
+.sp-group:first-child{margin-top:0}
+/* Lava Lamp has a dark, moving background: the group names sit on the same light wash as the page title. */
+:root[data-theme=lava] .sp-group{width:fit-content;background:var(--hero-wash);box-shadow:var(--shadow);padding:.1rem .7rem;border-radius:999px;color:var(--on-bg)}
+.sp-list{list-style:none;margin:0;padding:0;background:var(--card);border:.1rem solid var(--line);border-radius:1rem;box-shadow:var(--shadow);overflow:hidden}
+.sp-list li + li{border-top:.08rem solid var(--line)}
+.sp-row{display:flex;align-items:center;gap:.6rem;min-height:46px;padding:.35rem 2.2rem .35rem 1rem;position:relative;
+  color:var(--ink);text-decoration:none;font-weight:800;line-height:1.3}
+.sp-row::after{content:"";position:absolute;right:1rem;top:50%;width:.5rem;height:.5rem;margin-top:-.25rem;
+  border-right:.14rem solid currentColor;border-bottom:.14rem solid currentColor;transform:rotate(-45deg);opacity:.6}
+.sp-name{flex:1 1 auto;min-width:0}
+.sp-val{flex:0 1 auto;min-width:0;font-weight:600;color:var(--muted);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%}
+.sp-row:hover{background:color-mix(in srgb,var(--teal-l) 60%,var(--card))}
+.sp-row[aria-current]{background:var(--teal-l);box-shadow:inset .3rem 0 0 var(--teal-d)}
+.sp-row:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:-.22rem;border-radius:1rem}
+
+/* Back to the list (phones). */
+.sp-back{display:inline-flex;align-items:center;gap:.5rem;justify-self:start;min-height:44px;padding:.35rem 1rem .35rem .8rem;
+  font:inherit;font-size:16px;font-weight:800;color:var(--ink);background:var(--card);border:.1rem solid var(--line);border-radius:999px;box-shadow:var(--shadow);cursor:pointer}
+.sp-back::before{content:"";width:.5rem;height:.5rem;border-left:.16rem solid currentColor;border-bottom:.16rem solid currentColor;transform:rotate(45deg);margin-left:.2rem}
+.sp-back:hover{background:var(--teal-l)}
+.sp-back:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.14rem}
+.settings:not(.sp-on) > .sp-back{display:none}
+
+/* ---------- Wide screens: list on the left, the open setting on the right ---------- */
+@media (min-width:900px){
+  .settings.sp-on{max-width:72rem;grid-template-columns:minmax(16rem,20rem) minmax(0,1fr);column-gap:2rem;align-items:start}
+  .settings.sp-on > *{grid-column:1 / -1}
+  .settings.sp-on > .sp-back{display:none}
+  .settings.sp-on > .sp-nav{grid-column:1;grid-row:2;align-self:start;
+    position:sticky;top:calc(var(--sp-top,0px) + .5rem);max-height:calc(100vh - var(--sp-top,0px) - 1rem);overflow:auto;
+    padding:.5rem 1rem 1.8rem;margin:-.5rem -1rem -1.8rem}   /* room inside the scroll box for the card shadow */
+  .settings.sp-on > section{grid-column:2;grid-row:2}
+}
+
+/* ---------- Phones and tablets: the list is one screen, a setting is the next ---------- */
+@media (max-width:899.98px){
+  .settings.sp-on:not(.sp-detail) > .sp-back{display:none}
+  .settings.sp-on.sp-detail > .sp-nav{display:none}
+  /* the page title stays for screen readers (one h1 per page); the setting's own heading leads the screen */
+  .settings.sp-on.sp-detail > .cdp-hero{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;padding:0;margin:0;border:0}
+}
+@media (max-width:30rem){
+  .settings{padding-left:.7rem;padding-right:.7rem}
+  #main.settings > .sp-sec{padding:.9rem .9rem 1rem}
+  #main.settings > .sp-sec > h2{font-size:1.25em}
+}
+
+/* ---------- Theme ---------- */
+.settings .theme-current{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card,#fff);
+  border:.12rem solid var(--line);border-radius:.9rem;padding:.5rem .8rem;min-height:52px;cursor:pointer;box-shadow:none}
+.settings .theme-current:hover{border-color:var(--teal-d);background:color-mix(in srgb,var(--teal-l) 45%,var(--card))}
+.settings .theme-current:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.12rem}
+.settings .theme-current-swatch{display:grid;grid-template-columns:repeat(2,.7rem);gap:.18rem;flex:none}
+.settings .theme-current-swatch i{width:.7rem;height:.7rem;border-radius:.2rem;display:block;background:var(--teal)}
+.settings .theme-current-swatch i.s1{background:var(--teal)}
+.settings .theme-current-swatch i.s2{background:var(--sun,var(--coral))}
+.settings .theme-current-swatch i.s3{background:var(--coral)}
+.settings .theme-current-swatch i.s4{background:var(--g1,var(--teal-l))}
+.settings .theme-current-text{flex:1 1 auto;min-width:0;display:grid;gap:.05rem}
+.settings .theme-current-kicker{font-size:1em;font-weight:700;color:var(--muted)}
+.settings .theme-current-name{font-size:1em;font-weight:800;line-height:1.2}
+.settings .theme-current-caret{flex:none;font-size:1em;font-weight:800;color:var(--teal-d);padding:.15rem .75rem;border-radius:999px;border:.1rem solid currentColor}
+.settings .theme-panel{margin-top:.7rem}
+.settings .theme-panel[hidden]{display:none}
+.settings .theme-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.6rem}
+.settings .theme-opt{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"sw name" "sw blurb" "strip strip" "fx fx";column-gap:.65rem;align-content:start;padding:.65rem .75rem;border-width:.12rem;border-radius:.9rem}
+.settings .theme-opt > .theme-name{grid-area:name;font-size:1em}
+.settings .theme-opt > .theme-blurb{grid-area:blurb;font-size:1em;line-height:1.35;margin:.15rem 0 0}
+.settings .theme-opt > .theme-swatch{grid-area:sw;display:grid;grid-template-columns:repeat(2,1.15rem);gap:.22rem;align-self:start}
+.settings .theme-swatch i{width:1.15rem;height:1.15rem}
+.settings .theme-opt > .theme-strip{grid-area:strip;height:1.2rem;margin-top:.45rem}
+.settings .theme-opt > .fx-toggle{grid-area:fx;margin-top:.45rem;padding:.4rem .5rem;font-size:1em;gap:.15rem .45rem}
+.settings .theme-opt > .fx-toggle input[type=checkbox]{width:1.15em;height:1.15em;min-width:1.15em;min-height:1.15em}
+.settings .fx-toggle .hint{font-size:1em;line-height:1.35}
+.settings .theme-check{font-size:1em;padding:.05em .45em;white-space:nowrap;background:var(--teal-d)}
+.settings .lava-theme-panel{margin:.65rem 0 0;padding:.7rem .8rem;border-width:.1rem;border-radius:.9rem}
+.settings .lava-theme-panel h3{font-size:1.1em;margin:.1rem 0 .25rem}
+.settings .lava-theme-panel h4{font-size:1em;margin:.55rem 0 .3rem}
+.settings .lava-theme-panel .panel-note,.settings .slt-name,.settings .slt-color,.settings .slt-slide,.settings .slt-switch{font-size:1em}
+.settings .slt-color input{width:2.6rem;height:2rem}
+.settings .slt-slide{grid-template-columns:6.5rem 1fr auto;gap:.4rem;margin:.25rem 0}
+.settings .slt-art{height:2.2rem}
+@media (max-width:30rem){
+  .settings .theme-opt{grid-template-columns:1fr;grid-template-areas:"name" "blurb" "sw" "strip" "fx"}
+  .settings .theme-opt > .theme-swatch{display:flex;margin-top:.4rem}
+}
+
+/* ---------- Your name and District ---------- */
+.settings .name-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem}
+.settings .name-field{flex:1 1 16rem;display:grid;gap:.25rem;margin:0}
+.settings .name-field span,.settings .district-field span{font-size:1em;font-weight:700}
+.settings .name-field input,.settings .district-field select{width:100%;font:inherit;font-size:16px;font-weight:600;min-height:48px;padding:.4rem .7rem;
+  border-radius:.7rem;border:.12rem solid color-mix(in srgb,var(--teal-d) 55%,var(--line));background:var(--card,#fff);color:var(--ink);box-sizing:border-box}
+.settings .name-field input:focus,.settings .district-field select:focus{border-color:var(--teal-d)}
+.settings #nameReset{font-size:16px;min-height:48px;padding:.4rem 1rem;font-weight:700}
+.settings .name-preview{font-size:1em;margin:.7rem 0 0;padding:.55rem .8rem;border-radius:.7rem;background:color-mix(in srgb,var(--teal-l) 45%,var(--card))}
+.settings .name-preview strong{color:var(--teal-d)}
+.settings .district-field{display:grid;gap:.25rem;margin:0;max-width:28rem}
+
+/* ---------- Class lists: saved classes, Add a class and the roster editor (look only; js/classes.js unchanged) ---------- */
+.settings .class-list-ui{font-size:16px;line-height:1.45}
+.settings .class-list-sub{font-size:18px;margin:16px 0 6px}
+.settings #classListSettings :is(p,span,label,li,button,input,select,textarea){font-size:16px;line-height:1.45}
+.settings #classListSettings h3{font-size:18px}
+/* Saved classes read like the settings list: one card, tidy rows. */
+.settings .class-list-summary{list-style:none;margin:0 0 .75rem;padding:0;display:grid;gap:0;background:var(--card);border:.1rem solid var(--line);border-radius:1rem;overflow:hidden}
+.settings .class-list-summary .class-sum-item + .class-sum-item{border-top:.08rem solid var(--line)}
+.settings .class-sum-row{display:flex;align-items:center;gap:.75rem;width:100%;min-height:52px;padding:.55rem 1rem;border:0;border-radius:0;background:var(--card,#fff);color:var(--ink);
+  font:inherit;font-size:16px;line-height:1.3;text-align:left;cursor:pointer;box-sizing:border-box}
+.settings .class-sum-row:hover{background:color-mix(in srgb,var(--teal-l) 60%,var(--card))}
+.settings .class-sum-row:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:-.22rem;border-radius:1rem}
+.settings .class-sum-name{flex:1 1 auto;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settings .class-sum-count{flex:none;color:var(--muted)}
+.settings .class-sum-edit{flex:none;font-weight:800;color:var(--teal-d);text-decoration:none;padding:.15rem .75rem;border-radius:999px;border:.1rem solid currentColor}
+.settings .class-list-compact .class-list-actions{margin:0}
+.settings .class-list-compact .panel-note:empty{display:none}
+/* Open editor: the class picker and name sit in a soft box; the students follow. */
+.settings .class-list-open{padding-top:.2rem}
+.settings .class-list-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.6rem;margin:0 0 .7rem}
+.settings .class-list-open > .class-list-row:first-child{background:color-mix(in srgb,var(--teal-l) 45%,var(--card));border-radius:.9rem;padding:.8rem .9rem .2rem}
+.settings .class-list-field{flex:1 1 14rem;display:grid;gap:.2rem;margin:0}
+.settings .class-list-field > span{font-weight:700}
+.settings .class-list-field input,.settings .class-list-field select,.settings .class-list-field textarea,
+.settings .class-list-item input{width:100%;font:inherit;font-size:16px;min-height:44px;font-weight:600;padding:.35rem .6rem;border-radius:.65rem;
+  border:.1rem solid color-mix(in srgb,var(--teal-d) 55%,var(--line));background:var(--card,#fff);color:var(--ink);box-sizing:border-box}
+.settings .class-list-field input:focus,.settings .class-list-field select:focus,.settings .class-list-field textarea:focus,
+.settings .class-list-item input:focus{border-color:var(--teal-d)}
+.settings .class-list-field textarea{min-height:8rem;resize:vertical}
+.settings .class-list-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.2rem 0 .8rem}
+.settings .class-list-actions .btn,.settings .class-list-row .btn,.settings .class-list-item .btn{font-size:16px;min-height:44px}
+/* Roster: name rows in two or three columns on wide screens, one on phones. */
+.settings .class-list-names{list-style:none;margin:0 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:.4rem .6rem}
+.settings .class-list-item{display:flex;flex-wrap:nowrap;gap:.3rem;align-items:center;background:var(--card);border:.08rem solid var(--line);border-radius:.8rem;padding:.25rem}
+.settings .class-list-item input{flex:1 1 auto;min-width:0;border-color:transparent;background:transparent}
+.settings .class-list-item input:hover{border-color:var(--line)}
+.settings .class-list-item .btn{flex:none;padding-left:.8rem;padding-right:.8rem;border-color:transparent;color:var(--coral)}
+.settings .class-list-item .btn:hover{border-color:var(--coral);background:var(--coral-l)}
+.settings .class-list-empty{grid-column:1 / -1;color:var(--ink);background:color-mix(in srgb,var(--teal-l) 35%,var(--card));border-radius:.8rem;padding:.7rem .9rem}
+.settings #classCount{color:var(--muted)}
+/* Save and Cancel stay in reach at the bottom of the screen while a long roster is open. */
+.settings .class-list-done{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;background:var(--card);
+  margin:.4rem -1.3rem -1.2rem;padding:.75rem 1.3rem;border-top:.08rem solid var(--line);border-radius:0 0 1.1rem 1.1rem;
+  box-shadow:0 -.6rem 1rem -.8rem color-mix(in srgb,var(--ink) 30%,transparent)}
+.settings #classListSettings:has(.class-list-done) > .panel-note:last-child:empty{display:none}
+@media (max-width:30rem){ .settings .class-list-done{margin:.4rem -.9rem -1rem;padding:.75rem .9rem} }
+
+/* ---------- Your account (sections added by the account scripts after sign-in) ---------- */
+/* "Your account": the same card as every other setting, in the theme's colors. */
+#main.settings > #maAccSettings.sp-sec{background:var(--card);color:var(--ink);border-color:var(--line);margin:0}
+#main.settings > #maAccSettings.sp-sec > h2{font-size:1.4em}
+#main.settings > #maAccSettings.sp-sec .maAccOutRow{border-top-color:var(--line)}
+/* Inside Your account (Claude Code, 2026-12-14, Zach): Change my password sits above Sign out; Reset and Delete sit in a calm
+   "Account data" part at the bottom. They are parts of this card, not cards of their own, and have no row in the list. */
+#maAccSettings .sp-sec{margin:0;padding:0;border:0;background:none;box-shadow:none;color:inherit;font:inherit;font-size:16px}
+#maAccSettings .sp-sec > h3,#maAccSettings .sp-accdata > h3{font-size:1.15em;line-height:1.25;margin:0 0 .3rem;color:var(--ink)}
+#maAccSettings .sp-sec > h3:focus{outline:none}
+#maAccSettings .sp-sec > h3:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.2rem;border-radius:.3rem}
+#maAccSettings .sp-sec > .hint,#maAccSettings .sp-accdata > .hint{font-size:1em;line-height:1.4;margin:0 0 .6rem;color:var(--muted)}
+#maAccSettings > #maChangePassword{margin-top:1.2rem;padding-top:1.1rem;border-top:.08rem solid var(--line)}
+#maAccSettings .sp-accdata{margin-top:1.4rem;padding:1rem 1.1rem 1.1rem;border:.08rem solid var(--line);border-radius:.9rem;
+  background:color-mix(in srgb,var(--line) 22%,var(--card))}
+#maAccSettings .sp-accdata[hidden]{display:none}
+#maAccSettings .sp-accdata > .sp-sec{margin-top:1rem;padding-top:1rem;border-top:.08rem solid var(--line)}
+@media (max-width:30rem){ #maAccSettings .sp-accdata{padding:.85rem .8rem .9rem} }
+/* While the bottom-left noise-meter toggle shows, leave room under the footer legal links (ClassBunch QA, Dec 7; moved here from css/site.css). */
+body.page-settings:has(#lavaFloatOpen:not([hidden])) .site-footer{padding-bottom:5rem}

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ten-frame · ClassBunch™</title>
+<meta name="robots" content="noindex, nofollow"><!--NOINDEX-->
+<meta name="description" content="A digital ten-frame with red and yellow counters for making and breaking apart numbers to 10 and 20.">
+<meta name="theme-color" content="#0B2559">
+<link rel="canonical" href="https://classbunch.com/classroom-tools/ten-frame/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassBunch™">
+<meta property="og:title" content="Ten-frame · ClassBunch™">
+<meta property="og:description" content="A digital ten-frame with red and yellow counters for making and breaking apart numbers to 10 and 20.">
+<meta property="og:url" content="https://classbunch.com/classroom-tools/ten-frame/">
+<meta property="og:image" content="https://classbunch.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script src="../../js/theme.js?v=54"></script>
+<link rel="stylesheet" href="../../css/site.css?v=74">
+<link rel="stylesheet" href="../../css/tools.css?v=59">
+<link rel="stylesheet" href="../../css/refresh.css?v=4">
+</head>
+<body class="page-tool">
+<a class="skip" href="#main">Skip to the ten-frame</a>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span><span>ClassBunch™</span></a>
+    <ul class="nav-links">
+      <li><a href="../../">Dashboard</a></li>
+      <li><a href="../../countdown/">Countdown</a></li>
+      <li class="nav-item-tools">
+        <button type="button" class="nav-dd-btn" id="navToolsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="navToolsMenu" aria-current="page">Tools</button>
+        <ul class="nav-dd-menu" id="navToolsMenu" hidden>
+          <li><a href="../../classroom-tools/">Classroom tools</a></li>
+          <li><a href="../../classroom-tools/group-maker/">BunchMaker</a></li>
+          <li><a href="../../quiet-water/">Quiet Time</a></li>
+        </ul>
+      </li>
+      <li><a href="../../games/">Games</a></li>
+      <li><a href="../../settings/">Settings</a></li>
+    </ul>
+  </nav>
+</header>
+<script src="../../js/site-config.js?v=1"></script><script src="../../js/teacher-name.js?v=56"></script>
+<script src="../../js/nav-menu.js?v=46"></script>
+<script src="../../js/site-banner.js?v=56"></script>
+
+<main id="main" class="tools-main">
+  <div class="tool-head compact">
+    <div>
+      <p class="tool-crumb"><a href="../manipulatives/">← Digital manipulatives</a></p>
+      <h1>Ten-frame</h1>
+    </div>
+    <div class="tool-actions">
+      <span class="tf-count" role="group" aria-label="Number of frames">
+        <button type="button" class="tbtn sb-round" id="fDown" aria-label="Fewer frames" disabled>−</button>
+        <output class="tf-n" id="fOut" aria-label="Frames">1 frame</output>
+        <button type="button" class="tbtn sb-round" id="fUp" aria-label="More frames">+</button>
+      </span>
+      <button type="button" class="tbtn warn" id="clearBtn">Clear</button>
+    </div>
+  </div>
+  <section class="stage tf-stage" aria-label="Ten-frame">
+    <div class="readout">
+      <div class="big" id="count" aria-live="polite">0</div>
+      <div class="words" id="words">Place some counters</div>
+    </div>
+    <div class="tf" id="tf">
+      <div class="tf-frames" id="frames"></div>
+      <div class="tf-side">
+        <div class="tf-bins" role="group" aria-label="Counters. Drag one into the frame, or tap to choose a color.">
+          <button type="button" class="tf-bin red" data-c="red" aria-pressed="true" aria-label="Red counter"><span class="tf-counter"></span></button>
+          <button type="button" class="tf-bin yellow" data-c="yellow" aria-pressed="false" aria-label="Yellow counter"><span class="tf-counter"></span></button>
+        </div>
+        <p class="status" id="status">Tap a box to add the chosen color.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <p>ClassBunch™ · Free classroom tools · Nothing you do here is saved or sent anywhere.</p>
+  <nav class="legal-links" aria-label="Legal and help"><a href="../../privacy.html">Privacy Policy</a> <a href="../../terms.html">Terms of Use</a> <a href="../../accessibility.html">Accessibility</a> <a href="../../contact.html">Contact</a> <a href="../../contact.html#report">Report a Problem</a></nav>
+</footer>
+
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script src="../../js/tools-common.js?v=44"></script>
+<script src="../../js/usage.js?v=44"></script>
+<script src="../../js/tool-ten-frame.js?v=44"></script>
+<script src="../../js/lava-float.js?v=60"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* Claude Code (Sparky), 2026-12-14: style refresh Area 6: sign-in and account screens, trial and Premium prompts and locks, Contact and trial request forms (section at the end) */
+/* Claude Code (Sparky), 2026-12-14: nav pills tightened (.6rem side padding, no row gap) so the header is no taller than main; pills stay 44px tall with 16px text */
+/* css/refresh.css
+   Author: Claude Code, 2026-12-13 (branch claude/vigilant-allen-i9jh5j). Site-wide style refresh, AREA 2:
+   header, nav, footer and the dashboard. Loads AFTER every other stylesheet on a page and only restyles;
+   css/site.css is unchanged. Delete this file (and its <link>) to go back to the old look.
+   Rules: every color comes from the theme variables, so all 8 themes follow. Text stays at 16px or more,
+   taps stay at 44px or more, no all-caps. Dashboard cards are paint-only (colors, corners, shadows, focus):
+   no padding, border width or font size changes there, so saved layouts and the fit-to-screen rows
+   measure exactly as before. Present mode, Lava Lamp and the hidden states are left alone. */
+
+/* ---------- Header ---------- */
+.site-header{box-shadow:0 .1rem .9rem color-mix(in srgb,var(--ink) 9%,transparent)}
+.brand{border-radius:.8rem;min-height:44px}
+.brand:focus-visible,.nav-actions .btn:focus-visible{outline-offset:-.22rem}   /* drawn inside: the slim header (2026-12-14) leaves no room above the logo and buttons, so an outside ring was cut off at the top of the screen */
+
+/* Nav links become soft pills. The current page keeps its coral mark, now as an underline under the words. */
+.nav-links{gap:0 .25rem}
+.nav-links > li > a,.nav-dd-btn{padding:.35rem .6rem;border-bottom:0;border-radius:999px;transition:background-color .15s}
+.nav-links > li > a:hover,.nav-dd-btn:hover,.nav-dd-btn[aria-expanded=true]{background:color-mix(in srgb,var(--on-hdr) 11%,transparent)}
+.nav-links > li > a[aria-current=page],.nav-dd-btn[aria-current=page],.nav-dd-btn[aria-current=true]{
+  background:color-mix(in srgb,var(--on-hdr) 9%,transparent);
+  text-decoration:underline .2rem var(--coral);text-underline-offset:.4rem}
+.nav-links > li > a:focus-visible,.nav-dd-btn:focus-visible{outline:.2rem solid var(--on-hdr);outline-offset:-.2rem;border-radius:999px}   /* inside the pill: the slim header leaves no room above it */
+@media (max-width:480px){.nav-links > li > a,.nav-dd-btn{padding-left:.4rem;padding-right:.4rem}.nav-links{column-gap:0}}
+
+/* Tools menu: rounder card, items as rounded rows. */
+.nav-dd-menu{border-radius:1rem;padding:.4rem;border-width:.1rem;box-shadow:0 .9rem 2rem color-mix(in srgb,var(--ink) 18%,transparent)}
+.nav-links .nav-dd-menu a{border-radius:.65rem}
+.nav-links .nav-dd-menu a:focus-visible{outline-offset:-.15rem}
+
+/* ---------- Footer ---------- */
+.site-footer{padding-top:1.3rem;line-height:1.55;border-top-width:.08rem}
+.site-footer > p{max-width:64rem}
+.site-footer .legal-links{gap:.4rem .45rem;margin-top:.8rem}
+.site-footer .legal-links a{padding:.3rem .9rem;border-radius:999px;text-decoration:none;
+  border:.1rem solid color-mix(in srgb,var(--on-bg-link) 30%,transparent);
+  background:color-mix(in srgb,var(--on-bg-link) 7%,transparent)}   /* a tint of the link color itself, so contrast holds on dark themes (Winter) */
+.site-footer .legal-links a:hover{text-decoration:underline;text-underline-offset:.2rem;background:color-mix(in srgb,var(--on-bg-link) 14%,transparent)}
+
+/* ---------- Dashboard (paint only) ---------- */
+.grid > .card:not(.card-header){border-left-color:color-mix(in srgb,var(--line) 85%,transparent);border-right-color:color-mix(in srgb,var(--line) 85%,transparent);border-bottom-color:color-mix(in srgb,var(--line) 85%,transparent);transition:box-shadow .2s}   /* top color bar per widget kept */
+.grid > .card:not(.card-header):hover{box-shadow:var(--shadow),0 1rem 2rem color-mix(in srgb,var(--ink) 9%,transparent)}
+.grid > .card:not(.card-header):focus-within{box-shadow:var(--shadow),0 0 0 .2rem color-mix(in srgb,var(--teal) 30%,transparent)}
+.present .grid > .card:not(.card-header):hover{box-shadow:var(--shadow)}
+
+/* Edit bar and widget library: tinted panels so edit mode is easy to spot. */
+.editbar,.panel.library{background:color-mix(in srgb,var(--teal-l) 40%,var(--card))}
+.editbar .layouts{border-radius:.9rem}
+
+/* ---------- Area 6: sign-in and account screens (Claude Code (Sparky), 2026-12-14) ----------
+   The account scripts (_test-accounts/accounts-sync.js, accounts-features.js, accounts-switches.js, accounts-trial.js, accounts-contact.js)
+   inject their own <style> AFTER this file, and accounts-sync.js is a shared file this area must not edit, so every rule here starts with
+   "html" (one more type selector) to take over. PAINT AND CORNERS ONLY: no element, id, class, field, form or script changes; text sizes,
+   44px taps and 48px fields stay. Every colour is a theme variable (fallbacks are the Default colours), so all 8 themes follow.
+   The superseded injected rules are listed in HANDOFF-claude-refresh-area6.md for Judge to delete when those files next get a pin bump.
+   Covers: the Sign in / Sign up / Forgot password / Choose a new password box and the gate scrim (#maAccRoot, #maAccCard), the copy-data box
+   (#maAccImport), the Signed in chip, the "What comes with Premium" panel (#maPremUnlocks), the Premium lock page, pop-up, note and badge,
+   the "off for now" page and pop-up, the Request a trial link and form, and the Contact us form. The signed-out landing (#maLand) is the
+   homepage's and is not changed here. */
+html #maAccRoot,html #maAccScrim,html #maPremUnlocks,html #maPremModal,html #maOffModal,html #maTrialRoot,html #maContactRoot{
+  background:color-mix(in srgb,var(--ink,#0B2559) 45%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none}   /* a calm tint, no blur (school Chromebooks) */
+/* the box: a soft card in the theme's card colour, thin border, small shadow, no hard bottom edge */
+html #maAccCard,html #maAccImport,html #maPremUnlocks .maUnlocksCard,html #maPremModal .box,html #maOffModal .box,html #maTrialBox,html #maContactBox,html #maPremPage .card,html #maOffPage .card{
+  background:var(--card,#fff);color:var(--ink,#0B2559);border:.1rem solid var(--line,#E6DFCC);border-radius:1.25rem;
+  box-shadow:0 .1rem .2rem color-mix(in srgb,var(--ink,#0B2559) 8%,transparent),0 .9rem 2rem color-mix(in srgb,var(--ink,#0B2559) 18%,transparent)}
+html #maPremPage .card{box-shadow:inset 0 .35rem 0 var(--sun,#FFD84D),0 .1rem .2rem color-mix(in srgb,var(--ink,#0B2559) 8%,transparent),0 .9rem 2rem color-mix(in srgb,var(--ink,#0B2559) 14%,transparent)}   /* a sun stripe on top says Premium */
+html #maPremModal .box{box-shadow:inset 0 .35rem 0 var(--sun,#FFD84D),0 .9rem 2rem color-mix(in srgb,var(--ink,#0B2559) 18%,transparent)}
+html #maPremPage,html #maOffPage,html #maPremModal,html #maOffModal{color:var(--ink,#0B2559)}
+html #maAccCard h2,html #maAccImport h2,html #maPremUnlocks h1,html #maPremModal h2,html #maOffModal h2,html #maTrialBox h2,html #maContactBox h2,html #maPremPage h1,html #maOffPage h1{color:var(--ink,#0B2559)}
+html #maAccCard p,html #maAccCard .sub{color:var(--muted,#4A5675)}
+html #maPremUnlocks .maUnlocksLead{color:var(--ink,#0B2559)}
+/* round close buttons (44px) */
+html #maAccClose,html #maPremUnlocks .maUnlocksClose,html #maTrialX,html #maContactX{border-radius:999px;border:.1rem solid transparent;background:transparent;color:var(--muted,#4A5675)}
+html #maAccClose:hover,html #maPremUnlocks .maUnlocksClose:hover,html #maTrialX:hover,html #maContactX:hover{background:var(--teal-l,#E3E8FF);border-color:transparent;color:var(--ink,#0B2559)}
+/* Sign in / Sign up switch: a soft track, the chosen side filled */
+html #maAccTabs{background:color-mix(in srgb,var(--line,#E6DFCC) 45%,var(--card,#fff));border:0;padding:.25rem;gap:.25rem}
+html #maAccTabs button{color:var(--ink,#0B2559);transition:background-color .15s}
+html #maAccTabs button:hover{background:color-mix(in srgb,var(--card,#fff) 75%,transparent)}
+html #maAccTabs button[aria-selected="true"]{background:var(--teal-d,#0B2559);color:#fff}
+/* labels and fields (the Settings field look: 48px, rounded, theme border) */
+html #maAccCard label,html #maTrialBox label,html #maContactBox label{color:var(--ink,#0B2559)}
+html #maAccCard input,html #maTrialBox input,html #maTrialBox textarea,html #maContactBox input,html #maContactBox textarea,html #maContactBox select{
+  border:.12rem solid color-mix(in srgb,var(--teal-d,#0B2559) 55%,var(--line,#E6DFCC));border-radius:.7rem;background:var(--card,#fff);color:var(--ink,#0B2559)}
+html #maAccCard input:focus,html #maTrialBox input:focus,html #maTrialBox textarea:focus,html #maContactBox input:focus,html #maContactBox textarea:focus,html #maContactBox select:focus{border-color:var(--teal-d,#0B2559)}
+html #maTrialBox input[readonly],html #maContactBox input[readonly]{background:color-mix(in srgb,var(--line,#E6DFCC) 30%,var(--card,#fff));border-color:var(--line,#E6DFCC);color:var(--ink,#0B2559)}
+html #maTrialBox .maTrialHint,html #maTrialBox .maTrialCount,html #maContactBox .maCHint,html #maContactBox .maCCount{color:var(--muted,#4A5675)}
+html #maAccForgot{color:var(--teal-d,#0B2559);text-underline-offset:.15rem}
+/* main buttons: filled pills; second buttons: outlined pills. Same sizes as before. */
+html #maAccCard button.primary,html #maAccCard button[type=submit],html #maAccImport button:not(.sec),html #maPremUnlocks .maUnlocksBill .maUpgrade,
+html #maTrialSend,html #maTrialOk,html #maContactSend,html #maContactOk,html .maContactOpen,html #maPremPage button.maRetry,html #maOffModal button{
+  background:var(--teal-d,#0B2559);border-color:var(--teal-d,#0B2559);color:#fff;border-radius:999px;box-shadow:none}
+html #maAccCard button.primary:hover,html #maAccCard button[type=submit]:hover,html #maAccImport button:not(.sec):hover,html #maPremUnlocks .maUnlocksBill .maUpgrade:hover,
+html #maTrialSend:hover,html #maTrialOk:hover,html #maContactSend:hover,html #maContactOk:hover,html .maContactOpen:hover,html #maPremPage button.maRetry:hover,html #maOffModal button:hover{
+  background:color-mix(in srgb,var(--teal-d,#0B2559) 82%,var(--ink,#0B2559))}
+html #maAccCard button.sec,html #maAccImport button.sec,html .maAccChip button,html #maTrialCancel,html #maContactCancel{
+  background:var(--card,#fff);border-color:var(--teal-d,#0B2559);color:var(--teal-d,#0B2559)}
+html #maTrialBox .maTrialBtns button,html #maContactBox .maCBtns button{border-color:var(--teal-d,#0B2559)}
+html #maAccCard button.sec:hover,html #maAccImport button.sec:hover,html .maAccChip button:hover,html #maTrialCancel:hover,html #maContactCancel:hover{background:var(--teal-l,#E3E8FF)}
+/* the lock page and pop-ups: their links and buttons become the same pills */
+html #maPremPage a:not(.maTrial),html #maPremModal button:not(.maUnlocksLink):not(.maTrial),html #maOffPage a{
+  background:var(--teal-d,#0B2559);border-color:var(--teal-d,#0B2559);color:#fff;border-radius:999px}
+html #maPremPage a.sec,html #maOffPage a.sec{background:var(--card,#fff);color:var(--teal-d,#0B2559)}
+html #maPremPage a:not(.maTrial):hover,html #maPremModal button:not(.maUnlocksLink):not(.maTrial):hover,html #maOffPage a:hover{background:color-mix(in srgb,var(--teal-d,#0B2559) 82%,var(--ink,#0B2559))}
+html #maPremPage a.sec:hover,html #maOffPage a.sec:hover{background:var(--teal-l,#E3E8FF)}
+/* Request a free Premium trial (a link that looks like a button, everywhere but the landing) */
+html a.maTrial,html #maPremPage a.maTrial,html #maPremModal a.maTrial,html .ma-prem-note a.maTrial{background:var(--teal-d,#0B2559);border-color:var(--teal-d,#0B2559);color:#fff;box-shadow:none}
+html a.maTrial:hover,html #maPremPage a.maTrial:hover,html #maPremModal a.maTrial:hover,html .ma-prem-note a.maTrial:hover{background:color-mix(in srgb,var(--teal-d,#0B2559) 82%,var(--ink,#0B2559))}
+html .maTrialEmail{color:var(--ink,#0B2559)}
+/* messages under the forms: tinted, with a bar on the left, dark text (colour is not the only clue: the words say what happened) */
+html #maAccCard .msg.bad,html #maAccImport .msg.bad{color:var(--ink,#0B2559);background:var(--coral-l,#FFE3E2);box-shadow:inset .25rem 0 0 var(--coral,#C62828);border-radius:.7rem;padding:.55rem .85rem}
+html #maAccCard .msg.good,html #maAccImport .msg.good{color:var(--ink,#0B2559);background:var(--teal-l,#E3E8FF);box-shadow:inset .25rem 0 0 var(--teal-d,#0B2559);border-radius:.7rem;padding:.55rem .85rem}
+html #maAccCard .msg.wait,html #maAccImport .msg.wait{color:var(--ink,#0B2559);background:color-mix(in srgb,var(--line,#E6DFCC) 35%,var(--card,#fff));box-shadow:inset .25rem 0 0 var(--muted,#4A5675);border-radius:.7rem;padding:.55rem .85rem}
+html #maTrialMsg.bad,html #maContactMsgOut.bad,html #maPremUnlocks .maUnlocksBill .maBillMsg.bad{color:var(--coral,#C62828)}
+html #maTrialMsg.good{color:var(--teal-d,#0B2559)}
+/* What comes with Premium: one grouped list, rows divided by hairlines */
+html #maPremUnlocks .maUnlocksList{gap:0;background:var(--card,#fff);border:.1rem solid var(--line,#E6DFCC);border-radius:1rem;overflow:hidden}
+html #maPremUnlocks .maUnlocksList li{background:transparent;border:0;border-radius:0;box-shadow:none;padding:.8rem 1.1rem;color:var(--ink,#0B2559)}
+html #maPremUnlocks .maUnlocksList li + li{border-top:.08rem solid var(--line,#E6DFCC)}
+html #maPremUnlocks .maWhere{color:var(--teal-d,#0B2559);background:var(--teal-l,#E3E8FF);border-color:color-mix(in srgb,var(--teal-d,#0B2559) 45%,transparent)}
+html #maPremUnlocks .maUnlocksList .sub,html #maPremUnlocks .maUnlocksGames{color:var(--muted,#4A5675)}
+/* the Premium note inside a locked widget and the lock badge: paint only (sizes and borders unchanged, so headers and widgets measure the same) */
+html .ma-prem-note{background:color-mix(in srgb,var(--sun,#FFD84D) 22%,var(--card,#fff));border-style:solid;border-color:color-mix(in srgb,var(--sun,#FFD84D) 65%,var(--ink,#0B2559));color:var(--ink,#0B2559);border-radius:1rem}
+html .ma-lock-badge{background:color-mix(in srgb,var(--sun,#FFD84D) 38%,var(--card,#fff));color:var(--ink,#0B2559);border-color:color-mix(in srgb,var(--sun,#FFD84D) 55%,var(--ink,#0B2559))}
+@media (prefers-reduced-motion:reduce){html #maAccTabs button{transition:none}}

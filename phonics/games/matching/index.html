@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matching · ClassBunch™</title>
+<meta name="robots" content="noindex, nofollow"><!--NOINDEX-->
+<meta name="description" content="A memory game for unit vocabulary: flip two cards to match each word with its meaning. Pick a unit, play alone or in teams, and edit the word lists.">
+<meta name="theme-color" content="#0B2559">
+<link rel="canonical" href="https://classbunch.com/games/matching/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassBunch™">
+<meta property="og:title" content="Matching · ClassBunch™">
+<meta property="og:description" content="A memory game for unit vocabulary: flip two cards to match each word with its meaning. Pick a unit, play alone or in teams, and edit the word lists.">
+<meta property="og:url" content="https://classbunch.com/games/matching/">
+<meta property="og:image" content="https://classbunch.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script src="../../js/theme.js?v=54"></script>
+<link rel="stylesheet" href="../../css/site.css?v=74">
+<link rel="stylesheet" href="../../css/tools.css?v=59">
+<link rel="stylesheet" href="../../css/games.css?v=61">
+<link rel="stylesheet" href="../../css/refresh.css?v=4">
+</head>
+<body class="page-tool page-games page-match">
+<a class="skip" href="#main">Skip to the game</a>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span><span>ClassBunch™</span></a>
+    <ul class="nav-links">
+      <li><a href="../../">Dashboard</a></li>
+      <li><a href="../../countdown/">Countdown</a></li>
+      <li class="nav-item-tools">
+        <button type="button" class="nav-dd-btn" id="navToolsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="navToolsMenu">Tools</button>
+        <ul class="nav-dd-menu" id="navToolsMenu" hidden>
+          <li><a href="../../classroom-tools/">Classroom tools</a></li>
+          <li><a href="../../classroom-tools/group-maker/">BunchMaker</a></li>
+          <li><a href="../../quiet-water/">Quiet Time</a></li>
+        </ul>
+      </li>
+      <li><a href="../../games/" aria-current="page">Games</a></li>
+      <li><a href="../../settings/">Settings</a></li>
+    </ul>
+  </nav>
+</header>
+<script src="../../js/site-config.js?v=1"></script><script src="../../js/teacher-name.js?v=56"></script>
+<script src="../../js/nav-menu.js?v=46"></script>
+<script src="../../js/site-banner.js?v=56"></script>
+
+<main id="main" class="tools-main mt-main">
+  <section id="vPick" aria-labelledby="pickH">
+    <div class="tool-head">
+      <div>
+        <p class="tool-crumb"><a href="../">← Games</a></p>
+        <h1 id="pickH">Matching</h1>
+        <p class="tool-sub">Choose a unit to play. Flip two cards: a word and its meaning make a match.</p>
+      </div>
+      <div class="tool-actions"><button type="button" class="tbtn" id="editBtn">✎ Edit units and words</button></div>
+    </div>
+    <div class="mt-opts">
+      <div class="mt-optrow"><span class="mt-lab" id="sizeLab">How many cards?</span><span class="mt-grp" id="sizeBtns" role="group" aria-labelledby="sizeLab"></span></div>
+      <div class="mt-optrow"><span class="mt-lab" id="playLab">Who is playing?</span><span class="mt-grp" id="playerBtns" role="group" aria-labelledby="playLab"></span><span class="mt-grp" id="teamCountBtns" role="group" aria-label="How many teams" hidden></span></div>
+    </div>
+    <div id="whoNote" class="mt-who-note" hidden></div>
+    <h2 class="mt-h2" id="unitsH">Pick a unit</h2>
+    <div class="mt-units" id="unitGrid" role="group" aria-labelledby="unitsH"></div>
+  </section>
+
+  <section id="vPlay" aria-label="Matching game" hidden>
+    <div class="mt-hud">
+      <button type="button" class="tbtn" id="unitsBtn">← Units</button>
+      <h1 class="mt-name" id="hudName"></h1>
+      <div class="mt-stats" role="group" aria-label="Score">
+        <span class="mt-stat"><small>Moves</small><b id="hudMoves">0</b></span>
+        <span class="mt-stat"><small>Time</small><b id="hudTime">0:00</b></span>
+        <span class="mt-stat"><small>Left</small><b id="hudLeft">0</b></span>
+      </div>
+      <button type="button" class="tbtn primary" id="shuffleBtn">⟳ Shuffle</button>
+    </div>
+    <div class="mt-teams" id="teamBar" hidden role="group" aria-label="Teams"></div>
+    <div class="mt-board" id="board" role="group" aria-label="Cards"></div>
+    <div class="mt-win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="winTitle">
+      <div class="mt-confetti" id="confetti" aria-hidden="true"></div>
+      <div class="mt-wincard" id="winCard">
+        <h2 id="winTitle"></h2>
+        <p id="winSub"></p>
+        <div class="mt-winbtns">
+          <button type="button" class="tbtn primary" id="winAgain">▶ Play again</button>
+          <button type="button" class="tbtn" id="winUnits">Pick a unit</button>
+          <button type="button" class="tbtn" id="winEdit">Edit units</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vEdit" aria-labelledby="edH" hidden>
+    <div class="tool-head compact">
+      <div><h1 id="edH">Edit units and words</h1><p class="tool-sub">Changes save by themselves on this computer.</p></div>
+      <div class="tool-actions"><button type="button" class="tbtn primary" id="edDone">✓ Done</button></div>
+    </div>
+    <div class="mt-editor">
+      <div class="mt-edside">
+        <ul class="mt-edlist" id="edList" aria-label="Units"></ul>
+        <button type="button" class="tbtn" id="edNew">+ New unit</button>
+      </div>
+      <div class="mt-edmain">
+        <p id="edNone" class="mt-empty" hidden>No unit selected. Choose “+ New unit”, or reset to the starter units.</p>
+        <div id="edForm">
+          <label class="mt-field"><span>Unit name</span><input id="edName" type="text" maxlength="60" autocomplete="off"></label>
+          <label class="mt-field"><span>Words and meanings: one pair on each line, like <code>sum | the answer when you add</code>. You can paste a whole list.</span><textarea id="edText" rows="12" spellcheck="false" placeholder="word | meaning&#10;noun | a person, place or thing"></textarea></label>
+          <p class="mt-count" id="edCount" aria-live="polite"></p>
+          <p class="mt-warn" id="edWarn" role="status" hidden></p>
+          <div class="mt-edbtns">
+            <button type="button" class="tbtn primary" id="edPlay">▶ Play this unit</button>
+            <button type="button" class="tbtn" id="edReset" hidden>Reset this unit to the starter words</button>
+            <button type="button" class="tbtn warn" id="edDel">Delete this unit</button>
+            <span class="mt-confirm" id="edDelPanel" role="group" aria-label="Delete this unit?" hidden>Delete this unit? <button type="button" class="tbtn warn" id="edDelYes">Yes, delete</button> <button type="button" class="tbtn" id="edDelNo">Keep it</button></span>
+          </div>
+        </div>
+        <div class="mt-edall">
+          <button type="button" class="tbtn warn" id="edAll">Reset all units to the starter units</button>
+          <span class="mt-confirm" id="edAllPanel" role="group" aria-label="Reset everything?" hidden>This removes your own units and edits. <button type="button" class="tbtn warn" id="edAllYes">Yes, reset all</button> <button type="button" class="tbtn" id="edAllNo">Keep my units</button></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <p>ClassBunch™ · Free classroom games · When you are signed in, your units and words are saved to your account so they follow you. When you are signed out, they stay on this device.</p>
+  <nav class="legal-links" aria-label="Legal and help"><a href="../../privacy.html">Privacy Policy</a> <a href="../../terms.html">Terms of Use</a> <a href="../../accessibility.html">Accessibility</a> <a href="../../contact.html">Contact</a> <a href="../../contact.html#report">Report a Problem</a></nav>
+</footer>
+
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script src="../../js/tools-common.js?v=44"></script>
+<script src="../../js/usage.js?v=44"></script>
+<script src="../../js/games-present.js?v=54"></script>
+<script src="../../js/games-data.js?v=44"></script>
+<script src="../../js/define.js?v=46"></script>
+<script src="../../js/classes.js?v=50"></script>
+<script src="../../js/spin-wheel.js?v=1"></script>
+<script src="../../js/game-picker.js?v=6"></script>
+<script src="../../js/game-matching.js?v=56"></script>
+<script src="../../js/lava-float.js?v=60"></script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!doctype html>
+<!-- Claude, 2026-12-12: Group Maker page (teacher view, Present view for the projector, print). Present wording added after MERGE 5. -->
+<!-- Claude, 2026-12-13: Stations tab (station list, rotation timer) and its Present board. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BunchMaker · ClassBunch™</title>
+<meta name="robots" content="noindex, nofollow"><!--NOINDEX-->
+<meta name="description" content="Split your class list into groups by reading or math level, then seat the groups on a map of your room.">
+<meta name="theme-color" content="#0B2559">
+<link rel="canonical" href="https://classbunch.com/classroom-tools/group-maker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassBunch™">
+<meta property="og:title" content="BunchMaker · ClassBunch™">
+<meta property="og:description" content="Split your class list into groups by reading or math level, then show the groups in Present mode.">
+<meta property="og:url" content="https://classbunch.com/classroom-tools/group-maker/">
+<meta property="og:image" content="https://classbunch.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script src="../../js/theme.js?v=54"></script>
+<link rel="stylesheet" href="../../css/site.css?v=74">
+<link rel="stylesheet" href="../../css/tools.css?v=59">
+<link rel="stylesheet" href="group-maker.css?v=4">
+<link rel="stylesheet" href="../../css/refresh.css?v=4">
+</head>
+<body class="page-tool page-group-maker">
+<a class="skip" href="#main">Skip to BunchMaker</a>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span><span>ClassBunch™</span></a>
+    <ul class="nav-links">
+      <li><a href="../../">Dashboard</a></li>
+      <li><a href="../../countdown/">Countdown</a></li>
+      <li class="nav-item-tools">
+        <button type="button" class="nav-dd-btn" id="navToolsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="navToolsMenu" aria-current="page">Tools</button>
+        <ul class="nav-dd-menu" id="navToolsMenu" hidden>
+          <li><a href="../../classroom-tools/">Classroom tools</a></li>
+          <li><a href="../../classroom-tools/group-maker/">BunchMaker</a></li>
+          <li><a href="../../quiet-water/">Quiet Time</a></li>
+        </ul>
+      </li>
+      <li><a href="../../games/">Games</a></li>
+      <li><a href="../../settings/">Settings</a></li>
+    </ul>
+  </nav>
+</header>
+<script src="../../js/site-config.js?v=1"></script><script src="../../js/teacher-name.js?v=56"></script>
+<script src="../../js/nav-menu.js?v=46"></script>
+<script src="../../js/site-banner.js?v=56"></script>
+
+<main id="main" class="tools-main gm-main">
+  <div id="gmTeacher">
+    <div class="gm-top">
+      <div class="gm-title">
+        <p class="tool-crumb"><a href="../">← All tools</a></p>
+        <h1>BunchMaker</h1>
+        <p class="gm-tagline">Make fair groups in a few taps, then seat them on a map of your room.</p>
+      </div>
+      <div class="gm-actions">
+        <button type="button" class="tbtn gm-ibtn" id="undoBtn" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Undo</button>
+        <button type="button" class="tbtn gm-ibtn" id="setsBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6l2 2h8v12H4z"/></svg>Saved</button>
+        <button type="button" class="tbtn gm-ibtn" id="printBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>Print</button>
+        <button type="button" class="tbtn primary gm-ibtn" id="boardBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg>Present</button>
+      </div>
+    </div>
+
+    <div class="gm-tabs" role="tablist" aria-label="BunchMaker views">
+      <button type="button" class="gm-tab" role="tab" id="tabGroups" aria-controls="panelGroups" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="8" r="3"/><path d="M2 20c0-3 2-5 5-5s5 2 5 5M12 20c0-3 2-5 5-5s5 2 5 5"/></svg>Groups</button>
+      <button type="button" class="gm-tab" role="tab" id="tabMap" aria-controls="panelMap" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M6 7h5v3H6zM13 7h5v3h-5zM6 14h5v3H6zM13 14h5v3h-5z"/></svg>Room map</button>
+      <button type="button" class="gm-tab" role="tab" id="tabStations" aria-controls="panelStations" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 8 8M20 12l-2.5-2.2M20 12l2-2.6"/><circle cx="12" cy="12" r="2"/></svg>Stations</button>
+    </div>
+
+    <div class="gm-panel" role="tabpanel" id="panelGroups" aria-labelledby="tabGroups">
+      <div class="gm-layout">
+        <section class="stage gm-card gm-setup" aria-labelledby="setupH">
+          <h2 class="gm-h2" id="setupH"><span class="gm-stepnum" aria-hidden="true">1</span>Make groups</h2>
+          <div class="gm-field">
+            <label class="gm-lab" for="classSel">Class</label>
+            <select class="gm-in" id="classSel"></select>
+            <p class="gm-hint" id="classHint"></p>
+          </div>
+          <div class="gm-field" role="group" aria-labelledby="basisLab">
+            <span class="gm-lab" id="basisLab">Group by</span>
+            <div class="gm-seg" id="basisSeg">
+              <button type="button" class="tbtn" data-basis="reading" aria-pressed="true">Reading level</button>
+              <button type="button" class="tbtn" data-basis="math" aria-pressed="false">Math level</button>
+            </div>
+          </div>
+          <div class="gm-field" role="group" aria-labelledby="modeLab">
+            <span class="gm-lab" id="modeLab">Mix</span>
+            <div class="gm-seg" id="modeSeg">
+              <button type="button" class="tbtn" data-mode="similar" aria-pressed="true">Similar levels</button>
+              <button type="button" class="tbtn" data-mode="mixed" aria-pressed="false">Mixed levels</button>
+              <button type="button" class="tbtn" data-mode="random" aria-pressed="false">Random</button>
+            </div>
+            <p class="gm-hint" id="modeHint"></p>
+          </div>
+          <div class="gm-field" role="group" aria-labelledby="sizeLab">
+            <span class="gm-lab" id="sizeLab">How many</span>
+            <div class="gm-seg" id="bySeg">
+              <button type="button" class="tbtn" data-by="groups" aria-pressed="true">Number of groups</button>
+              <button type="button" class="tbtn" data-by="size" aria-pressed="false">Students per group</button>
+            </div>
+            <div class="gm-step">
+              <button type="button" class="tbtn gm-round" id="nMinus" aria-label="One less">−</button>
+              <input class="gm-in gm-num" id="nIn" type="number" inputmode="numeric" min="1" max="40" aria-labelledby="sizeLab nWord">
+              <button type="button" class="tbtn gm-round" id="nPlus" aria-label="One more">+</button>
+              <span class="gm-word" id="nWord">groups</span>
+            </div>
+            <p class="gm-hint" id="sizeHint"></p>
+          </div>
+          <button type="button" class="tbtn primary gm-make" id="makeBtn">Make groups</button>
+        </section>
+
+        <section class="stage gm-card gm-board" aria-labelledby="boardH">
+          <div class="gm-row">
+            <h2 class="gm-h2" id="boardH">Groups</h2>
+            <span class="gm-row-btns">
+              <span class="gm-saved" id="savedNote" role="status"></span>
+              <button type="button" class="tbtn" id="namesBtn">Name groups</button>
+              <button type="button" class="tbtn" id="saveBtn">Save</button>
+              <button type="button" class="tbtn" id="saveAsBtn">Save as new</button>
+            </span>
+          </div>
+          <div class="gm-warn" id="warnBox" role="alert" hidden></div>
+          <div class="gm-away" id="awayBox" hidden></div>
+          <p class="gm-hint gm-tip" id="boardHint">Drag a name to another group, or tap it for more choices. Locked groups and students stay put when you shuffle.</p>
+          <div class="gm-tray" id="tray" hidden></div>
+          <div class="gm-groups" id="groups"></div>
+        </section>
+
+        <section class="stage gm-card gm-students" aria-labelledby="studentsH">
+          <div class="gm-row">
+            <h2 class="gm-h2" id="studentsH"><span class="gm-stepnum" aria-hidden="true">2</span>Students</h2>
+            <span class="gm-row-btns">
+              <button type="button" class="tbtn" id="bulkBtn" aria-pressed="false">Choose several</button>
+              <button type="button" class="tbtn" id="levelsBtn">Level names</button>
+            </span>
+          </div>
+          <p class="gm-hint">Tap a name to set levels, who works well together, or mark them away today.</p>
+          <div class="gm-bulk" id="bulkBar" hidden>
+            <p class="gm-bulk-count" id="bulkCount" role="status">0 chosen</p>
+            <div class="gm-bulk-row">
+              <label class="gm-lab" for="bulkReading">Reading level</label>
+              <select class="gm-in" id="bulkReading"></select>
+              <button type="button" class="tbtn" id="bulkReadingGo">Set</button>
+            </div>
+            <div class="gm-bulk-row">
+              <label class="gm-lab" for="bulkMath">Math level</label>
+              <select class="gm-in" id="bulkMath"></select>
+              <button type="button" class="tbtn" id="bulkMathGo">Set</button>
+            </div>
+            <div class="gm-bulk-row">
+              <span class="gm-lab">Today</span>
+              <button type="button" class="tbtn" id="bulkAwayGo">Mark away</button>
+              <button type="button" class="tbtn" id="bulkHereGo">Mark here</button>
+            </div>
+            <div class="gm-bulk-row">
+              <button type="button" class="tbtn" id="bulkAll">Choose all</button>
+              <button type="button" class="tbtn" id="bulkNone">Choose none</button>
+            </div>
+          </div>
+          <ul class="gm-roster" id="roster" aria-labelledby="studentsH"></ul>
+        </section>
+      </div>
+    </div>
+
+    <div class="gm-panel" role="tabpanel" id="panelMap" aria-labelledby="tabMap" hidden>
+      <section class="stage gm-card gm-mapcard" aria-labelledby="mapH">
+        <div class="gm-row">
+          <h2 class="gm-h2" id="mapH">Room map</h2>
+          <div class="gm-mapmode" id="mapModeSeg" role="group" aria-label="What to do on the map">
+            <button type="button" class="tbtn" data-mm="desks" aria-pressed="false">Move desks</button>
+            <button type="button" class="tbtn" data-mm="seats" aria-pressed="true">Seat students</button>
+          </div>
+        </div>
+        <div class="gm-maptools" id="deskTools">
+          <span class="gm-lab gm-addlab">Add</span>
+          <button type="button" class="tbtn gm-add" data-add="single"><svg viewBox="0 0 28 20" aria-hidden="true" class="gm-mini"><rect x="7" y="4" width="14" height="12" rx="3"/></svg>One desk</button>
+          <button type="button" class="tbtn gm-add" data-add="pair"><svg viewBox="0 0 28 20" aria-hidden="true" class="gm-mini"><rect x="1" y="4" width="12" height="12" rx="3"/><rect x="15" y="4" width="12" height="12" rx="3"/></svg>Two desks</button>
+          <button type="button" class="tbtn gm-add" data-add="table4"><svg viewBox="0 0 28 20" aria-hidden="true" class="gm-mini"><rect x="4" y="0.5" width="9.5" height="9" rx="2.5"/><rect x="14.5" y="0.5" width="9.5" height="9" rx="2.5"/><rect x="4" y="10.5" width="9.5" height="9" rx="2.5"/><rect x="14.5" y="10.5" width="9.5" height="9" rx="2.5"/></svg>Table of 4</button>
+          <button type="button" class="tbtn gm-add" data-add="table6"><svg viewBox="0 0 28 20" aria-hidden="true" class="gm-mini"><rect x="0.5" y="0.5" width="8.5" height="9" rx="2.5"/><rect x="9.75" y="0.5" width="8.5" height="9" rx="2.5"/><rect x="19" y="0.5" width="8.5" height="9" rx="2.5"/><rect x="0.5" y="10.5" width="8.5" height="9" rx="2.5"/><rect x="9.75" y="10.5" width="8.5" height="9" rx="2.5"/><rect x="19" y="10.5" width="8.5" height="9" rx="2.5"/></svg>Table of 6</button>
+          <button type="button" class="tbtn gm-add" data-add="teacher"><svg viewBox="0 0 28 20" aria-hidden="true" class="gm-mini kt"><rect x="2" y="5" width="24" height="10" rx="3"/></svg>Teacher's desk</button>
+          <button type="button" class="tbtn" id="layoutBtn">Quick layouts</button>
+          <button type="button" class="tbtn warn" id="clearRoomBtn">Clear the room</button>
+        </div>
+        <div class="gm-maptools" id="seatTools">
+          <button type="button" class="tbtn primary" id="seatGroupsBtn">Seat by group</button>
+          <button type="button" class="tbtn" id="seatRandomBtn">Seat at random</button>
+          <button type="button" class="tbtn" id="clearSeatsBtn">Clear seats</button>
+          <button type="button" class="tbtn" id="mapSaveBtn">Save</button>
+        </div>
+        <div class="gm-deskbar" id="deskBar" hidden>
+          <span class="gm-lab" id="deskBarLab"></span>
+          <button type="button" class="tbtn" id="deskTurn">Turn</button>
+          <button type="button" class="tbtn" id="deskCopy">Copy</button>
+          <button type="button" class="tbtn warn" id="deskRemove">Remove</button>
+        </div>
+        <p class="gm-hint gm-tip" id="mapHint"></p>
+        <div class="gm-warn" id="mapWarn" role="alert" hidden></div>
+        <div class="gm-roomscroll" id="roomScroll">
+          <div class="gm-roomwrap">
+            <p class="gm-front"><span>Front of the room</span></p>
+            <div class="gm-room" id="room"></div>
+          </div>
+        </div>
+        <div class="gm-tray gm-seattray" id="seatTray" hidden></div>
+        <ul class="gm-legend" id="mapLegend" aria-label="Group colors"></ul>
+      </section>
+    </div>
+
+    <div class="gm-panel" role="tabpanel" id="panelStations" aria-labelledby="tabStations" hidden>
+      <div class="gm-layout gm-stlayout">
+        <section class="stage gm-card gm-stcard" aria-labelledby="stH">
+          <div class="gm-row">
+            <h2 class="gm-h2" id="stH"><span class="gm-stepnum" aria-hidden="true">1</span>Stations</h2>
+            <button type="button" class="tbtn" id="stSaveBtn">Save</button>
+          </div>
+          <p class="gm-hint gm-tip" id="stHint">One station for each group. The order of the list is the rotation: when time is up, every group moves to the next station, and the last station's group goes to the first.</p>
+          <p class="gm-empty" id="stEmpty" hidden></p>
+          <ol class="gm-stlist" id="stList" aria-label="Stations, in rotation order"></ol>
+          <div class="gm-maptools" id="stTools">
+            <button type="button" class="tbtn" id="stShuffleBtn">Shuffle who starts where</button>
+          </div>
+        </section>
+        <section class="stage gm-card gm-sttimer" aria-labelledby="stTimerH">
+          <h2 class="gm-h2" id="stTimerH"><span class="gm-stepnum" aria-hidden="true">2</span>Rotation timer</h2>
+          <p class="gm-stround" id="stRound">Rotation 1</p>
+          <p class="gm-stclock" id="stClock" role="timer" aria-label="Time left">10:00</p>
+          <p class="gm-ststatus" id="stStatus"></p>
+          <div class="gm-stbtns">
+            <button type="button" class="tbtn primary" id="stStart" aria-pressed="false">Start</button>
+            <button type="button" class="tbtn" id="stNext">Next rotation</button>
+            <button type="button" class="tbtn" id="stReset">Reset</button>
+          </div>
+          <div class="gm-field gm-stmins">
+            <span class="gm-lab" id="stMinsLab">Minutes for each rotation</span>
+            <div class="gm-stepper" role="group" aria-labelledby="stMinsLab">
+              <button type="button" class="tbtn gm-sq" id="stMinus" aria-label="One minute less">−</button>
+              <input class="gm-in" id="stMins" type="number" inputmode="numeric" min="1" max="60" value="10" aria-labelledby="stMinsLab">
+              <button type="button" class="tbtn gm-sq" id="stPlus" aria-label="One minute more">+</button>
+            </div>
+          </div>
+          <label class="gm-check"><input type="checkbox" id="stAuto"> Start the next rotation by itself</label>
+          <label class="gm-check"><input type="checkbox" id="stChime" checked> Gentle chime when time is up</label>
+        </section>
+      </div>
+    </div>
+
+    <div class="sb-modal gm-modal" id="dlg" hidden>
+      <div class="sb-dialog gm-dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+        <h2 id="dlgTitle"></h2>
+        <div class="gm-dlg-body" id="dlgBody"></div>
+        <div class="sb-dialog-btns" id="dlgBtns"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <p>ClassBunch™ · Free classroom tools · Only first names and last initials are used. When you are signed in, your groups and levels are saved to your account so they follow you. When you are signed out, they stay on this device. Present and the class print show names and group colors only. The room map is the same for all your classes; each class keeps its own seats. Who is away today is kept in this browser tab only and clears the next day.</p>
+  <nav class="legal-links" aria-label="Legal and help"><a href="../../privacy.html">Privacy Policy</a> <a href="../../terms.html">Terms of Use</a> <a href="../../accessibility.html">Accessibility</a> <a href="../../contact.html">Contact</a> <a href="../../contact.html#report">Report a Problem</a></nav>
+</footer>
+
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script src="../../js/tools-common.js?v=44"></script>
+<script src="../../js/usage.js?v=44"></script>
+<script src="../../js/classes.js?v=50"></script>
+<script src="group-maker-core.js?v=4"></script>
+<script src="group-maker-stations.js?v=1"></script>
+<script src="group-maker.js?v=4"></script>
+<script src="../../js/lava-float.js?v=60"></script>
+</body>
+</html>

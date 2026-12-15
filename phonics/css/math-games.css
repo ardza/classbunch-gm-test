@@ -1,0 +1,161 @@
+/* Claude Code, 2026-12-14: style refresh AREA 4: the frame only (back link pill, Start and other buttons with soft shadows, the blue focus ring with a white halo,
+   rounder win dialog). The game boards, art, questions and answers are unchanged. See HANDOFF-claude-refresh-area4.md. */
+/* Math games (Sandy's Slice Shop, Tug-of-War Math, Cactus Garden, Hour Hand Heights, Lily Pad Leap).
+   Shared look from Chalkboard's mockups. The game boards use their own light colors so text stays readable in every theme.
+   Every text is 16px or larger and every button is at least 44px. */
+.mg-main{max-width:112rem}
+.mg-card{--mg-ink:#0B2559;--mg-navy:#0B2559;--mg-red:#C62828;--mg-teal:#0B2559;--mg-teal-d:#0B2559;--mg-coral-d:#C62828;--mg-cream:#FFF9E8;--mg-tint:#E9EDF8;color:var(--mg-ink);background:var(--mg-cream);border:.25rem solid var(--mg-ink);border-radius:1.6rem;box-shadow:0 1px 2px rgba(11,37,89,.1),0 .5rem 1.2rem -.4rem rgba(11,37,89,.3);overflow:hidden}   /* AREA 4: a soft shadow (was a hard 0 .5rem 0 edge) */
+.mg-crumb{margin:0 0 .6rem;font-weight:800;font-size:1rem;line-height:1.2}
+.mg-crumb a{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.3rem 1rem;border-radius:999px;text-decoration:none;color:var(--ink);background:var(--card);border:.1rem solid var(--line);box-shadow:var(--tf-shadow);transition:background-color .15s}   /* the same back-link pill as the tools and word games */
+.mg-crumb a:hover{background:var(--teal-l);text-decoration:underline;text-underline-offset:.2rem}
+.mg-crumb a:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.14rem;box-shadow:0 0 0 .38rem #fff}
+
+/* ----- title screen ----- */
+.mg-title .mg-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:1.4rem;padding:1.6rem 1.8rem}
+.mg-tleft{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;min-width:0}
+.mg-eyebrow{margin:0;display:inline-flex;align-items:center;font-size:1rem;font-weight:900;color:#fff;background:var(--mg-teal);padding:.3rem .9rem;border-radius:999px;letter-spacing:.02em}
+.mg-h1{margin:0;font-size:clamp(2.4rem,5.6vw,4.6rem);line-height:1;font-weight:900;color:var(--mg-ink);letter-spacing:-.01em}
+.mg-h1 span{color:var(--mg-coral-d);display:block}
+.mg-howto{margin:0;font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.35;font-weight:700;max-width:38rem}
+.mg-h2{margin:.2rem 0 0;font-size:1.25rem;font-weight:900;color:var(--mg-teal-d)}
+.mg-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.mg-chip{font:inherit;font-size:1.1rem;font-weight:800;min-height:44px;padding:.3rem 1.05rem;border-radius:999px;background:#fff;color:var(--mg-teal-d);border:.18rem solid var(--mg-teal);cursor:pointer}
+.mg-chip:hover{background:var(--mg-tint)}
+.mg-chip[aria-pressed=true]{background:var(--mg-teal-d);color:#fff;border-color:var(--mg-teal-d)}
+.mg-chip[aria-pressed=true]::before{content:'✓ '}
+.mg-grade-pick{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.mg-grades{gap:.4rem}
+.mg-chip.mg-grade{min-width:44px;padding:.3rem .75rem;text-align:center}
+.mg-grade-note{font-weight:800;color:var(--mg-teal-d)}
+.mg-grade-hint{margin:0;font-size:1rem;font-weight:700;line-height:1.35;color:#3F3D55;max-width:36rem}
+.mg-best{display:inline-flex;align-items:center;line-height:1.5;margin:0;font-size:1.15rem;font-weight:900;color:var(--mg-ink);background:#FFF3C4;border:.18rem solid #E6B800;border-radius:999px;padding:.25rem 1rem;min-height:44px}
+.mg-best .tr{display:inline-flex;width:1.35rem;height:1.35rem;margin-right:.4rem;flex:0 0 auto}
+.mg-best .tr svg{width:100%;height:100%;display:block}
+.mg-best b{color:var(--mg-coral-d);margin-left:.35em}
+.mg-teams{display:inline-flex;align-items:center;gap:.7rem;background:#fff;border:.2rem solid var(--mg-teal);border-radius:999px;padding:.35rem .5rem .35rem 1.1rem;font-size:1.35rem;font-weight:900}
+.mg-teams output{min-width:1.4rem;text-align:center;font-size:1.6rem}
+.mg-step{width:48px;height:48px;border-radius:50%;border:0;background:var(--mg-teal);color:#fff;font:inherit;font-size:1.7rem;font-weight:900;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.mg-step:disabled{background:#A9B3CF;cursor:default}
+.mg-teams .mg-hint{font-size:1rem;font-weight:800;color:#3F3D55;padding-right:.6rem}
+.mg-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-size:1.35rem;font-weight:900;min-height:52px;padding:.4rem 1.6rem;border-radius:999px;border:0;background:var(--mg-red);color:#fff;box-shadow:0 .2rem .6rem -.15rem rgba(163,32,29,.65);cursor:pointer;transition:box-shadow .15s}
+.mg-btn:hover{filter:brightness(1.08);box-shadow:0 .3rem .8rem -.15rem rgba(163,32,29,.7)}
+.mg-btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+.mg-btn.alt{background:#fff;color:var(--mg-teal-d);border:.2rem solid var(--mg-teal);box-shadow:0 1px 2px #0F172A14}
+.mg-btn.alt:hover{background:var(--mg-tint);filter:none;box-shadow:0 .2rem .55rem -.1rem #0F172A2E}
+.mg-btn.lg{font-size:1.6rem;min-height:60px;padding:.5rem 2.2rem}
+/* focus ring after every button rule, so the white halo is never replaced by a button's own shadow */
+.mg-chip:focus-visible,.mg-btn:focus-visible,.mg-step:focus-visible,.mg-ans:focus-visible,.mg-top .mg-back:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.14rem;box-shadow:0 0 0 .38rem #fff}
+.mg-tart{border-radius:1.4rem;overflow:hidden;align-self:center;width:100%;max-width:34rem;justify-self:center;aspect-ratio:760/900;box-shadow:0 0 0 .4rem #fff}
+.mg-tart svg{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ----- play screen ----- */
+#vPlay[hidden],#vPick[hidden]{display:none}
+/* Play fills the remaining viewport, like the word games: the art scales down, the question and Next stay on screen. */
+#vPlay.mg-play{display:flex;flex-direction:column;height:calc(100vh - var(--hdrh,64px) - 1.6rem);height:calc(100dvh - var(--hdrh,64px) - 1.6rem);min-height:0;overflow:hidden}
+.page-mathgame[data-view=play] .site-footer{display:none}
+.page-mathgame[data-view=play] .tools-main{padding-bottom:.4rem;padding-top:.6rem}
+#vPlay.mg-play>.mg-card{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#vPlay.mg-play .mg-top,#vPlay.mg-play .mg-banner{flex:0 0 auto}
+#vPlay.mg-play .mg-stage{flex:1;min-height:0;overflow:hidden;align-items:stretch;grid-template-rows:minmax(0,1fr)}
+#vPlay.mg-play .mg-art{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#vPlay.mg-play .mg-art svg{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+#vPlay.mg-play .mg-panel{min-height:0;max-height:100%;overflow:auto}
+.mg-top{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;background:var(--mg-teal-d);color:#fff;padding:.6rem 1rem}
+.mg-top .mg-back{font:inherit;font-size:1.05rem;font-weight:900;min-height:44px;padding:.2rem .9rem;border-radius:999px;border:.16rem solid #fff;background:transparent;color:#fff;cursor:pointer}
+.mg-top .mg-back:hover{background:rgba(255,255,255,.15)}
+.mg-name{margin:0;font-size:clamp(1.3rem,2.2vw,1.9rem);font-weight:900;color:#fff;flex:1 1 auto}
+.mg-scores{display:flex;flex-wrap:wrap;gap:.5rem}
+.mg-score{--c:#0B2559;display:flex;align-items:center;gap:.5rem;background:#fff;color:var(--mg-ink);border:.25rem solid var(--c);border-radius:1rem;padding:.15rem .8rem .15rem .6rem;font-size:1.05rem;font-weight:900;min-height:44px;min-width:0;max-width:100%}
+.mg-score .nm{min-width:0;max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mg-score .dot{flex:0 0 auto;width:1rem;height:1rem;border-radius:50%;background:var(--c)}
+.mg-score b{font-size:1.7rem;line-height:1;color:var(--ct,var(--c));font-variant-numeric:tabular-nums}
+.mg-score.on{box-shadow:0 0 0 .2rem #FFC94A}
+.mg-top .mg-best{font-size:1.05rem;background:#FFD84D;border-color:#FFD84D}
+.mg-top .mg-best b{color:var(--mg-navy)}
+.mg-banner{--c:#0B2559;margin:0;display:block;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:.6rem;padding:.55rem 1.2rem;font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:900;color:var(--ct,var(--c));background:#fff;border-bottom:.2rem solid #EBD9BC}
+.mg-banner::before{content:'';display:inline-block;vertical-align:middle;margin-right:.6rem;width:1.1rem;height:1.1rem;border-radius:50%;background:var(--c)}
+.mg-banner.won{background:#FFD84D;color:var(--mg-navy);border-bottom-color:#E6B800}
+.mg-banner.won::before{width:1.5rem;height:1.5rem;border-radius:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 1.5l3 7.2 7.5.7-5.7 5 1.8 7.4L12 17.8 5.4 21.8l1.8-7.4-5.7-5 7.5-.7z' fill='%23E53935' stroke='%230B2559' stroke-width='1.6' stroke-linejoin='round'/></svg>") no-repeat center/contain}
+.mg-stage{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1rem;padding:1rem;align-items:center}
+.mg-art{min-width:0}
+.mg-art svg{display:block;width:100%;height:auto;max-height:100%}
+.mg-panel{background:#fff;border:.22rem solid var(--mg-ink);border-radius:1.3rem;padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.mg-q{margin:0;font-size:clamp(1.7rem,3.6vw,3.2rem);font-weight:900;line-height:1.15;color:var(--mg-ink);overflow-wrap:anywhere}
+.mg-q.small{font-size:clamp(1.3rem,2.4vw,2.1rem)}
+.mg-qlab{margin:0;font-size:1.15rem;font-weight:900;color:var(--mg-teal-d)}
+.mg-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.mg-ans{position:relative;font:inherit;font-size:clamp(1.5rem,3vw,2.6rem);font-weight:900;min-height:72px;padding:.3rem .5rem;border-radius:1rem;border:.22rem solid #D8C9A8;background:#FFFBF3;color:var(--mg-ink);box-shadow:0 .3rem 0 #D8C9A8;cursor:pointer;font-variant-numeric:tabular-nums}
+.mg-ans:hover:not(:disabled){border-color:var(--mg-teal)}
+.mg-ans:disabled{cursor:default}
+.mg-ans.right{background:var(--mg-teal);border-color:var(--mg-teal-d);color:#fff;box-shadow:0 .3rem 0 var(--mg-teal-d)}
+.mg-ans.right::after{content:'✓';position:absolute;top:-.6rem;right:-.5rem;width:2rem;height:2rem;border-radius:50%;background:#FFC94A;color:var(--mg-ink);font-size:1.2rem;display:flex;align-items:center;justify-content:center;border:.15rem solid var(--mg-ink)}
+.mg-ans.picked:not(.right){background:#FFE1DA;border-color:var(--mg-coral-d);color:var(--mg-ink)}
+.mg-panel>#nextBtn{align-self:flex-start}
+.mg-msg{margin:0;min-height:1.6em;font-size:clamp(1.15rem,2vw,1.6rem);font-weight:900;color:var(--mg-teal-d)}
+.mg-msg.miss{color:var(--mg-coral-d)}
+.mg-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.mg-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;margin:0 .1em;font-size:.82em}
+.mg-frac>span:first-child{border-bottom:.08em solid currentColor;padding:0 .12em .04em}
+.mg-frac>span:last-child{padding:.04em .12em 0}
+.mg-mixed{display:inline-flex;align-items:center;gap:.08em}
+
+/* ----- win dialog ----- */
+.mg-win{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(38,36,58,.6)}
+.mg-win[hidden]{display:none}
+.mg-wincard{max-width:36rem;width:100%;text-align:center;padding:1.6rem 1.4rem;border-radius:1.5rem;box-shadow:0 .6rem 1.6rem -.3rem rgba(11,37,89,.45)}
+.mg-wincard h2{margin:0 0 .4rem;font-size:clamp(2rem,4.4vw,3.2rem);font-weight:900;color:var(--mg-coral-d)}
+.mg-wincard p{margin:0 0 .5rem;font-size:1.35rem;font-weight:800}
+.mg-wincard .mg-row{justify-content:center;margin-top:1rem}
+
+@media (max-width:900px){
+  .mg-title .mg-card{grid-template-columns:1fr;padding:1.1rem}
+  .mg-tart{order:-1;aspect-ratio:760/560;max-width:none}
+  .mg-stage{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .mg-top{padding:.5rem .7rem}
+  .mg-answers{gap:.5rem}
+  .mg-teams{font-size:1.2rem;flex-wrap:wrap;border-radius:1.2rem}
+  .mg-best{border-radius:1rem}
+}
+@media (prefers-reduced-motion:reduce){.mg-card *{transition:none!important;animation:none!important}.mg-crumb a{transition:none}}
+
+
+@media (max-height:800px){
+  #vPlay.mg-play .mg-stage{gap:.6rem;padding:.6rem}
+  #vPlay.mg-play .mg-panel{padding:.7rem .9rem;gap:.5rem}
+  .mg-ans{min-height:52px}
+  .ps-frac{font-size:clamp(2rem,7vh,6.4rem)}
+  .nl-target{font-size:clamp(2rem,6vh,4.4rem)}
+}
+
+#vPlay.mg-play .tw-stage{grid-template-rows:minmax(0,1fr) auto}
+#vPlay.mg-play .nl-stage{grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch}
+#vPlay.mg-play .tw-stage .mg-art,#vPlay.mg-play .nl-stage .nl-scroll{min-height:0;max-height:100%}
+#vPlay.mg-play .nl-scroll,#vPlay.mg-play .nl-board{display:flex;align-items:center;justify-content:center;height:100%;max-height:100%}
+#vPlay.mg-play .nl-board{position:relative;width:auto;max-width:100%}
+#vPlay.mg-play .nl-board svg{width:auto;height:100%;max-width:100%;max-height:100%}
+
+/* ----- phones: nothing may collapse or get stuck. These games are made for a projector, so on a phone the page just scrolls
+   (the pizza no longer shrinks to a speck, and the top bar no longer keeps 14 rem free for the floating buttons). ----- */
+@media (max-width:700px){
+  body.page-mathgame.game-present{overflow:auto}
+  body.page-mathgame.game-present .tools-main.mg-main{height:auto;overflow:visible}
+  body.page-mathgame.game-present #vPlay.mg-play,
+  body.page-mathgame.game-present #vPlay.mg-play>.mg-card,
+  body.page-mathgame.game-present #vPlay.mg-play .mg-stage{height:auto;overflow:visible;flex:none;grid-template-rows:none}
+  body.page-mathgame.game-present #vPlay.mg-play .mg-art{display:block;min-height:0;overflow:visible}
+  body.page-mathgame.game-present #vPlay.mg-play .mg-art svg{width:100%;height:auto;max-height:none}
+  body.page-mathgame.game-present #vPlay.mg-play .mg-panel{max-height:none;overflow:visible}
+  body.page-mathgame.game-present #vPlay .mg-top{padding-right:.7rem}
+  body.page-mathgame.game-present #vPlay .mg-name{flex:1 0 100%;order:2}
+  body.page-mathgame.game-present #vPlay .mg-scores{order:3}
+  body.page-mathgame.game-present #vPlay .mg-top .mg-best{order:4}
+  /* Lily Pad Leap: the pond takes the page width (the stage is no longer a fixed height on a phone) */
+  #vPlay.mg-play .nl-scroll,#vPlay.mg-play .nl-board{height:auto;max-height:none;display:block}
+  #vPlay.mg-play .nl-board{width:100%}
+  #vPlay.mg-play .nl-board svg{width:100%;height:auto;max-height:none}
+}
+
+.mg-teams[hidden],.mg-who-note[hidden]{display:none}
+.mg-who-note{color:var(--mg-ink);max-width:40rem}

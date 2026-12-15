@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- Claude Code (Sparky), 2026-12-15: new tool, Phonics v1 (Sound Wall and Blending slides, one shared sound list). Console switch tool-phonics, starts Off and Free. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phonics · ClassBunch™</title>
+<meta name="robots" content="noindex, nofollow"><!--NOINDEX-->
+<meta name="description" content="A phonics sound wall and blending slides for the projector: tap a sound to hear it, then blend sounds into words.">
+<meta name="theme-color" content="#0B2559">
+<link rel="canonical" href="https://classbunch.com/classroom-tools/phonics/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassBunch™">
+<meta property="og:title" content="Phonics · ClassBunch™">
+<meta property="og:description" content="A phonics sound wall and blending slides for the projector: tap a sound to hear it, then blend sounds into words.">
+<meta property="og:url" content="https://classbunch.com/classroom-tools/phonics/">
+<meta property="og:image" content="https://classbunch.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script src="../../js/theme.js?v=54"></script>
+<link rel="stylesheet" href="../../css/site.css?v=74">
+<link rel="stylesheet" href="../../css/tools.css?v=59">
+<link rel="stylesheet" href="phonics.css?v=1">
+<link rel="stylesheet" href="../../css/refresh.css?v=4">
+</head>
+<body class="page-tool">
+<a class="skip" href="#main">Skip to the phonics tool</a>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span><span>ClassBunch™</span></a>
+    <ul class="nav-links">
+      <li><a href="../../">Dashboard</a></li>
+      <li><a href="../../countdown/">Countdown</a></li>
+      <li class="nav-item-tools">
+        <button type="button" class="nav-dd-btn" id="navToolsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="navToolsMenu" aria-current="page">Tools</button>
+        <ul class="nav-dd-menu" id="navToolsMenu" hidden>
+          <li><a href="../../classroom-tools/">Classroom tools</a></li>
+          <li><a href="../../classroom-tools/group-maker/">BunchMaker</a></li>
+          <li><a href="../../quiet-water/">Quiet Time</a></li>
+        </ul>
+      </li>
+      <li><a href="../../games/">Games</a></li>
+      <li><a href="../../settings/">Settings</a></li>
+    </ul>
+  </nav>
+</header>
+<script src="../../js/site-config.js?v=1"></script><script src="../../js/teacher-name.js?v=56"></script>
+<script src="../../js/nav-menu.js?v=46"></script>
+<script src="../../js/site-banner.js?v=56"></script>
+
+<main id="main" class="tools-main ph-page" data-mode="wall">
+  <div class="tool-head compact">
+    <div>
+      <p class="tool-crumb"><a href="../">← All tools</a></p>
+      <h1>Phonics</h1>
+    </div>
+    <div class="tool-actions">
+      <div class="ph-seg" role="group" aria-label="Mode">
+        <button type="button" class="tbtn" id="modeWall" aria-pressed="true">Sound Wall</button>
+        <button type="button" class="tbtn" id="modeBlend" aria-pressed="false">Blending</button>
+      </div>
+      <button type="button" class="tbtn primary" id="presentBtn" title="Present: big tiles for the projector (Esc to exit)">Present</button>
+    </div>
+  </div>
+
+  <section class="stage ph-stage" id="phStage" aria-label="Phonics">
+    <div class="ph-bar" id="phBar">
+      <button type="button" class="tbtn ph-chip ph-optbtn" id="optBtn" aria-expanded="true" aria-controls="phBar">Options</button>
+      <div class="ph-set ph-for-wall" role="group" aria-labelledby="showLab">
+        <span class="ph-lab" id="showLab">Show</span>
+        <span class="ph-groups" id="groupBtns"></span>
+      </div>
+      <div class="ph-set ph-for-wall" role="group" aria-labelledby="sizeLab">
+        <span class="ph-lab" id="sizeLab">Tile size</span>
+        <button type="button" class="tbtn ph-chip" data-size="s" aria-pressed="false">Small</button>
+        <button type="button" class="tbtn ph-chip" data-size="m" aria-pressed="true">Medium</button>
+        <button type="button" class="tbtn ph-chip" data-size="l" aria-pressed="false">Large</button>
+      </div>
+      <button type="button" class="tbtn ph-chip ph-for-wall" id="soundOnly" aria-pressed="false">Sound only</button>
+      <div class="ph-set ph-for-blend" role="group" aria-labelledby="levelLab">
+        <span class="ph-lab" id="levelLab">Skill</span>
+        <span class="ph-levels" id="levelBtns"></span>
+      </div>
+      <label class="ph-set ph-vol"><span class="ph-lab">Volume</span><input type="range" id="vol" min="0" max="100" step="5" value="80"></label>
+      <p class="ph-norec-sum" id="recSum" role="status"></p>
+    </div>
+
+    <div class="ph-view ph-wallview" id="wallView">
+      <div class="ph-kw" id="kwBar">
+        <div class="ph-kw-pic" id="kwPic" hidden></div>
+        <span class="ph-kw-letters" id="kwLetters" aria-hidden="true"></span>
+        <span class="ph-kw-word" id="kwWord">Tap a sound to hear it.</span>
+        <button type="button" class="tbtn ph-chip" id="kwSay" hidden>Say the keyword</button>
+      </div>
+      <div class="ph-wall" id="wall" aria-label="Sound wall"><p class="ph-msg">Loading the sounds…</p></div>
+    </div>
+
+    <div class="ph-view ph-blendview" id="blendView" hidden>
+      <p class="ph-wcount" id="wordCount"></p>
+      <div class="ph-slide">
+        <div class="ph-row" id="row" role="group" aria-label="Word tiles"></div>
+        <div class="ph-track" aria-hidden="true"><span class="ph-dot" id="dot"></span></div>
+      </div>
+      <div class="ph-blend-btns">
+        <button type="button" class="tbtn ph-big" id="backBtn">Back</button>
+        <button type="button" class="tbtn primary ph-big" id="blendBtn">Blend</button>
+        <button type="button" class="tbtn ph-big" id="nextBtn">Next</button>
+      </div>
+    </div>
+  </section>
+  <button type="button" class="tbtn exit-present ph-exit" id="phExit" hidden>Exit Present</button>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <p>ClassBunch™ · Free classroom tools · Phonics keeps nothing: no settings or words are saved, on this device or in your account.</p>
+  <nav class="legal-links" aria-label="Legal and help"><a href="../../privacy.html">Privacy Policy</a> <a href="../../terms.html">Terms of Use</a> <a href="../../accessibility.html">Accessibility</a> <a href="../../contact.html">Contact</a> <a href="../../contact.html#report">Report a Problem</a></nav>
+</footer>
+
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script src="../../js/tools-common.js?v=44"></script>
+<script src="../../js/usage.js?v=44"></script>
+<script src="phonics.js?v=1"></script>
+<script src="../../js/lava-float.js?v=60"></script>
+</body>
+</html>

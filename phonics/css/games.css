@@ -1,0 +1,227 @@
+/* Claude Code, 2026-12-14: style refresh AREA 4 (the Games page and the frame around every game): soft rounded panels, unit cards and dialogs,
+   no all-caps labels, a blue focus ring with a white halo, smaller shadows, and no 72px bottom-art room while a game is playing or presenting.
+   The play areas, art, rules and animations are unchanged. See HANDOFF-claude-refresh-area4.md. */
+/* Games (hub + Matching). Builds on site.css / tools.css and uses the site's theme variables. Big text on purpose: it is read from the back of a classroom. */
+/* the Games page: the 9th and 10th cards get their own color too (tools.css colors cards 2 to 8) */
+.page-games .tool-card:nth-child(9){--acc:#B4531C}.page-games .tool-card:nth-child(10){--acc:#0B6FA4}
+/* phones: a wider icon tile with less padding, so the letters inside the game icons stay 16px or more (tests/games-yellows.test.js) */
+@media (max-width:640px){.page-games .tool-card{grid-template-columns:88px 1fr}.page-games .tool-card .ico{padding:.3rem}}
+.mt-main{max-width:112rem}
+.mt-opts{display:flex;flex-direction:column;gap:.7rem;margin:.2rem 0 1rem;color:var(--ink);background:var(--card);border:.1rem solid var(--line);border-radius:1.25rem;box-shadow:var(--tf-shadow);padding:.9rem 1.1rem}
+.mt-optrow{display:flex;align-items:center;gap:.6rem 1rem;flex-wrap:wrap}
+.mt-lab{font-weight:900;font-size:1.3rem;min-width:11rem}
+.mt-grp{display:inline-flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.mt-opts .tbtn{font-size:1.25rem;min-height:3.2rem}
+.mt-optstack{align-items:flex-start}
+.mt-optstack .mt-opthint{flex-basis:100%}
+.mt-opthint{margin:0;font-size:1.15rem;font-weight:700;color:var(--muted);line-height:1.35;max-width:46rem}
+.mt-h2{margin:.2rem 0 .6rem;font-size:1.7rem;color:var(--on-bg-accent)}
+:root[data-theme=lava] .mt-h2{background:var(--hero-wash);display:inline-block;padding:.35rem .9rem;border-radius:999px;box-shadow:var(--tf-shadow)}
+.mt-units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(20rem,100%),1fr));gap:1rem}
+.mt-unit{--uc:var(--teal);display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.9rem;row-gap:.1rem;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:.1rem solid var(--line);border-radius:1.25rem;padding:.9rem 1.1rem;min-height:7.2rem;cursor:pointer;box-shadow:var(--tf-shadow);touch-action:manipulation;transition:border-color .15s,box-shadow .15s,transform .15s}
+.mt-unit:hover{border-color:var(--uc);box-shadow:0 0 0 .1rem var(--uc),var(--tf-shadow);transform:translateY(-.12rem)}
+.mt-unit:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.2rem;box-shadow:0 0 0 .44rem #fff}
+.mt-unit:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+.mt-unit .ui{font-size:2.6rem;line-height:1;grid-row:1/3;display:flex;align-items:center;justify-content:center;width:4.4rem;height:4.4rem;border-radius:.95rem;background:color-mix(in srgb,var(--uc) 14%,var(--card))}   /* the unit's color tints the icon tile (it used to be a thick left border) */
+.mt-unit .un{font-size:1.6rem;font-weight:900;line-height:1.15}
+.mt-unit .uc{grid-column:2;font-size:1.2rem;font-weight:800;color:var(--muted)}
+.mt-empty{font-size:1.3rem;font-weight:700;color:var(--muted)}
+.mt-unit.mt-new{--uc:#5B3FA8;border-style:dashed;border-width:.14rem;background:color-mix(in srgb,#5B3FA8 6%,var(--card))}
+
+/* playing */
+#vPlay{position:relative;display:flex;flex-direction:column;gap:.6rem;height:calc(100vh - var(--hdrh,64px) - 1.6rem);height:calc(100dvh - var(--hdrh,64px) - 1.6rem);min-height:26rem}
+#vPlay[hidden]{display:none}
+.page-match:has(#vPlay:not([hidden])) .site-footer{display:none}
+.page-match:has(#vPlay:not([hidden])) .tools-main{padding-bottom:.4rem;padding-top:.6rem}
+.mt-hud{display:flex;align-items:center;gap:.5rem 1rem;flex-wrap:wrap}
+.mt-name{margin:0;flex:1 1 12rem;font-size:clamp(1.5rem,2.6vw,2.3rem);line-height:1.05;color:var(--on-bg-accent);min-width:0}   /* the page's own title color, so it reads on dark themes (Winter) */
+:root[data-theme=lava] .mt-name{flex-grow:0;background:var(--hero-wash);padding:.25rem .9rem;border-radius:1rem}   /* on the lava, the title sits on the cream wash like the other Lava titles */
+.mt-stats{display:flex;gap:.6rem}
+.mt-stat{display:flex;flex-direction:column;align-items:center;min-width:6.2rem;color:var(--ink);background:var(--card);border:.1rem solid var(--line);border-radius:1rem;padding:.15rem .8rem}
+.mt-stat small{font-size:1rem;font-weight:800;color:var(--muted)}
+.mt-stat b{font-size:2rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.mt-hud .tbtn{font-size:1.25rem;min-height:3.2rem}
+.mt-teams{display:flex;gap:.6rem;flex-wrap:wrap}
+.mt-team{--tc:#555;flex:1 1 9rem;display:flex;align-items:center;gap:.6rem;background:var(--tc);color:#fff;border-radius:999px;padding:.3rem 1rem;border:.25rem solid transparent;opacity:.75;font-weight:900;font-size:1.35rem}
+.mt-team .ts{margin-left:auto;font-size:2rem;line-height:1.1;background:#ffffff33;border-radius:999px;padding:0 .7rem}
+.mt-team .tt{min-width:4.5rem;font-size:1.1rem}
+.mt-team.on{opacity:1;border-color:var(--ink);box-shadow:0 0 0 .2rem var(--card),0 .25rem .8rem #0004;transform:scale(1.03)}
+.mt-board{--cols:4;--rows:4;flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:.7rem}
+.mt-card{position:relative;padding:0;border:0;background:none;font:inherit;perspective:60rem;cursor:pointer;touch-action:manipulation;min-width:0;min-height:0;-webkit-tap-highlight-color:transparent}
+.mt-card:disabled{cursor:default;opacity:1}
+.mt-card .inner{position:absolute;inset:0;transition:transform .35s;transform-style:preserve-3d;display:block}
+.mt-card.open .inner{transform:rotateY(180deg)}
+.mt-card .face{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:1rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:.3rem .5rem;overflow:hidden;border:.2rem solid var(--ink)}
+.mt-card .back{background:repeating-linear-gradient(45deg,var(--teal) 0 .9rem,var(--teal-d) .9rem 1.8rem);box-shadow:0 .25rem 0 #0006}
+.mt-card .back .q{font-size:clamp(2rem,6vmin,4.4rem);font-weight:900;color:#fff;text-shadow:0 .1rem 0 #0006}
+.mt-card:hover:not(.open) .back{filter:brightness(1.12)}
+.mt-card:focus-visible{outline:.3rem solid var(--ink);outline-offset:.2rem;border-radius:1rem}
+.mt-card .front{transform:rotateY(180deg);font-weight:900;line-height:1.12;color:#1c1a2e;overflow-wrap:normal}
+.mt-card .front.term{background:#DCEBFF;border-color:#1E5BC6}
+.mt-card .front.def{background:#FFF0C2;border-color:#A15C00;font-weight:800}
+.mt-card .front .ft{display:block;max-width:100%}
+.mt-card.matched .front{border-color:var(--tc,#2E7D32);box-shadow:0 0 0 .35rem var(--tc,#2E7D32)}
+.mt-card.matched .front::after{content:'✓';position:absolute;right:.5rem;top:.2rem;font-size:1.6rem;color:var(--tc,#2E7D32);font-weight:900}
+.mt-card.matched{animation:mt-pop .4s}
+@keyframes mt-pop{50%{transform:scale(1.06)}}
+.mt-win{position:fixed;inset:0;z-index:60;background:#0a1a2acc;display:flex;align-items:center;justify-content:center;padding:1rem;overflow:hidden}
+.mt-win[hidden]{display:none}
+.mt-wincard{--tc:var(--teal);position:relative;color:var(--ink);background:var(--card);border:.25rem solid var(--tc);border-radius:1.5rem;padding:1.6rem 2.4rem 2rem;text-align:center;max-width:44rem;width:100%;box-shadow:0 .6rem 1.6rem -.3rem #0008}
+.mt-wincard h2{margin:0;font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;color:var(--tc)}
+.mt-wincard p{margin:.6rem 0 1rem;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800}
+.mt-winbtns{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+.mt-winbtns .tbtn{font-size:1.35rem;min-height:3.4rem}
+.mt-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.mt-confetti span{position:absolute;top:-1.5rem;width:.9rem;height:1.5rem;border-radius:.15rem;animation:mt-fall 3s linear infinite}
+@keyframes mt-fall{to{top:105%;margin-left:3rem;filter:hue-rotate(60deg)}}
+
+/* editor */
+.mt-editor{display:grid;grid-template-columns:minmax(15rem,22rem) 1fr;gap:1rem;align-items:start}
+.mt-edside{display:flex;flex-direction:column;gap:.6rem;color:var(--ink);background:var(--card);border:.1rem solid var(--line);border-radius:1.25rem;box-shadow:var(--tf-shadow);padding:.8rem}
+.mt-edlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.35rem;max-height:60vh;overflow:auto}
+.mt-edit-unit{width:100%;text-align:left;font:inherit;font-size:1.2rem;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,var(--card));border:.1rem solid var(--line);border-radius:.9rem;padding:.55rem .8rem;cursor:pointer;min-height:3rem}   /* a light tint of the card (was the page background, dark in Winter and Lava) */
+.mt-edit-unit:hover{border-color:var(--teal)}
+.mt-edit-unit:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.14rem;box-shadow:0 0 0 .38rem #fff}
+.mt-edit-unit small{color:var(--muted);font-size:1rem}
+.mt-edit-unit[aria-current=true]{background:var(--teal);color:#fff;border-color:var(--teal-d)}
+.mt-edit-unit[aria-current=true] small{color:#fff}
+.mt-edmain{color:var(--ink);background:var(--card);border:.1rem solid var(--line);border-radius:1.25rem;box-shadow:var(--tf-shadow);padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.8rem}
+.mt-field{display:flex;flex-direction:column;gap:.3rem;font-weight:800;font-size:1.2rem}
+.mt-field input,.mt-field textarea{font:inherit;font-size:1.4rem;font-weight:700;color:var(--ink);background:color-mix(in srgb,var(--ink) 3%,var(--card));border:.14rem solid var(--line);border-radius:.9rem;padding:.55rem .8rem;width:100%;box-sizing:border-box}
+.mt-field textarea{line-height:1.4;resize:vertical;min-height:14rem}
+.mt-field input:focus-visible,.mt-field textarea:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.1rem;border-color:var(--teal)}
+.mt-field code{background:var(--sun-l);border-radius:.3rem;padding:0 .3rem;font-size:1.1rem}
+.mt-count{margin:0;font-size:1.25rem;font-weight:800;color:var(--teal-d)}
+.mt-warn{margin:0;font-size:1.2rem;font-weight:800;color:var(--coral)}
+.mt-edbtns,.mt-edall{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.mt-edall{border-top:.12rem dashed var(--line);padding-top:.8rem}
+.mt-confirm{display:inline-flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-weight:800;font-size:1.2rem}
+.mt-edmain .tbtn,.mt-edside .tbtn{font-size:1.2rem;min-height:3rem}
+@media (max-width:760px){.mt-editor{grid-template-columns:1fr}.mt-edlist{max-height:14rem}.mt-lab{min-width:0;flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){.mt-card .inner{transition:none}.mt-card.matched{animation:none}.mt-confetti{display:none}.mt-unit{transition:none}.mt-unit:hover{transform:none}}
+
+/* ----- shared large play controls ----- */
+.tbtn.lg{font-size:1.45rem;min-height:3.8rem;padding:.55rem 1.3rem}
+.tbtn.yes{background:#2E7D32;color:#fff;border-color:#1B5E20}
+.page-games[data-view=play] .site-footer{display:none}
+.page-games[data-view=play] .tools-main{padding-bottom:.4rem;padding-top:.6rem}
+
+/* Password */
+.page-password .mt-teams{flex-shrink:0;margin:0 0 .55rem}
+.pw-stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding-top:.15rem}
+@media (max-width:600px){
+  .pw-stage{justify-content:flex-start;padding:.4rem 0 1rem}
+}
+.pw-ready{text-align:center;max-width:52rem;color:var(--ink);background:var(--card);border:.18rem dashed var(--line);border-radius:1.5rem;padding:1.4rem 1.8rem}
+.pw-ready.pw-handoff{border-style:solid;border-color:var(--teal);box-shadow:var(--tf-shadow)}
+.pw-kicker{margin:0;font-size:1.25rem;font-weight:800;color:var(--muted)}
+.pw-teamline{margin:.4rem 0 .6rem;font-size:clamp(2.2rem,6vw,4.2rem);font-weight:900;line-height:1.05}
+.pw-help{margin:0;font-size:1.35rem;font-weight:700;line-height:1.35}
+.pw-card{min-height:min(42vh,22rem);width:min(90vw,56rem);display:flex;align-items:center;justify-content:center;text-align:center;background:#DCEBFF;border:.28rem solid #1E5BC6;border-radius:1.6rem;padding:1.2rem 1.5rem;font-weight:900;font-size:clamp(2.6rem,9vw,6.5rem);line-height:1.1;color:#1c1a2e;overflow-wrap:break-word}
+.pw-card.on{background:#FFF0C2;border-color:#A15C00}
+.pw-actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center}
+
+/* Hangman */
+.hg-stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(9rem,18rem) 1fr;gap:1rem;align-items:stretch}
+.hg-art{width:100%;height:auto;max-height:min(48vh,22rem);color:var(--ink);margin:auto}
+.hg-main{display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.hg-hint,.sc-stage .hg-hint{margin:0;font-size:clamp(1.35rem,2.8vw,2rem);font-weight:800;color:var(--teal-d)}
+.hg-mask{display:flex;flex-wrap:wrap;gap:.35rem .5rem;justify-content:center}
+.hg-ch{display:inline-flex;align-items:center;justify-content:center;min-width:1.7rem;min-height:2.6rem;padding:0 .15rem;border-bottom:.28rem solid var(--ink);font-size:clamp(1.8rem,5vw,3.4rem);font-weight:900;line-height:1}
+.hg-ch.hg-sp{border-bottom-color:transparent;min-width:.6rem}
+.hg-ch.miss{color:var(--coral)}
+.hg-status{margin:0;font-size:1.3rem;font-weight:800}
+.hg-pad{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:.35rem}
+.hg-key{font:inherit;font-size:1.35rem;font-weight:900;min-height:3rem;border:.14rem solid var(--line);border-radius:.7rem;background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.hg-key:hover:not(:disabled){border-color:var(--teal)}
+.hg-key.hit{background:#E3F5E4;border-color:#2E7D32;color:#1B5E20}
+.hg-key.miss{background:#FBE4E0;border-color:#B83A25;color:#8A2416;opacity:.85}
+.hg-key:disabled{cursor:default}
+@media (max-width:760px){.hg-stage{grid-template-columns:1fr}.hg-pad{grid-template-columns:repeat(9,minmax(0,1fr))}.hg-art{max-height:10rem}}
+
+/* Scramble */
+.sc-stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem}
+.sc-answer,.sc-pool{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.sc-slot,.sc-tile{font:inherit;font-size:clamp(1.6rem,4vw,2.8rem);font-weight:900;min-width:2.6rem;min-height:3.4rem;padding:.1rem .45rem;border:.16rem solid var(--ink);border-radius:.8rem;background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.sc-slot{min-width:2.8rem;min-height:3.8rem;background:#F4F1EA;border-style:dashed}
+.sc-slot.filled{background:#DCEBFF;border-style:solid;border-color:#1E5BC6}
+.sc-slot.ok{background:#E3F5E4;border-color:#2E7D32}
+.sc-tile:disabled{opacity:.25;cursor:default}
+
+.define-status{margin:.2rem 0 0;font-size:1.05rem;font-weight:700;color:var(--muted)}
+.define-status[data-define=busy]{color:var(--teal-d)}
+.define-lookup{margin:.15rem 0 .35rem;padding:.25rem 0;min-height:44px;border:0;background:none;color:var(--teal-d);font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:.15em}
+.define-lookup:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.15rem;box-shadow:0 0 0 .38rem #fff}
+
+/* ----- Present-style play (all games): hide site chrome, fill the screen. Page layout only (no Fullscreen API). ----- */
+body.game-present{overflow:hidden}
+body.game-present .site-header,body.game-present .site-footer{display:none!important}
+body.game-present .tools-main,body.game-present .mg-main,body.game-present .mt-main{padding:0;max-width:none;height:100vh;height:100dvh;overflow:hidden}
+body.game-present #vPlay{height:100%;min-height:0}
+body.game-present #vPlay .mt-hud,body.game-present #vPlay .mg-top{padding-right:14rem} /* room for Present + Exit */
+/* Playing a game, or the math games' Present mode: no 72px bottom-art room (css/site.css) and no bottom art, so the game fits exactly one screen.
+   Normal pages keep the room. html.cb-band (Western, Ocean) adds the room back, so this rule is one step more specific. */
+html body.page-games:is(.game-present,.mg-present){padding-bottom:0}
+html body.page-games:is(.game-present,.mg-present)::after{display:none}
+body.game-present > .sr{position:fixed;top:0;left:0}   /* the screen-reader line never adds a pixel of scrolling (math-games-present.css does the same for .mg-present) */
+html.ma-acc-gated body.game-present .site-header,
+html.ma-off-page body.game-present .site-header,
+html.ma-prem-page body.game-present .site-header{display:block!important}
+html.ma-acc-gated body.game-present,
+html.ma-off-page body.game-present,
+html.ma-prem-page body.game-present{overflow:auto}
+.game-present-chrome{position:fixed;top:12px;right:12px;z-index:70;display:flex;gap:8px;align-items:center}
+body:not(.game-present) .game-present-chrome,.game-present-chrome[hidden]{display:none!important}
+.game-present-chrome .game-exit,.game-present-chrome .game-full{
+  position:static;opacity:1;right:auto;bottom:auto;z-index:auto;
+  font:800 1.05rem/1.2 var(--font,Inter,system-ui,sans-serif);letter-spacing:0;text-transform:none;min-height:48px;min-width:44px;padding:.3rem 1.2rem;border-radius:999px;border:.18rem solid #fff;background:#0B2559;color:#fff;cursor:pointer;box-shadow:0 0 0 .14rem #0B2559,0 .2rem .5rem rgba(11,37,89,.3)
+}
+.game-present-chrome .game-full{background:#fff;color:#0B2559;border-color:#0B2559}
+.game-present-chrome .game-exit:hover,.game-present-chrome .game-full:hover{filter:brightness(1.08)}
+.game-present-chrome .game-exit:focus-visible,.game-present-chrome .game-full:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.14rem;box-shadow:0 0 0 .38rem #fff}
+/* ?edit=1 while the plan check is out (games-common.js planWait) */
+html.gx-edit-link #vPick{visibility:hidden}
+.gx-plan-wait{font-size:1.25rem;font-weight:700;text-align:center;margin:2.5rem auto;padding:1rem}
+.gx-plan-wait p{margin:0 0 1rem}
+.gx-plan-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;box-sizing:border-box;padding:.3rem 1rem;border-radius:999px;font-size:1.1rem;font-weight:800;text-decoration:none;color:var(--ink);background:var(--card);border:.1rem solid var(--line);box-shadow:var(--tf-shadow)}
+.gx-plan-back:hover{background:var(--teal-l);text-decoration:underline;text-underline-offset:.2rem}
+.gx-plan-back:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.14rem;box-shadow:0 0 0 .38rem #fff}
+
+/* No teams: the student picker moment and the setup note (js/game-picker.js). The name is big enough to read from the back of the room. */
+.gp-moment{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:1.5rem;background:rgba(11,37,89,.96);color:#fff;font-family:var(--font,"Inter","Nunito Sans",system-ui,sans-serif)}
+.gp-card{max-width:min(70rem,96vw);text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.gp-lead{margin:0;font-size:clamp(1.4rem,3vw,2.2rem);font-weight:800;color:#FFD84D}
+.gp-name{margin:0;min-height:1.15em;font-size:clamp(3.4rem,11vw,9rem);font-weight:900;line-height:1.1;color:#FFF9E8;overflow-wrap:anywhere}
+.gp-moment.set .gp-name{animation:gpPop .5s ease 1}
+@keyframes gpPop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.gp-moment.set .gp-name{animation:none}}
+.gp-sub{margin:0;min-height:1.4em;font-size:clamp(1.15rem,2vw,1.6rem);font-weight:700}
+.gp-go{font:inherit;font-size:clamp(1.4rem,2.4vw,2rem);font-weight:900;min-height:64px;padding:.4rem 2.4rem;border-radius:999px;border:.2rem solid #fff;background:#C62828;color:#fff;cursor:pointer;box-shadow:0 .25rem .7rem rgba(0,0,0,.3)}
+.gp-go:disabled{opacity:.55;cursor:default}
+.gp-go:focus-visible{outline:.3rem solid #FFD84D;outline-offset:.2rem}
+/* the wheel moment is fully opaque: the game behind already names the student, which would spoil the spin */
+#gpMoment.gp-wheel-on{background:#0B2559}
+.gp-card.gp-with-wheel{max-width:min(112rem,96vw);width:100%;display:grid;grid-template-columns:1fr;justify-items:center;gap:clamp(.6rem,2vh,1.4rem)}
+.gp-card.gp-with-wheel.gp-land{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(1.2rem,3vw,3rem)}
+.gp-info{min-width:0;width:100%;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.gp-wheelbox{position:relative;display:flex;align-items:center;justify-content:center}
+.gp-wheel{display:block;border-radius:50%;filter:drop-shadow(0 .5rem 1rem rgba(0,0,0,.35))}
+.gp-with-wheel .gp-name{font-size:clamp(2.6rem,min(6.4vw,11vh),7rem)}
+.gp-with-wheel .gp-name.long{font-size:clamp(2.2rem,min(4.8vw,9vh),5.4rem)}
+.gp-with-wheel .gp-name.xlong{font-size:clamp(2rem,min(3.4vw,7vh),3.8rem)}
+.gp-moment:not(.set) .gp-with-wheel .gp-name{color:#FFD84D}
+.gp-note{margin:.4rem 0 0;font-size:1.1rem;font-weight:700;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem}
+.gp-note .gp-text{margin:0;flex:1 1 100%}
+.gp-label{font-weight:800}
+.gp-select{font:inherit;font-size:1.05rem;font-weight:700;min-height:44px;padding:.2rem .6rem;border-radius:.9rem;border:.15rem solid currentColor;background:#fff;color:#0B2559}
+.gp-link{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;margin:.2rem 0;border:.15rem solid currentColor;border-radius:999px;color:inherit;font-weight:900;text-decoration:none}
+.gp-link:hover{background:color-mix(in srgb,currentColor 12%,transparent)}   /* a tint of the text color, so it reads on light and dark themes */
+.gp-link:focus-visible,.gp-select:focus-visible{outline:.22rem solid #1B4FD8;outline-offset:.14rem;box-shadow:0 0 0 .38rem #fff}
+.mt-who-note{margin:.2rem 0 .8rem}
+.mt-who-note[hidden]{display:none}
+/* Lava: the class-list note sits straight on the dark lava background, so give it the same cream wash as .mt-h2 and dark ink. */
+:root[data-theme=lava] .gp-note{width:fit-content;max-width:100%;padding:.45rem .9rem .55rem;background:var(--hero-wash);color:var(--ink);border-radius:1rem;box-shadow:var(--tf-shadow)}
+.mt-team.mt-student{flex:0 1 auto;min-width:0;max-width:calc(100% - .5rem);transform:none}
+.mt-student .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gp-name.long{font-size:clamp(2.6rem,min(7.5vw,12vh),6.5rem)}
+.gp-name.xlong{font-size:clamp(2rem,min(5vw,8vh),4.5rem)}
