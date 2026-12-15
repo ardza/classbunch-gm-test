@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Countdown · ClassBunch™</title>
+<meta name="robots" content="noindex, nofollow"><!--NOINDEX-->
+<meta name="description" content="How many days until the last day of school and the next break? Big countdown numbers for Cajon Valley Union School District, 2026-27, with the official calendar source.">
+<meta name="theme-color" content="#0B2559">
+<link rel="canonical" href="https://classbunch.com/countdown/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassBunch™">
+<meta property="og:title" content="Countdown · ClassBunch™">
+<meta property="og:description" content="Days until the last day of school and the next break, for Cajon Valley Union School District.">
+<meta property="og:url" content="https://classbunch.com/countdown/">
+<meta property="og:image" content="https://classbunch.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script src="../js/theme.js?v=54"></script>
+<link rel="stylesheet" href="../css/site.css?v=73">
+<link rel="stylesheet" href="../css/refresh.css?v=3">
+</head>
+<body class="page-countdown">
+<a class="skip" href="#main">Skip to the countdown</a>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span><span>ClassBunch™</span></a>
+    <ul class="nav-links">
+      <li><a href="../">Dashboard</a></li>
+      <li><a href="./" aria-current="page">Countdown</a></li>
+      <li class="nav-item-tools">
+        <button type="button" class="nav-dd-btn" id="navToolsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="navToolsMenu">Tools</button>
+        <ul class="nav-dd-menu" id="navToolsMenu" hidden>
+          <li><a href="../classroom-tools/">Classroom tools</a></li>
+          <li><a href="../classroom-tools/group-maker/">BunchMaker</a></li>
+          <li><a href="../quiet-water/">Quiet Time</a></li>
+        </ul>
+      </li>
+      <li><a href="../games/">Games</a></li>
+      <li><a href="../settings/">Settings</a></li>
+    </ul>
+  </nav>
+</header>
+<script src="../js/site-config.js?v=1"></script><script src="../js/teacher-name.js?v=56"></script>
+<script src="../js/nav-menu.js?v=46"></script>
+<script src="../js/site-banner.js?v=55"></script>
+<script src="../js/district.js?v=44"></script>
+
+<main id="main" class="cdp">
+  <div class="cdp-hero">
+    <h1>Countdown</h1>
+    <p class="cdp-sub" id="cdpSub">Cajon Valley Union School District · El Cajon, California</p>
+    <p class="cdp-today" id="cdpToday"></p>
+  </div>
+  <noscript><p class="noscript">The countdown needs JavaScript turned on.</p></noscript>
+
+  <section aria-labelledby="h-big" class="cdp-big"><h2 class="sr" id="h-big">The big numbers</h2><div class="cd-blocks cdp-blocks" id="bigBlocks"></div></section>
+
+  <section class="cdp-card" aria-labelledby="h-progress"><h2 id="h-progress">This school year</h2><div id="progress"></div></section>
+
+  <section class="cdp-card" aria-labelledby="h-breaks">
+    <h2 id="h-breaks">All breaks</h2>
+    <fieldset class="cdp-target"><legend>Count the break down to</legend>
+      <label class="check"><input type="radio" name="target" value="lastDay" checked><span>the last school day before it (“Break starts after Fri Dec 18”)</span></label>
+      <label class="check"><input type="radio" name="target" value="firstOff"><span>the first day off (“Break starts Mon Dec 21”)</span></label>
+    </fieldset>
+    <ul class="cdp-list" id="breaksList"></ul>
+  </section>
+
+  <section class="cdp-card" aria-labelledby="h-days"><h2 id="h-days">Other days off coming up</h2><ul class="cdp-list" id="holidaysList"></ul></section>
+
+  <section class="cdp-card" aria-labelledby="h-mine">
+    <h2 id="h-mine">My countdowns</h2>
+    <p class="hint">Add your own countdowns, like a field trip or a birthday. You can show any of them on the dashboard’s Countdown card. When you are signed in, they are saved to your account so they follow you. When you are signed out, they stay on this device. Tick “No school” for a make-up day or any day the class is out, and it is left out of the school-day counts.</p>
+    <div class="cd-blocks cdp-blocks" id="mineBlocks" hidden></div>
+    <ul class="cdp-list" id="mineList"></ul>
+    <form class="cdp-form" id="mineForm" autocomplete="off">
+      <label class="field"><span>Name</span><input type="text" id="mineName" maxlength="60" placeholder="Field trip" required></label>
+      <label class="field"><span>Date</span><input type="date" id="mineDate" required></label>
+      <label class="check"><input type="checkbox" id="mineOff"><span>No school that day</span></label>
+      <button type="submit" class="btn primary">Add countdown</button>
+    </form>
+    <p class="panel-note" id="mineNote" role="status"></p>
+  </section>
+
+  <section class="cdp-card" aria-labelledby="h-edit">
+    <div class="cdp-row"><h2 id="h-edit">Fix a date</h2><button type="button" class="btn" id="editToggle" aria-expanded="false" aria-controls="editDates">Edit dates</button></div>
+    <p class="hint">If the district changes a date, correct it here. Your changes are saved with your other settings (to your account if you are signed in, or on this device if you are signed out) and are marked “edited.” The district’s original date is always one click away. (The data file for the whole site is <code>js/calendar-data.js</code>.)</p>
+    <div id="editDates" hidden></div>
+  </section>
+
+  <section class="cdp-card cdp-source" aria-labelledby="h-source">
+    <h2 id="h-source">Where these dates come from</h2>
+    <p id="sourceText"></p>
+    <h3>How the numbers are counted</h3>
+    <ul>
+      <li><strong>Big number = calendar days</strong> from today (Pacific time) to the date shown, counting every day including weekends. On the day itself it says “Today!”.</li>
+      <li><strong>Small number = school days</strong> still to come, <em>not counting today</em>: Monday to Friday, skipping the district’s days off and breaks.</li>
+      <li>A break counts down to the <strong>last school day before it</strong> (“Break starts after Fri Dec 18”) unless you switch it above to the first day off. After a break starts, the card shows when school starts again and moves on to the next break by itself.</li>
+      <li id="minDayNote">Every Monday is a minimum day for all students, and the last day of school is a minimum day. That does not change the counting.</li>
+    </ul>
+    <p class="hint" id="changeNote"></p>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <p>ClassBunch™ · Free classroom tools · When you are signed in, what you type here is saved to your account so it follows you. When you are signed out, it stays on this device. Dates are the district’s; please confirm with the school if something looks off.</p>
+  <nav class="legal-links" aria-label="Legal and help"><a href="../privacy.html">Privacy Policy</a> <a href="../terms.html">Terms of Use</a> <a href="../accessibility.html">Accessibility</a> <a href="../contact.html">Contact</a> <a href="../contact.html#report">Report a Problem</a></nav>
+</footer>
+
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script src="../js/calendar-data.js?v=44"></script>
+<script src="../js/countdown-core.js?v=44"></script>
+<script src="../js/countdown-view.js?v=44"></script>
+<script src="../js/countdown-page.js?v=51"></script>
+<script src="../js/season.js?v=53"></script>
+</body>
+</html>

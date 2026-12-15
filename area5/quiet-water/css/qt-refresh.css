@@ -1,0 +1,129 @@
+/* css/qt-refresh.css
+   Author: Judge, 2026-12-14 (branch judge/area5-quiet-time-1214). Site-wide style refresh, AREA 5: the Quiet Time menu (Units / Fun chooser),
+   the Unit Library, the Settings panel (and the dialogs that share its look) and the Quiet Time nav and footer. Option A "Big-tile gallery" (Zach, Dec 14 2026).
+   Loads AFTER css/style.css and only restyles (same pattern as css/refresh.css): layout, positions and behavior stay in style.css. Delete this file
+   (and its <link> in index.html) to go back to the old look. The --q- variables hold each site theme's real values from css/site.css (the Quiet Time
+   page does not load site.css or refresh.css); js/qt-theme.js sets html[data-theme] from the same saved theme the rest of the site uses.
+   Rules: text 16px or more, taps 44px or more, no all-caps, visible focus, all colors come from the --q- theme variables. */
+@font-face{font-family:"Nunito Sans";font-style:normal;font-weight:800;font-display:swap;src:url(../../fonts/nunito-sans-800.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 800;font-display:swap;src:url(../../fonts/inter-var.woff2) format("woff2")}
+
+/* ---------- theme values (Default is the base; the 7 others override) ---------- */
+html:root{--q-bg:#FFF9E8;--q-g1:#FFF1C2;--q-g2:#E3E8FF;--q-on-bg:#0B2559;--q-on-bg-m:#4A5675;--q-hdr:#FFF9E8;--q-on-hdr:#0B2559;--q-card:#FFFFFF;--q-ink:#0B2559;--q-muted:#4A5675;--q-line:#E6DFCC;--q-teal-l:#E3E8FF;--q-accent:#0B2559;--q-panel:#FFF9E8;--q-c2:#6B2D8A;--q-c3:#C62828;--q-c4:#2C7A43;--q-sun:#FFD84D;--q-foot-bg:#FFF9E8;--q-foot-ink:#4A5675;--q-foot-link:#0B2559;--q-halo:transparent;
+  --q-focus:#1B4FD8;--q-font:"Inter",system-ui,sans-serif;--q-head:"Nunito Sans","Inter",system-ui,sans-serif;--q-shadow-s:0 1px 2px #0F172A14,0 .45rem 1.1rem -.35rem #0F172A30}
+html:root[data-theme=fall]{--q-bg:#FFF3E3;--q-g1:#FFD39A;--q-g2:#F4C2A1;--q-on-bg:#2E1F14;--q-on-bg-m:#5E4B3C;--q-hdr:#FFF8EE;--q-on-hdr:#2E1F14;--q-card:#FFFDF8;--q-ink:#2E1F14;--q-muted:#5E4B3C;--q-line:#E8CBA5;--q-teal-l:#FBE3CC;--q-accent:#6F3209;--q-panel:#FFF3E3;--q-c2:#A32A1C;--q-c3:#9A4A12;--q-c4:#FFC24B;--q-sun:#FFC24B;--q-foot-bg:#FFF3E3;--q-foot-ink:#5E4B3C;--q-foot-link:#6F3209;--q-halo:transparent}
+html:root[data-theme=winter]{--q-bg:#15233A;--q-g1:#2C4A72;--q-g2:#1A1F3A;--q-on-bg:#E8F2FF;--q-on-bg-m:#C5D4E8;--q-hdr:#15233A;--q-on-hdr:#E8F2FF;--q-card:#FFFFFF;--q-ink:#14233A;--q-muted:#4A5C73;--q-line:#C5D6E8;--q-teal-l:#DCEBFA;--q-accent:#1A4E86;--q-panel:#DCEBFA;--q-c2:#C4335A;--q-c3:#2E6EB0;--q-c4:#CDE6FF;--q-sun:#CDE6FF;--q-foot-bg:#15233A;--q-foot-ink:#C5D4E8;--q-foot-link:#9EC9F0;--q-halo:#fff}
+html:root[data-theme=spring]{--q-bg:#F4FAEA;--q-g1:#FFDDEA;--q-g2:#D4EEB8;--q-on-bg:#1F2E22;--q-on-bg-m:#4B5F4F;--q-hdr:#FAFFF2;--q-on-hdr:#1F2E22;--q-card:#FFFFFF;--q-ink:#1F2E22;--q-muted:#4B5F4F;--q-line:#CFE3B5;--q-teal-l:#DDF2D9;--q-accent:#1D5530;--q-panel:#F4FAEA;--q-c2:#B8336A;--q-c3:#2C7A43;--q-c4:#FFE066;--q-sun:#FFE066;--q-foot-bg:#F4FAEA;--q-foot-ink:#4B5F4F;--q-foot-link:#1D5530;--q-halo:transparent}
+html:root[data-theme=summer]{--q-bg:#FFFBEA;--q-g1:#FFE48A;--q-g2:#BDEBF7;--q-on-bg:#16303A;--q-on-bg-m:#456068;--q-hdr:#FFFDF0;--q-on-hdr:#16303A;--q-card:#FFFFFF;--q-ink:#16303A;--q-muted:#456068;--q-line:#F3DE93;--q-teal-l:#D3F1FA;--q-accent:#004F66;--q-panel:#FFFBEA;--q-c2:#C4430F;--q-c3:#00708F;--q-c4:#FFD84A;--q-sun:#FFD84A;--q-foot-bg:#FFFBEA;--q-foot-ink:#456068;--q-foot-link:#004F66;--q-halo:transparent}
+html:root[data-theme=ocean]{--q-bg:#EAF8FB;--q-g1:#FFEFC2;--q-g2:#A9E3EE;--q-on-bg:#0F2E3A;--q-on-bg-m:#3A5B6B;--q-hdr:#F3FCFE;--q-on-hdr:#0F2E3A;--q-card:#FFFFFF;--q-ink:#0F2E3A;--q-muted:#3A5B6B;--q-line:#BFE3EA;--q-teal-l:#D4F1F6;--q-accent:#065668;--q-panel:#EAF8FB;--q-c2:#C4472B;--q-c3:#0A7C94;--q-c4:#FFD36B;--q-sun:#FFD36B;--q-foot-bg:#EAF8FB;--q-foot-ink:#3A5B6B;--q-foot-link:#065668;--q-halo:transparent}
+html:root[data-theme=western]{--q-bg:#FBEBD2;--q-g1:#FFB879;--q-g2:#E9AFA3;--q-on-bg:#2D1B10;--q-on-bg-m:#5E4430;--q-hdr:#FFF6E8;--q-on-hdr:#2D1B10;--q-card:#FFFBF3;--q-ink:#2D1B10;--q-muted:#5E4430;--q-line:#E3C494;--q-teal-l:#F6E0C4;--q-accent:#5E3010;--q-panel:#FBEBD2;--q-c2:#A8351F;--q-c3:#8A4B1F;--q-c4:#F2B544;--q-sun:#F2B544;--q-foot-bg:#FBEBD2;--q-foot-ink:#5E4430;--q-foot-link:#5E3010;--q-halo:transparent}
+html:root[data-theme=lava]{--q-bg:#2A1038;--q-g1:#5A2468;--q-g2:#1A0A24;--q-on-bg:#F3E6F8;--q-on-bg-m:#E6D4C8;--q-hdr:#FFF8FC;--q-on-hdr:#1A1224;--q-card:#FFFDF9;--q-ink:#1A1224;--q-muted:#4E3C5C;--q-line:#E6D4C8;--q-teal-l:#F3E6F8;--q-accent:#4A1C62;--q-panel:#F3E6F8;--q-c2:#C4335A;--q-c3:#6B2D8A;--q-c4:#FFB347;--q-sun:#FFB347;--q-foot-bg:#FFFDF9;--q-foot-ink:#4E3C5C;--q-foot-link:#6B2D8A;--q-halo:#fff}
+html:root body{font-family:var(--q-font)}
+html:root button.sec{min-height:44px}   /* Inter's line height is shorter than the old font's, so the pill buttons keep 44px on their own */
+html:root :focus-visible{outline:.22rem solid var(--q-focus);outline-offset:.14rem}
+html:root[data-theme=winter] :focus-visible,html:root[data-theme=lava] :focus-visible{box-shadow:0 0 0 .38rem #fff}   /* white halo so the ring shows on dark pages (Winter, Lava Lamp) */
+
+/* ---------- site header on the Quiet Time menu (same look as the site header) ---------- */
+html:root #sitenav{background:var(--q-hdr);color:var(--q-on-hdr);border-bottom:.08rem solid var(--q-line);box-shadow:0 .1rem .9rem color-mix(in srgb,var(--q-ink) 9%,transparent);padding:.25rem 1.2rem;gap:0 .25rem;font-size:1rem}
+html:root #sitenav a,html:root #sitenav .nav-dd-btn{color:var(--q-on-hdr);padding:.35rem .7rem;border:0;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+html:root #sitenav .brand{font-family:var(--q-head);font-weight:800;font-size:1.2rem;margin-right:auto;letter-spacing:-.01em}
+html:root #sitenav a:hover,html:root #sitenav .nav-dd-btn:hover,html:root #sitenav .nav-dd-btn[aria-expanded=true]{background:color-mix(in srgb,var(--q-on-hdr) 11%,transparent)}
+html:root #sitenav a[aria-current=page],html:root #sitenav .nav-dd-btn[aria-current=true]{background:color-mix(in srgb,var(--q-on-hdr) 9%,transparent);text-decoration:underline .2rem var(--q-c3);text-underline-offset:.4rem}
+html:root #sitenav .nav-dd-btn::after{border-color:currentColor}
+html:root #sitenav .nav-dd-menu{background:var(--q-card);color:var(--q-ink);border:.1rem solid var(--q-line);border-radius:1rem;padding:.4rem;box-shadow:0 .9rem 2rem color-mix(in srgb,var(--q-ink) 18%,transparent)}
+html:root #sitenav .nav-dd-menu a{color:var(--q-ink);border-radius:.65rem;padding:.5rem .8rem}
+html:root #sitenav .nav-dd-menu a:hover{background:var(--q-teal-l)}
+html:root #sitenav .nav-dd-menu a[aria-current=page]{background:var(--q-teal-l);box-shadow:inset .3rem 0 0 var(--q-accent);text-decoration:none}
+@media (max-width:600px){html:root #sitenav .brand{display:none}html:root #sitenav{padding:.25rem .5rem;gap:0}html:root #sitenav a,html:root #sitenav .nav-dd-btn{padding:.35rem .4rem}}
+/* footer: legal links as pills */
+html:root #sitefoot{background:var(--q-foot-bg);color:var(--q-foot-ink);border-top:.08rem solid var(--q-line);font-size:1rem;line-height:1.3;padding:.35rem 1.2rem .4rem}
+html:root #sitefoot .legal-links a{color:var(--q-foot-link);font-size:1rem;font-weight:700;text-decoration:none;line-height:1.3;padding:.1rem .8rem;margin:.1rem .1rem;min-height:44px;display:inline-flex;align-items:center;border:.08rem solid color-mix(in srgb,var(--q-foot-link) 30%,transparent);border-radius:999px;background:color-mix(in srgb,var(--q-foot-link) 7%,transparent)}
+html:root #sitefoot .legal-links a:hover{background:color-mix(in srgb,var(--q-foot-link) 14%,transparent);text-decoration:underline;text-underline-offset:.2rem}
+@media (max-width:600px){html:root #sitefoot{padding:.3rem .6rem .35rem;line-height:1.25}html:root #sitefoot .legal-links a{padding:.05rem .7rem}}
+
+/* ---------- the menu: two big tiles ---------- */
+html:root #chooser{background:radial-gradient(circle at 12% -10%,var(--q-g1) 0,transparent 38%),radial-gradient(circle at 100% 0,var(--q-g2) 0,transparent 34%),var(--q-bg);color:var(--q-on-bg)}
+html:root .choose-in h1{font-family:var(--q-head);font-weight:800;color:var(--q-on-bg);text-shadow:none;font-size:clamp(2.2rem,5.4vmin,3.4rem);letter-spacing:-.01em}
+html:root .choose-sub{color:var(--q-on-bg-m);opacity:1;font-weight:700;font-size:clamp(1.15rem,2.6vmin,1.6rem)}
+html:root .choose-in .sec,html:root .lib-in .sec{background:var(--q-card);color:var(--q-ink);border:.1rem solid color-mix(in srgb,var(--q-ink) 30%,transparent);border-radius:999px;font-weight:800;min-height:44px;padding:.35rem 1.2rem;box-shadow:none}
+html:root .choices{gap:1.6rem;max-width:62rem}
+html:root .choice{flex:1 1 18rem;max-width:30rem;min-height:0;padding:0 0 1.3rem;gap:.7rem;border:.1rem solid var(--q-line);border-radius:1.25rem;background:var(--q-card);color:var(--q-ink);text-shadow:none;box-shadow:0 .15rem 0 var(--q-line),0 .6rem 1.4rem color-mix(in srgb,var(--q-ink) 13%,transparent);overflow:hidden;align-items:stretch;justify-content:flex-start;transition:transform .15s,box-shadow .2s}
+html:root .choice:hover,html:root .choice:focus-visible{transform:translateY(-.3rem);box-shadow:0 .15rem 0 var(--q-line),0 1rem 2rem color-mix(in srgb,var(--q-ink) 23%,transparent)}
+html:root .choice.cat-units,html:root .choice.cat-fun{background:var(--q-card)}
+html:root .choice-art,html:root .choice.cat-units[id^=item-] .choice-art{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(9rem,26vmin,13rem);padding:1rem 0;overflow:hidden}
+html:root .cat-units .choice-art{background:var(--q-accent)}
+html:root .cat-fun .choice-art{background:var(--q-c2)}
+html:root .choice-art svg,html:root .choice.cat-units[id^=item-] .choice-art svg{width:auto;height:100%;max-width:70%;filter:none}
+html:root .choice-title{color:var(--q-ink);font-family:var(--q-head);font-weight:800;letter-spacing:0;text-shadow:none;font-size:clamp(1.9rem,4.2vmin,2.5rem);text-align:center;padding:0 1rem}
+html:root .choice-blurb{background:none;color:var(--q-muted);font-weight:600;font-size:1.1rem;opacity:1;padding:0 1.4rem;max-width:none;text-align:center;margin-top:0}
+
+/* ---------- the Unit Library: tiles ---------- */
+html:root .lib-sticky{background:var(--q-bg);box-shadow:0 .5rem .9rem -.5rem color-mix(in srgb,var(--q-ink) 20%,transparent);border-radius:0 0 1.1rem 1.1rem;color:var(--q-on-bg)}
+html:root .lib-sticky h1,html:root .lib-sub,html:root .lib-title,html:root .lib-panel-title,html:root .lib-sec h2{color:var(--q-on-bg);text-shadow:none;font-family:var(--q-head)}
+html:root .lib-create{background:var(--q-sun);color:var(--q-ink);border:.1rem solid var(--q-line);box-shadow:0 .15rem 0 color-mix(in srgb,var(--q-ink) 20%,transparent);font-family:var(--q-head);font-weight:800;min-height:48px;font-size:1.1rem}
+html:root .lib-create:hover,html:root .lib-create:focus-visible{background:color-mix(in srgb,var(--q-sun) 80%,#fff)}
+html:root .lib-tab{border:.1rem solid color-mix(in srgb,var(--q-ink) 30%,transparent);background:var(--q-card);color:var(--q-ink);font-size:1rem;padding:.3rem 1.1rem}
+html:root .lib-tab[aria-selected=true]{background:var(--q-accent);color:#fff;border-color:var(--q-accent)}
+html:root .lib-search input{border:.1rem solid color-mix(in srgb,var(--q-ink) 30%,transparent);border-radius:.9rem;min-height:48px;background:var(--q-card);color:var(--q-ink)}
+html:root .lib-search-lbl,html:root .lib-status,html:root .lib-empty{color:var(--q-on-bg-m)}
+html:root .lib-in :focus-visible,html:root .lib-create:focus-visible{outline:.22rem solid var(--q-focus);outline-offset:.14rem}
+html:root .lib-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,14.5rem),1fr));gap:1rem}
+html:root .unit-card,html:root .unit-card.custom{background:var(--q-card);color:var(--q-ink);border:.1rem solid var(--q-line);border-top:.5rem solid var(--q-accent);border-radius:1.1rem;box-shadow:var(--q-shadow-s);text-shadow:none;min-height:7rem;padding:.9rem 1rem;justify-content:space-between;gap:.6rem;transition:transform .15s,box-shadow .2s}
+html:root .unit-card:nth-child(4n+2){border-top-color:var(--q-c2)}
+html:root .unit-card:nth-child(4n+3){border-top-color:var(--q-c3)}
+html:root .unit-card:nth-child(4n){border-top-color:var(--q-c4)}
+html:root .unit-card:hover,html:root .unit-card:focus-visible{transform:translateY(-.2rem);box-shadow:0 1rem 2rem -.4rem color-mix(in srgb,var(--q-ink) 23%,transparent)}
+html:root .unit-card .uc-name{font-size:1.3rem;color:var(--q-ink);font-family:var(--q-head);font-weight:800;text-shadow:none}
+html:root .unit-card .uc-sub{background:var(--q-teal-l);color:var(--q-ink);font-weight:800;text-shadow:none}
+html:root .unit-card .uc-grade{background:none;color:var(--q-ink);text-shadow:none}
+html:root .uc-main:focus-visible{outline:.22rem solid var(--q-focus)}
+
+/* ---------- Settings (and the dialogs that share it): a wide card, sections as a two-column set of cards ---------- */
+html:root .scrim{background:color-mix(in srgb,var(--q-ink) 45%,transparent)}
+html:root .modal{background:var(--q-panel);color:var(--q-ink);border-radius:1.25rem;box-shadow:0 1.2rem 3rem color-mix(in srgb,var(--q-ink) 25%,transparent)}
+html:root .mh{background:var(--q-card);color:var(--q-ink);border-bottom:.08rem solid var(--q-line);padding:.7rem 1.2rem}
+html:root .mh h2{font-family:var(--q-head);font-weight:800;font-size:1.5rem}
+html:root .mh .x{background:var(--q-teal-l);color:var(--q-ink);width:44px;height:44px;border-radius:999px}
+html:root .mb{padding:1.1rem 1.3rem;font-size:1rem;line-height:1.5;color:var(--q-ink)}
+html:root .mf{background:var(--q-teal-l)}
+html:root .modal .btn{border:.1rem solid var(--q-ink);background:var(--q-card);color:var(--q-ink);border-radius:999px;min-height:44px;padding:.4rem 1.2rem;font-weight:800}
+html:root .modal .btn:hover{background:var(--q-teal-l)}
+html:root .modal .btn.pri{background:var(--q-accent);border-color:var(--q-accent);color:#fff}
+html:root .modal .btn.sm{min-height:44px;font-size:1rem}
+html:root .set-sec{border:.1rem solid var(--q-line);border-top:.45rem solid var(--q-accent);background:var(--q-card);border-radius:1.1rem;padding:1rem 1.2rem;margin-bottom:0;box-shadow:var(--q-shadow-s)}
+html:root .set-sec h3{font-family:var(--q-head);font-weight:800;font-size:1.3rem;color:var(--q-ink);margin:0 0 .5rem}
+html:root .set-sec p.hint,html:root .modal .status{color:var(--q-muted);font-size:1rem}
+html:root .modal .status.ok{color:var(--q-accent)}
+html:root #chapterSettings{text-transform:none;letter-spacing:0;font-size:1rem;font-weight:800;color:var(--q-muted);opacity:1;margin:0 0 .2rem}
+html:root .seg button{border:.1rem solid var(--q-line);background:var(--q-card);border-radius:1rem;min-height:44px;padding:.5rem .8rem;color:var(--q-ink)}
+html:root .seg button small{color:var(--q-muted)}
+html:root .seg button:hover{background:color-mix(in srgb,var(--q-teal-l) 60%,var(--q-card))}
+html:root .seg button[aria-checked=true],html:root .seg button[aria-pressed=true]{background:var(--q-teal-l);border-color:var(--q-ink);box-shadow:inset .3rem 0 0 var(--q-accent)}
+html:root .set-sec select,html:root .set-sec .num,html:root .set-sec input[type=text]{border:.1rem solid color-mix(in srgb,var(--q-ink) 30%,transparent);border-radius:.8rem;min-height:44px;padding:.3rem .7rem;font-size:1rem;background:var(--q-card);color:var(--q-ink)}
+html:root .set-sec .switch{gap:.7rem;min-height:44px;font-weight:800}
+html:root .set-sec .switch input{width:1.5rem;height:1.5rem;accent-color:var(--q-accent)}
+html:root .meterbox .meter{background:var(--q-teal-l)}
+html:root .slider-row{grid-template-columns:9rem 1fr 3.5rem}
+html:root details.set-sec>summary{font-family:var(--q-head);font-size:1.3rem;font-weight:800;color:var(--q-ink)!important;min-height:44px;display:flex;align-items:center}
+html:root .scrim.side{justify-content:center;align-items:center;padding:2vmin}
+html:root .side .modal{max-width:min(1100px,96vw);height:auto;max-height:92vh;border-radius:1.25rem}
+html:root .mb>div{column-count:2;column-gap:1rem}
+html:root .mb>div>.set-sec{break-inside:avoid;margin-bottom:1rem}
+html:root .mb>div>.chapter-line,html:root .mb>div>p.status{column-span:all}
+html:root .mb>div>.chapter-line{margin-bottom:.8rem}
+html:root .mb>div>.set-sec:nth-of-type(4n+2){border-top-color:var(--q-c2)}
+html:root .mb>div>.set-sec:nth-of-type(4n+3){border-top-color:var(--q-c3)}
+html:root .mb>div>.set-sec:nth-of-type(4n){border-top-color:var(--q-c4)}
+@media (max-width:760px){
+  html:root .scrim.side{align-items:flex-end;padding:0}
+  html:root .side .modal{max-width:100vw;height:94vh;max-height:94vh;border-radius:1.25rem 1.25rem 0 0}
+  html:root .mb>div{column-count:1}
+  html:root .choice{flex-basis:100%}
+  html:root .choice-art,html:root .choice.cat-units[id^=item-] .choice-art{height:8rem}
+}
+@media (prefers-reduced-motion:reduce){html:root .choice,html:root .unit-card{transition:none}html:root .choice:hover,html:root .choice:focus-visible,html:root .unit-card:hover,html:root .unit-card:focus-visible{transform:none}}
+
+/* P3 (Bug Guy, Dec 14): no control shorter than it was on main. These were under 44px on main; make them 44px. */
+html:root .start-links button{min-height:44px;min-width:44px;padding:.3rem .5rem}
+html:root .langsel{min-height:44px}
+html:root .field input,html:root .field select,html:root .modal input[type=text]{min-height:44px}

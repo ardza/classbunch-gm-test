@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dice · ClassBunch™</title>
+<meta name="robots" content="noindex, nofollow"><!--NOINDEX-->
+<meta name="description" content="Roll dice for the class: d4, d6, d8, d10, d12, d20 or your own dice with custom faces. Roll one set, or give each team its own colored dice.">
+<meta name="theme-color" content="#0B2559">
+<link rel="canonical" href="https://classbunch.com/classroom-tools/dice/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClassBunch™">
+<meta property="og:title" content="Dice · ClassBunch™">
+<meta property="og:description" content="Roll dice for the class: d4, d6, d8, d10, d12, d20 or your own dice with custom faces. Roll one set, or give each team its own colored dice.">
+<meta property="og:url" content="https://classbunch.com/classroom-tools/dice/">
+<meta property="og:image" content="https://classbunch.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="../../favicon.ico">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<script src="../../js/theme.js?v=54"></script>
+<link rel="stylesheet" href="../../css/site.css?v=73">
+<link rel="stylesheet" href="../../css/tools.css?v=59">
+<link rel="stylesheet" href="../../css/refresh.css?v=3">
+</head>
+<body class="page-tool">
+<a class="skip" href="#main">Skip to the dice</a>
+
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="Site">
+    <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"></span><span>ClassBunch™</span></a>
+    <ul class="nav-links">
+      <li><a href="../../">Dashboard</a></li>
+      <li><a href="../../countdown/">Countdown</a></li>
+      <li class="nav-item-tools">
+        <button type="button" class="nav-dd-btn" id="navToolsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="navToolsMenu" aria-current="page">Tools</button>
+        <ul class="nav-dd-menu" id="navToolsMenu" hidden>
+          <li><a href="../../classroom-tools/">Classroom tools</a></li>
+          <li><a href="../../classroom-tools/group-maker/">BunchMaker</a></li>
+          <li><a href="../../quiet-water/">Quiet Time</a></li>
+        </ul>
+      </li>
+      <li><a href="../../games/">Games</a></li>
+      <li><a href="../../settings/">Settings</a></li>
+    </ul>
+  </nav>
+</header>
+<script src="../../js/site-config.js?v=1"></script><script src="../../js/teacher-name.js?v=56"></script>
+<script src="../../js/nav-menu.js?v=46"></script>
+<script src="../../js/site-banner.js?v=55"></script>
+
+<main id="main" class="tools-main">
+  <div class="tool-head compact">
+    <div>
+      <p class="tool-crumb"><a href="../manipulatives/">← Digital manipulatives</a></p>
+      <h1>Dice</h1>
+    </div>
+    <div class="tool-actions">
+      <button type="button" class="tbtn warn" id="resetBtn">Reset dice</button>
+    </div>
+  </div>
+  <section class="stage dc-stage" aria-label="Dice">
+    <div class="dc-main" id="main2">
+      <div class="dc-free" id="free">
+        <div class="dc-area" id="area"><div class="dc-dice" id="dice"></div></div>
+        <div class="dc-total" id="total" aria-live="polite">Tap a die or press Roll</div>
+        <button type="button" class="tbtn primary dc-roll" id="rollBtn">Roll</button>
+      </div>
+      <div class="dc-teams" id="teams" hidden></div>
+    </div>
+    <div class="dc-panel">
+      <div class="dc-grp" role="group" aria-label="Who is rolling">
+        <button type="button" class="tbtn" id="modeFree" aria-pressed="true">Everyone</button>
+        <button type="button" class="tbtn" id="modeTeams" aria-pressed="false">Teams</button>
+      </div>
+      <div class="dc-lab">Kind of die</div>
+      <div class="dc-grp" id="kinds" role="group" aria-label="Kind of die">
+        <button type="button" class="tbtn" data-k="4">d4</button>
+        <button type="button" class="tbtn" data-k="6" aria-pressed="true">d6</button>
+        <button type="button" class="tbtn" data-k="8">d8</button>
+        <button type="button" class="tbtn" data-k="10">d10</button>
+        <button type="button" class="tbtn" data-k="12">d12</button>
+        <button type="button" class="tbtn" data-k="20">d20</button>
+        <button type="button" class="tbtn" data-k="custom">Custom</button>
+      </div>
+      <div class="dc-custom" id="custom" hidden>
+        <div class="dc-grp" role="group" aria-label="Custom faces">
+          <button type="button" class="tbtn" id="cNums" aria-pressed="true">Numbers 1 to N</button>
+          <button type="button" class="tbtn" id="cVals" aria-pressed="false">My own faces</button>
+        </div>
+        <label class="dc-field" id="sidesWrap"><span>Sides</span><input id="cSides" type="number" min="2" max="100" value="6" inputmode="numeric"></label>
+        <label class="dc-field" id="valsWrap" hidden><span>Faces, separated by commas</span><input id="cList" type="text" value="0,1,2,3,4,5,6,7,8,9" maxlength="400" autocomplete="off"></label>
+        <div class="dc-grp" id="quickFaces" hidden>
+          <button type="button" class="tbtn" data-q="0,1,2,3,4,5,6,7,8,9">0–9</button>
+          <button type="button" class="tbtn" data-q="1,2,3,4,5,6,7,8,9,10,11,12">1–12</button>
+          <button type="button" class="tbtn" data-q="2,4,6,8,10,12">Evens</button>
+          <button type="button" class="tbtn" data-q="+,−,×,÷">+ − × ÷</button>
+        </div>
+      </div>
+      <div class="dc-row">
+        <span class="dc-lab" id="countLab">How many dice</span>
+        <span class="dc-grp"><button type="button" class="tbtn sb-round" id="nDown" aria-label="Fewer dice">−</button><output class="dc-num" id="nOut" aria-labelledby="countLab">2</output><button type="button" class="tbtn sb-round" id="nUp" aria-label="More dice">+</button></span>
+      </div>
+      <div class="dc-row" id="teamCount" hidden>
+        <span class="dc-lab" id="tLab">How many teams</span>
+        <span class="dc-grp"><button type="button" class="tbtn sb-round" id="tDown" aria-label="Fewer teams">−</button><output class="dc-num" id="tOut" aria-labelledby="tLab">2</output><button type="button" class="tbtn sb-round" id="tUp" aria-label="More teams">+</button></span>
+      </div>
+      <div class="dc-grp">
+        <button type="button" class="tbtn" id="dotsOpt" aria-pressed="false" hidden>Dots</button>
+        <button type="button" class="tbtn" id="histOpt" aria-pressed="false">Roll history</button>
+      </div>
+      <ol class="dc-hist" id="hist" hidden aria-label="Roll history"></ol>
+    </div>
+    <div class="dc-pal" id="pal" role="group" aria-label="Pick a color" hidden></div>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <p>ClassBunch™ · Free classroom tools · When you are signed in, your dice settings are saved to your account so they follow you. When you are signed out, they stay on this device.</p>
+  <nav class="legal-links" aria-label="Legal and help"><a href="../../privacy.html">Privacy Policy</a> <a href="../../terms.html">Terms of Use</a> <a href="../../accessibility.html">Accessibility</a> <a href="../../contact.html">Contact</a> <a href="../../contact.html#report">Report a Problem</a></nav>
+</footer>
+
+<div class="sr" id="announce" role="status" aria-live="polite"></div>
+<script src="../../js/tools-common.js?v=44"></script>
+<script src="../../js/usage.js?v=44"></script>
+<script src="../../js/tool-dice.js?v=50"></script>
+<script src="../../js/lava-float.js?v=60"></script>
+</body>
+</html>
