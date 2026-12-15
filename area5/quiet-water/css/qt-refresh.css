@@ -127,3 +127,20 @@ html:root .mb>div>.set-sec:nth-of-type(4n){border-top-color:var(--q-c4)}
 html:root .start-links button{min-height:44px;min-width:44px;padding:.3rem .5rem}
 html:root .langsel{min-height:44px}
 html:root .field input,html:root .field select,html:root .modal input[type=text]{min-height:44px}
+
+/* Area 5 fix (Bug Guy P2-2 + P3): Inter is shorter than the old font, so the top bar buttons came out 44px on phones / 38px on wider screens
+   instead of 47px / 41px on main. The Solar System fits itself under the top bar, so the shorter bar moved the planets and the 390x844
+   locked-Mars outline check failed now and then. Keep the top bar buttons at their main heights. */
+@media (max-width:700px){html:root #topbar .tb{min-height:47px}}
+@media (min-width:701px){html:root #topbar .tb{min-height:44px}}   /* Group D #7: at least 44px tall (main was 41px) */
+
+/* ---------- Group D (audit #6, #7, #16; Judge, 2026-12-14) ---------- */
+/* #6: no all-caps styling on the chapter line and the tier badges */
+html:root .chapter-line,html:root .tier,html:root .dc-tier{text-transform:none;letter-spacing:normal}
+/* #7: icon-only toolbar buttons (Present, Float) at least 44px wide */
+html:root #topbar .tb{min-width:44px;justify-content:center}
+/* #16: the Settings noise-meter labels (Silent / Independent / Partner work) sat on top of each other in the narrow card; show them as a row that can wrap */
+html:root .meterbox .ticks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .8rem;height:auto}
+html:root .meterbox .ticks span{position:static;transform:none}
+/* #16: the chance sliders are a 44px tall control */
+html:root .slider-row input[type=range]{min-height:44px;height:44px}
